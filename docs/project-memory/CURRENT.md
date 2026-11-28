@@ -150,60 +150,77 @@ regression and visual arrival polish remain OPEN. Current coordinator safely
 waits while Warehouse already owns a cat; do not pretend immediate exit works.
 Full present source is WIP, no V20/V21/V22 publication.
 
-## Active continuation — 2026-11-28 16:05UTC
+## Active continuation — 2026-11-28 21:05UTC
 
-User explicitly authorized parallel work. Parent `/workspace/chichi-squish-v16`
-branch codex/warehouse-squish-v16 remote-verified bf76349804a7a05286431f6edc80457672b17ac9;
-local HEADfb3860a0 integrates V22 temporal audit + QA regression (pending next push).
-No main publication; published remains541293e6.
+Parent `/workspace/chichi-squish-v16`, branch codex/warehouse-squish-v16;
+REMOTE VERIFIED85c102794c1bafa37b53aef46e02c67ba61055a5. PR22 DRAFT:
+https://github.com/arturmal2805-netizen/ai-cat-game/pull/22 . Published main still
+541293e6f5d9ba24e0f71485820e4e2547e01da8. No newer deployment claimed.
+Source85 includes newdecordata/opt-inmaterialaudio/3SlimeUI/cap384/queueoptimization/
+repeatedsame-islandcommands fix + all65nativePCtemporalimages. User saysgo/publish,
+explicitlyauthorizedparallelwork; persistautonomously, noapprovalquestion.
 
-Integrated V22 agent075c3ca4 -> parente646a6b: local material-node retarded creep/
-plastic histories in original volumetric cage; profiles for all5classes/3Slime
-modes; actual static skinned paw/body weight separate from queued one-shot landing
-impulse; state retained across LOD; debug history graph. Main pink remains Jelly.
-Integrated V21 agent783a723+7c848dc -> ea5dec9+d9850d9: recall/resident drop/generic
-cold preparation under latest-operation token, dynamic registry, safe save projection,
-arrival followed-camera rebase and deferred greeting. Parent Warehouse await.result,
-Waterfront manual handoff on real arrival and leisure instantDispatch retained.
-**Parent combined94/94targeted tests PASS**, /workspace/qa/v22-v21-integrated-tests.log.
-Full npmtest currently execsession5287, /workspace/qa/v22-full-tests.log; CPU.
-V22 native temporal audit integrated701fbe7 -> fb3860a, no native run yet.
+Actual nativePC V22 temporal PASS ALL5: Jelly .1223→.1223m at2→10s;
+Foam .1311→.2307, Slime .0875→.2513, Butter .0403→.1255, Cloud .2189→.4468.
+65PNG timestamps0,.2,.5,1,2,4,6,10load plus.2,.5,2,6,10release; continuousfixed60,
+actual83.385N/fouroriginalskinnedpaws/meshvolume/positiveTets/rigbytehash/noGLHTTP.
+Archived docs/qa/2026-11-28/squish-v22/native-temporal +actualdepthtimeSVG/PNG/source.
+This is developerbench, notallproductionhero/AI/fluidacceptance. Fullfluidwrapping/
+COMweightshift/9stagestickyexit/nativeaudio listening/physicaldeviceFPS remainOPEN.
+The boundedultraSlime buoyancy is a gameproxy, NOT fullfluid. Keepall38V22/41V19reqs.
 
-V22 is a constitutive baseline, NOT full38-section acceptance: scalar vertical
-node creep not full3Dfluid, ultra displaced-contact-volume artistic proxy, native
-limb wrapping/immersion calibration/automatic body transition/COM weight transfer/
-full9-stage sticky exit/audio/AI/nativePC+phone temporal clips remain OPEN.
+V20 standalone final actual14frames PASS: /workspace/qa/squish-v20-decor-final(.log),
+all10authoredUIcameras checkedagainstactualtoy+[0,4,-2], overview+3developerclose.
+Parent visuallyinspectedJelly/whitegiant/collection: richerbutstillvisiblybehindref.
+Noartisticapproval/1:1claim.3SlimeUI modes useSAMEgeometryUUID; realAudioContext
+trustedgestureunlock/mute/max4voicesPASS, emitted0duringUItest (notlisteningproof).
+Added60gifts/60ra jars/20planters/20banners with3extramats/~98ktris, same2220toys,
+all10anchors/shell preserved. Audio optin/offdefault, bounded4voices +10Hzsampling.
+Spacegenericjumpnativepreviousproofpreserved; ordinarycamera/walkersectionSHAspinned.
 
-Critical QA correction: old check-aquarium renderer.render pause wrapper suppressed
-ALL nested Three PMREM conversion renders AND diagnostic map readback. Actual Three
-CPU reproduction confirmed all17passes blocked and untouched texture cached.
-Production wrappers do not show this bug. Do NOT call blackmap a production cause.
-Old `/workspace/qa/squish-v20-before*`, pass1, upper-softboxes, light-probe-bounded
-are REJECTED lighting acceptance evidence (geometry/anchors remain valid). Preserved
-remote source+images under docs/qa/2026-11-28/squish-v20/pass1; REVIEW correction added.
-Corrected gate only pauses exactmain scene/camera; actual fresh native readback
-`/workspace/qa/squish-v20-real-ibl` PASS, preparedmap maximum255/mean115.47.
-That real HDR candidate badly OVEREXPOSED ivoryshelves/Jelly: reviewed actual frames,
-not accepted. Need rebalance owned environment before final native comparison.
+QAcorrections: old broadpausewrapper suppressedinternalPMREM; fixedtestedgatesallow
+17passes, countonlymainframes. Olderflat/blackmapcapturesNOTproductionlightingproof.
+Then combinedposttemporal11interiorframes were WRONGcamera (qaoverridepersisted,
+benchupdatesre-showroot). Rejectthose;65temporalremainvalid. Combinedmode removed.
+StandaloneclearsoverridebeforeUIclick andassertsactualtarget; firststrictguardwrongly
+omittedauthored-2mZ (fixed); FINAL14+UI trulyPASS. Sourceimageskeptnotrewritten.
 
-Current ONE GPU execsession52913: /workspace/qa/squish-v20-balanced-ibl(.log).
-Actual3developer close views, same cameras/seed4419/hour12/DPR2. Source owned HDR now
-lower background/narrower softboxes (max9) in public/squish-environment.js (UNCOMMITTED).
-Check-aquarium now uses tested createQaRenderGate helper and tracks only mainframes
-(UNCOMMITTED). Freeze source/build/harness until ends. Current root no other GPU.
+Native latestsource85 actual4ownersPASS, /workspace/qa/cat-teleport-v22-final(.log):
+Warehouse realportal→gangplank→ORIGINALboat→pressureairlock, originalLunaSPA
+-164.988 actualsupport →MallNikefloor2 -156.32 →actualnet .7018878, noactiveops.
+Optionalnewdispatch5originalresidents recallPASS/groupseparation/nativefloor,
+pre/postrelocationsafeprojection+save/load, latesttoken-cancel+move callbacksPASS.
+FAILEDfollowcamera assertion atscriptline161. Finalcat[120,.16,-225], camera
+[125.937,16.333,-213.746], distance20.58; max/initialframesnotarchivedbeforeassert.
+OriginalnativemodelIDsretained. NeedfixBEFOREpublishing. Agentv21_remaining_dispatch
+currentlyCPUisolateddiagnosing: onRelocate togglesfacecamera off/on resetting.65s
+transition; candidateOPTIONALrebase(delta,look) preservescachedpositions/transition/
+zoom. Mustnotrewriteordinaryapprovedcamera. Agentwilltestandreportexactcheckpoint,
+also savecameraframediagnosticsBEFOREassertion. Parentpinsnewexplicitfilesifneeded.
 
-Parallel decor task assigned existingv21_remaining_dispatch agent, CPU only, isolated
-/workspace/chichi-v21-dispatch-completion: NEW squish-interior-decor.js callback-based
-batched packages/rare jars/plants/flowers/banners, <=4newmats/<100ktriangles, all2220
-placements/anchors/shell preserved. Do not overwrite parent art. Original v20agent
-usage-limited with zero changes. V22 agent is done; remote commits075c3ca/701fbe7.
+Current ONE GPU: execsession23515, /workspace/qa/squish-v22-temporal-phone(.log).
+ALL5same65temporalcaptures, normalphone/DPR, native touch entry. Freezepublic/build/
+harness untilend. Prior nativePCprocesscompleted despitehostsessionlossafterlong
+pause; dataretained. Never startsecondGPU. NootheragentsGPU.
 
-Next: inspect balanced realframes, integrate staticdecor, rerenderALL10sameUIcameras;
-run real temporal audit CHICHI_SQUISH_STAGE=bench CHICHI_SQUISH_TEMPORAL=1
-CHICHI_PROFILE_QUERY=squishTest=1 (actualnativecat/startTemporal times0/.2/.5/1/2/4/6/10
-plusrelease, strictactualpaws/support/rigbyte/assertions). No nativePASSclaimed.
-Then real generic/group/hero/cold-save portalQA with fixedrendergate, protectionpins,
-all-suite/Node22build/nativePC+touch/all19/exterior/economy checks; normal releasePR,
-actualdeploy/pagesSUCCESS +HTTP/WorkerfullSHA. Keep all41V19+V20/V21/V22 requirements.
-Never stage scripts/__pycache__. Sparse docsqa paths may disappear aftercherry-pick;
-add exactpaths via git sparse-checkoutadd, usegitadd--sparse. No reset originals.
+CPU: parent94integratedPASS;34additionsPASS;55finalcommand/save/purchase/queue/
+Space/protectionPASS. Originalfull1334run1329PASS5fail:4missingsparsefixtures and1
+oldSpacepin guard. ExactGitfixturesrestored+17fixturecases and19protectioncasesPASS.
+CI46164548054 on6e1cd3f all3shards+test/fullbuildSUCCESS, deploy/pagesSKIPPEDasPR
+(expected/notpublished). New85CI46189332977running. Finalnewcamera/source mustget
+actualfullCIbeforemerge. Node22 PATH /home/agent/.npm/_npx/52027bd8fc0022aa/node_modules/.bin.
+
+Queueoptimization agent20c30→parent0af6fa: visualacquireBEFOREarrivalsearch,
+129cats candidatequeries4038→258, allarrive max12effects/released; parentcap384.
+Same-destination fix224be→parent705c982: clearsONLYselectedstale catLocations in
+adoption/resident-actions; all4explicitmovementappcommits skipoldposecapture retaining
+worldsync; ordinarysaveformat/sharedmergerules unchanged.27agent+55parenttestsPASS.
+Protectionmanifest exacthashesupdatedONLYexplicitV21app/adoption/residentactions/
+transport/Spacefiles; >400othersfixed. CameraagentwillNOTeditmanifest.
+
+Parent dirty: docs/SQUISH_V20_V21_IMPLEMENTATION_TRACKER.md updatedhoneststatus
+(needscommit), ignored scripts/__pycache__ NEVERstage. NoothercodeWIPcurrently.
+NeedarchiveV20final14frames+UI/source andbothportalnativeoutcomes+phoneaftercompletion;
+revieweveryframe, refreshtrackers/memory; normalPRready/merge onlyafterallchecks,
+waitALLtest/deploy/pagesSUCCESS and verifyactualliveHTML/JS/CSS+WorkerfullSHA.
+DoNOTendatWIP/promise; useralreadyapprovedpublicationmanytimes. NoAIspend.
