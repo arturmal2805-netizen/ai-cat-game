@@ -201,3 +201,14 @@ toy release/9.81 flight and global controller remain unchanged.16 integrated
 platform/manual/art/decor tests PASS; final production input rerun pending.
 The audit chooses actual native WASD toward the toy from the authored exit yaw,
 rather than assuming S always faces the target. No actor/camera placement hack.
+
+Production manual PC source50818fa now PASS: actual origin portal/original
+submarine/doors, native pointer press/recovery, AI handoff, real S+D/Space
+4.48695m rise above raised platform, actual Jelly landing with4contacts and
+max paw/support error.000769m, then safe Return. No coordinate mutation.
+Evidence /workspace/qa/squish-v22-production-manual-supported.
+Follow-up6feddfc fixes a measured three-frame AI exit clip into the raised cap:
+only first exit-frame landing Y is queried before caching the original ballistic
+arc. Same XZ/launch formula/9.81 gravity; no late upward floor correction.
+Actual geometry/trajectory second-difference regression and omitted-callback
+compatibility PASS. Final production phone run includes this follow-up.
