@@ -1,0 +1,2703 @@
+{
+  "status": "PASS",
+  "sections": {
+    "gather": {
+      "opening": {
+        "actors": [
+          {
+            "id": "luna",
+            "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+            "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+            "radius": 0.48,
+            "position": [
+              671,
+              0.7018877858581521,
+              460
+            ],
+            "visible": false,
+            "support": {
+              "biome": "autumn",
+              "y": 1.1666460342123575
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 6,
+              "destinationId": "gather:homestead",
+              "phase": "OpeningPortal",
+              "started": true,
+              "prepared": true,
+              "relocated": false,
+              "age": 0.1,
+              "from": {
+                "x": 671,
+                "y": 0.7018877858581521,
+                "z": 460
+              },
+              "arrival": {
+                "x": 1.5,
+                "y": 0.16,
+                "z": -245
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": 671,
+                "y": 0.7018877858581521,
+                "z": 460
+              },
+              "transient": true
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "bagel",
+            "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+            "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41",
+            "radius": 0.653668,
+            "position": [
+              -3.7034030634794206,
+              0.16,
+              -4.720678526378519
+            ],
+            "visible": true,
+            "support": {
+              "biome": "moon",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 5,
+              "destinationId": "gather:homestead",
+              "phase": "OpeningPortal",
+              "started": true,
+              "prepared": true,
+              "relocated": false,
+              "age": 0.1,
+              "from": {
+                "x": -3.7034030634794206,
+                "y": 0.16,
+                "z": -4.720678526378519
+              },
+              "arrival": {
+                "x": 0,
+                "y": 0.16,
+                "z": -245
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -3.7034030634794206,
+                "y": 0.16,
+                "z": -4.720678526378519
+              },
+              "transient": true
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "nori",
+            "model": "376e33ee-78f8-4aad-ab1c-abda5c793ef0",
+            "carrier": "2c041ab5-8116-4e4b-ae99-04995adcc50c",
+            "radius": 0.48,
+            "position": [
+              -11.799254562257772,
+              0.16,
+              -244.86736601099696
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 7,
+              "destinationId": "gather:homestead",
+              "phase": "OpeningPortal",
+              "started": true,
+              "prepared": true,
+              "relocated": false,
+              "age": 0.1,
+              "from": {
+                "x": -11.799254562257772,
+                "y": 0.16,
+                "z": -244.86736601099696
+              },
+              "arrival": {
+                "x": 0.9352347027881004,
+                "y": 0.16,
+                "z": -243.82725277629797
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -11.799254562257772,
+                "y": 0.16,
+                "z": -244.86736601099696
+              },
+              "transient": true
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "honey",
+            "model": "86fdc7fd-19b3-4557-ba7f-6b18a194f654",
+            "carrier": "ed6626da-44bd-4336-9ffc-87d2fb490682",
+            "radius": 0.48,
+            "position": [
+              -1294.065549975873,
+              0.16,
+              612.0913751423345
+            ],
+            "visible": false,
+            "support": null,
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 8,
+              "destinationId": "gather:homestead",
+              "phase": "OpeningPortal",
+              "started": true,
+              "prepared": true,
+              "relocated": false,
+              "age": 0.1,
+              "from": {
+                "x": -1294.065549975873,
+                "y": 0.16,
+                "z": 612.0913751423345
+              },
+              "arrival": {
+                "x": -0.3337814009344715,
+                "y": 0.16,
+                "z": -243.53760813172727
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -1294.065549975873,
+                "y": 0.16,
+                "z": 612.0913751423345
+              },
+              "transient": true
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "flora",
+            "model": "ace92395-39b3-4a05-b463-dea6d3c5d7bd",
+            "carrier": "7b353b9f-d19c-4a1a-a73d-09c2cb157142",
+            "radius": 0.48,
+            "position": [
+              -1.1645480653144906,
+              0.16,
+              -256.7423944663584
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 9,
+              "destinationId": "gather:homestead",
+              "phase": "OpeningPortal",
+              "started": true,
+              "prepared": true,
+              "relocated": false,
+              "age": 0.1,
+              "from": {
+                "x": -1.1645480653144906,
+                "y": 0.16,
+                "z": -256.7423944663584
+              },
+              "arrival": {
+                "x": -1.3514533018536286,
+                "y": 0.16,
+                "z": -244.34917439132366
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -1.1645480653144906,
+                "y": 0.16,
+                "z": -256.7423944663584
+              },
+              "transient": true
+            },
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 5,
+          "destinations": 69,
+          "latestToken": 9,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            799.3201561871862,
+            1818.427600439693,
+            933.3104455618953
+          ],
+          "look": [
+            87.61914800285821,
+            0.5212215983759769,
+            -253.98657928234442
+          ],
+          "following": false
+        },
+        "results": {},
+        "callbacks": [],
+        "snapshot": {
+          "catLocations": {
+            "luna": null,
+            "bagel": null,
+            "nori": null,
+            "honey": null,
+            "flora": null
+          },
+          "catDestinations": {
+            "luna": "homestead",
+            "moti": "moon",
+            "bagel": "homestead",
+            "nori": "homestead",
+            "honey": "homestead",
+            "flora": "homestead"
+          },
+          "catPosition": {
+            "biome": "autumn",
+            "x": 0,
+            "z": 96
+          }
+        }
+      },
+      "arrivalHop": {
+        "actors": [
+          {
+            "id": "luna",
+            "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+            "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+            "radius": 0.48,
+            "position": [
+              1.5,
+              0.60145,
+              -245
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 6,
+              "destinationId": "gather:homestead",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": 671,
+                "y": 0.7018877858581521,
+                "z": 460
+              },
+              "arrival": {
+                "x": 1.5,
+                "y": 0.16,
+                "z": -245
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": 1.5,
+                "y": 0.16,
+                "z": -245
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "bagel",
+            "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+            "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41",
+            "radius": 0.653668,
+            "position": [
+              0,
+              0.60145,
+              -245
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 5,
+              "destinationId": "gather:homestead",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": -3.7034030634794206,
+                "y": 0.16,
+                "z": -4.720678526378519
+              },
+              "arrival": {
+                "x": 0,
+                "y": 0.16,
+                "z": -245
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": 0,
+                "y": 0.16,
+                "z": -245
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "nori",
+            "model": "376e33ee-78f8-4aad-ab1c-abda5c793ef0",
+            "carrier": "2c041ab5-8116-4e4b-ae99-04995adcc50c",
+            "radius": 0.48,
+            "position": [
+              0.9352347027881004,
+              0.60145,
+              -243.82725277629797
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 7,
+              "destinationId": "gather:homestead",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": -11.799254562257772,
+                "y": 0.16,
+                "z": -244.86736601099696
+              },
+              "arrival": {
+                "x": 0.9352347027881004,
+                "y": 0.16,
+                "z": -243.82725277629797
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": 0.9352347027881004,
+                "y": 0.16,
+                "z": -243.82725277629797
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "honey",
+            "model": "86fdc7fd-19b3-4557-ba7f-6b18a194f654",
+            "carrier": "ed6626da-44bd-4336-9ffc-87d2fb490682",
+            "radius": 0.48,
+            "position": [
+              -0.3337814009344715,
+              0.60145,
+              -243.53760813172727
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 8,
+              "destinationId": "gather:homestead",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": -1294.065549975873,
+                "y": 0.16,
+                "z": 612.0913751423345
+              },
+              "arrival": {
+                "x": -0.3337814009344715,
+                "y": 0.16,
+                "z": -243.53760813172727
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -0.3337814009344715,
+                "y": 0.16,
+                "z": -243.53760813172727
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "flora",
+            "model": "ace92395-39b3-4a05-b463-dea6d3c5d7bd",
+            "carrier": "7b353b9f-d19c-4a1a-a73d-09c2cb157142",
+            "radius": 0.48,
+            "position": [
+              -1.3514533018536286,
+              0.60145,
+              -244.34917439132366
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 9,
+              "destinationId": "gather:homestead",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": -1.1645480653144906,
+                "y": 0.16,
+                "z": -256.7423944663584
+              },
+              "arrival": {
+                "x": -1.3514533018536286,
+                "y": 0.16,
+                "z": -244.34917439132366
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -1.3514533018536286,
+                "y": 0.16,
+                "z": -244.34917439132366
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 5,
+          "destinations": 69,
+          "latestToken": 9,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            88.65609566967592,
+            206.19932747454322,
+            -111.17480794613851
+          ],
+          "look": [
+            7.948629775781409,
+            0.04728415661490479,
+            -245.81524407956732
+          ],
+          "following": false
+        },
+        "results": {},
+        "callbacks": [],
+        "snapshot": {
+          "catLocations": {
+            "luna": {
+              "biome": "homestead",
+              "x": 1.5,
+              "y": 0.16,
+              "z": 0,
+              "yaw": 0,
+              "at": 1795900273494
+            },
+            "bagel": {
+              "biome": "homestead",
+              "x": 0,
+              "y": 0.16,
+              "z": 0,
+              "yaw": 0,
+              "at": 1795900273494
+            },
+            "nori": {
+              "biome": "homestead",
+              "x": 0.9352347027881004,
+              "y": 0.16,
+              "z": 1.1727472237020322,
+              "yaw": 0,
+              "at": 1795900273494
+            },
+            "honey": {
+              "biome": "homestead",
+              "x": -0.3337814009344715,
+              "y": 0.16,
+              "z": 1.4623918682727322,
+              "yaw": 0,
+              "at": 1795900273494
+            },
+            "flora": {
+              "biome": "homestead",
+              "x": -1.3514533018536286,
+              "y": 0.16,
+              "z": 0.6508256086763424,
+              "yaw": 0,
+              "at": 1795900273494
+            }
+          },
+          "catDestinations": {
+            "luna": "homestead",
+            "moti": "moon",
+            "bagel": "homestead",
+            "nori": "homestead",
+            "honey": "homestead",
+            "flora": "homestead"
+          },
+          "catPosition": {
+            "biome": "autumn",
+            "x": 0,
+            "z": 96
+          }
+        }
+      },
+      "projectedLoad": {
+        "mode": "pure save-format load; no browser/SQLite reload",
+        "locations": {
+          "luna": {
+            "biome": "homestead",
+            "x": 1.5,
+            "y": 0.16,
+            "z": 0,
+            "yaw": 0,
+            "at": 1795900273501
+          },
+          "bagel": {
+            "biome": "homestead",
+            "x": 0,
+            "y": 0.16,
+            "z": 0,
+            "yaw": 0,
+            "at": 1795900273501
+          },
+          "nori": {
+            "biome": "homestead",
+            "x": 0.9352347027881004,
+            "y": 0.16,
+            "z": 1.1727472237020322,
+            "yaw": 0,
+            "at": 1795900273501
+          },
+          "honey": {
+            "biome": "homestead",
+            "x": -0.3337814009344715,
+            "y": 0.16,
+            "z": 1.4623918682727322,
+            "yaw": 0,
+            "at": 1795900273501
+          },
+          "flora": {
+            "biome": "homestead",
+            "x": -1.3514533018536286,
+            "y": 0.16,
+            "z": 0.6508256086763424,
+            "yaw": 0,
+            "at": 1795900273501
+          }
+        }
+      },
+      "finished": {
+        "actors": [
+          {
+            "id": "luna",
+            "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+            "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+            "radius": 0.48,
+            "position": [
+              1.5,
+              0.16,
+              -245
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "bagel",
+            "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+            "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41",
+            "radius": 0.653668,
+            "position": [
+              0,
+              0.16,
+              -245
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "nori",
+            "model": "376e33ee-78f8-4aad-ab1c-abda5c793ef0",
+            "carrier": "2c041ab5-8116-4e4b-ae99-04995adcc50c",
+            "radius": 0.48,
+            "position": [
+              0.9352347027881004,
+              0.16,
+              -243.82725277629797
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "honey",
+            "model": "86fdc7fd-19b3-4557-ba7f-6b18a194f654",
+            "carrier": "ed6626da-44bd-4336-9ffc-87d2fb490682",
+            "radius": 0.48,
+            "position": [
+              -0.3337814009344715,
+              0.16,
+              -243.53760813172727
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          },
+          {
+            "id": "flora",
+            "model": "ace92395-39b3-4a05-b463-dea6d3c5d7bd",
+            "carrier": "7b353b9f-d19c-4a1a-a73d-09c2cb157142",
+            "radius": 0.48,
+            "position": [
+              -1.3514533018536286,
+              0.16,
+              -244.34917439132366
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 0,
+          "destinations": 69,
+          "latestToken": 9,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            24.186106623184223,
+            59.94127831582067,
+            -205.9283723853605
+          ],
+          "look": [
+            0.7210834247141712,
+            0.004289521911120198,
+            -245.07395727432967
+          ],
+          "following": false
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          }
+        },
+        "callbacks": [],
+        "snapshot": null
+      }
+    },
+    "moveAndCancel": {
+      "oldOp": {
+        "token": 10,
+        "destinationId": "move-resident:luna"
+      },
+      "currentOp": {
+        "token": 11,
+        "destinationId": "move-resident:luna"
+      },
+      "moveCallbacks": {
+        "old": 0,
+        "current": 1
+      },
+      "cameraBefore": {
+        "actors": [
+          {
+            "id": "luna",
+            "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+            "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+            "radius": 0.48,
+            "position": [
+              1.5,
+              0.16,
+              -245
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 0,
+          "destinations": 69,
+          "latestToken": 9,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            1.62160691047292,
+            1.5606127393846378,
+            -242.984326232929
+          ],
+          "look": [
+            1.4912374504252988,
+            0.9875079317992062,
+            -244.59762917075233
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          }
+        },
+        "callbacks": [],
+        "snapshot": null
+      },
+      "cameraFrames": [
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                1.5,
+                0.16,
+                -245
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "ValidatingDestination",
+                "started": false,
+                "prepared": true,
+                "relocated": false,
+                "age": 0,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": null
+              },
+              "saveProjection": null,
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              1.62160691047292,
+              1.609215485388006,
+              -243.00926707205798
+            ],
+            "look": [
+              1.4913797683764147,
+              0.9876896222467314,
+              -244.59754114934688
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                1.5,
+                0.16,
+                -245
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "OpeningPortal",
+                "started": true,
+                "prepared": true,
+                "relocated": false,
+                "age": 0.1,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                }
+              },
+              "saveProjection": {
+                "position": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "transient": true
+              },
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              1.62160691047292,
+              1.6321906328978812,
+              -243.01855107871208
+            ],
+            "look": [
+              1.491443715953965,
+              0.9831125777765808,
+              -244.5994445483296
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                1.5,
+                0.16,
+                -245
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "OpeningPortal",
+                "started": true,
+                "prepared": true,
+                "relocated": false,
+                "age": 0.2,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                }
+              },
+              "saveProjection": {
+                "position": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "transient": true
+              },
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              1.62160691047292,
+              1.6263727467226445,
+              -243.02242058683368
+            ],
+            "look": [
+              1.4914724494527436,
+              0.9810559791260896,
+              -244.6002998006228
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                1.5,
+                0.16,
+                -245
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "Teleporting",
+                "started": true,
+                "prepared": true,
+                "relocated": false,
+                "age": 0.30000000000000004,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                }
+              },
+              "saveProjection": {
+                "position": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "transient": true
+              },
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              1.62160691047292,
+              1.5467674958772548,
+              -242.99777588750135
+            ],
+            "look": [
+              1.4914853602459852,
+              0.9718057437223119,
+              -244.60068409024976
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                120,
+                0.60145,
+                -225
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "ArrivalAnimation",
+                "started": true,
+                "prepared": true,
+                "relocated": true,
+                "age": 0.4,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                }
+              },
+              "saveProjection": {
+                "position": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                },
+                "transient": false
+              },
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              120.12160691047292,
+              2.0363340971445467,
+              -222.9971628114214
+            ],
+            "look": [
+              119.99149116143934,
+              0.9528803541352747,
+              -224.59891381316012
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                120,
+                0.5524,
+                -225
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "ArrivalAnimation",
+                "started": true,
+                "prepared": true,
+                "relocated": true,
+                "age": 0.5,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                }
+              },
+              "saveProjection": {
+                "position": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                },
+                "transient": false
+              },
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              120.12160691047292,
+              1.9855240932975988,
+              -222.99649896515766
+            ],
+            "look": [
+              119.99149376808354,
+              1.2163488681277055,
+              -224.5986844373326
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                120,
+                0.4052500000000001,
+                -225
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": {
+                "token": 11,
+                "destinationId": "move-resident:luna",
+                "phase": "ArrivalAnimation",
+                "started": true,
+                "prepared": true,
+                "relocated": true,
+                "age": 0.6,
+                "from": {
+                  "x": 1.5,
+                  "y": 0.16,
+                  "z": -245
+                },
+                "arrival": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                }
+              },
+              "saveProjection": {
+                "position": {
+                  "x": 120,
+                  "y": 0.16,
+                  "z": -225
+                },
+                "transient": false
+              },
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 1,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              120.12160691047292,
+              1.837658320752631,
+              -222.9962296184792
+            ],
+            "look": [
+              119.99149493932428,
+              1.307722488287378,
+              -224.59858137212962
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        },
+        {
+          "actors": [
+            {
+              "id": "luna",
+              "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+              "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+              "radius": 0.48,
+              "position": [
+                120,
+                0.16,
+                -225
+              ],
+              "visible": true,
+              "support": {
+                "biome": "homestead",
+                "y": 0.16
+              },
+              "owner": {
+                "mall": false,
+                "spa": false,
+                "waterfront": false,
+                "warehouse": false
+              },
+              "operation": null,
+              "saveProjection": null,
+              "gatherTrip": false,
+              "resident": null
+            }
+          ],
+          "core": {
+            "active": 0,
+            "destinations": 70,
+            "latestToken": 11,
+            "maxConcurrent": 384
+          },
+          "camera": {
+            "position": [
+              120.12160691047292,
+              1.5727337021074632,
+              -222.98868141100135
+            ],
+            "look": [
+              119.99149546559667,
+              1.2677480594512132,
+              -224.59853506194872
+            ],
+            "following": true
+          },
+          "results": {
+            "gather:bagel": {
+              "token": 5,
+              "result": true
+            },
+            "gather:luna": {
+              "token": 6,
+              "result": true
+            },
+            "gather:nori": {
+              "token": 7,
+              "result": true
+            },
+            "gather:honey": {
+              "token": 8,
+              "result": true
+            },
+            "gather:flora": {
+              "token": 9,
+              "result": true
+            },
+            "move-old": {
+              "token": 10,
+              "result": false
+            },
+            "move-current": {
+              "token": 11,
+              "result": true
+            }
+          },
+          "callbacks": [],
+          "snapshot": null
+        }
+      ],
+      "finished": {
+        "actors": [
+          {
+            "id": "luna",
+            "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+            "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+            "radius": 0.48,
+            "position": [
+              120,
+              0.16,
+              -225
+            ],
+            "visible": true,
+            "support": {
+              "biome": "homestead",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 0,
+          "destinations": 70,
+          "latestToken": 11,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            120.12160691047292,
+            1.5727337021074632,
+            -222.98868141100135
+          ],
+          "look": [
+            119.99149546559667,
+            1.2677480594512132,
+            -224.59853506194872
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          },
+          "move-old": {
+            "token": 10,
+            "result": false
+          },
+          "move-current": {
+            "token": 11,
+            "result": true
+          }
+        },
+        "callbacks": [],
+        "snapshot": {
+          "catLocations": {
+            "luna": {
+              "biome": "homestead",
+              "x": 120,
+              "y": 0.16,
+              "z": 20,
+              "yaw": 0,
+              "at": 1795900273790
+            }
+          },
+          "catDestinations": {
+            "luna": "homestead",
+            "moti": "moon",
+            "bagel": "homestead",
+            "nori": "homestead",
+            "honey": "homestead",
+            "flora": "homestead"
+          },
+          "catPosition": {
+            "biome": "autumn",
+            "x": 0,
+            "z": 96
+          }
+        }
+      },
+      "initialDistance": 2.4575282341530755,
+      "maxDistance": 2.4714921258098514
+    },
+    "genericResident": {
+      "decision": {
+        "mood": "happy",
+        "thought": "Хочу попробовать Подушка Чичи у домика!",
+        "action": "rest",
+        "activityId": "chichi-bed",
+        "target": "home"
+      },
+      "operation": {
+        "token": 12,
+        "destinationId": "chichi-bed"
+      },
+      "arrival": {
+        "actors": [
+          {
+            "id": "bagel",
+            "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+            "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41",
+            "radius": 0.653668,
+            "position": [
+              -4.392664,
+              0.60145,
+              -3.2
+            ],
+            "visible": false,
+            "support": {
+              "biome": "moon",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 12,
+              "destinationId": "chichi-bed",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": 0,
+                "y": 0.16,
+                "z": -245
+              },
+              "arrival": {
+                "x": -4.392664,
+                "y": 0.16,
+                "z": -3.2
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -4.392664,
+                "y": 0.16,
+                "z": -3.2
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 1,
+          "destinations": 71,
+          "latestToken": 12,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            120.12160691047292,
+            1.5609443631100461,
+            -222.98444402016
+          ],
+          "look": [
+            119.99149587751303,
+            0.9992476315278225,
+            -224.59751276856466
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          },
+          "move-old": {
+            "token": 10,
+            "result": false
+          },
+          "move-current": {
+            "token": 11,
+            "result": true
+          }
+        },
+        "callbacks": [],
+        "snapshot": null
+      },
+      "finished": {
+        "actors": [
+          {
+            "id": "bagel",
+            "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+            "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41",
+            "radius": 0.653668,
+            "position": [
+              -5.4917355387847575,
+              0.16,
+              -3.2250692060298816
+            ],
+            "visible": false,
+            "support": null,
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 0,
+          "destinations": 73,
+          "latestToken": 12,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            120.12160691047292,
+            1.5606127393846378,
+            -222.984326232929
+          ],
+          "look": [
+            119.99149589501715,
+            0.9878378755145751,
+            -224.59746932685331
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          },
+          "move-old": {
+            "token": 10,
+            "result": false
+          },
+          "move-current": {
+            "token": 11,
+            "result": true
+          },
+          "generic-resident": {
+            "token": 12,
+            "result": true
+          }
+        },
+        "callbacks": [
+          {
+            "id": "bagel",
+            "activityId": "chichi-bed",
+            "result": {}
+          }
+        ],
+        "snapshot": null
+      }
+    },
+    "genericHero": {
+      "safeRelease": {
+        "actors": [
+          {
+            "id": "chichi",
+            "model": "9e69a9cb-3bc2-40b9-a085-f39d9a473b82",
+            "carrier": "4ce00b52-0661-4c23-979e-d27a7d666bd2",
+            "radius": 0.5710000000000001,
+            "position": [
+              -450,
+              0.16,
+              596
+            ],
+            "visible": false,
+            "support": {
+              "biome": "autumn",
+              "y": 0.28700000089406785
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 0,
+          "destinations": 74,
+          "latestToken": 12,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            12.30146030820049,
+            1.5323195428879828,
+            -233.90107764406096
+          ],
+          "look": [
+            14.553203438839807,
+            0.9595446790179192,
+            -233.84299081047118
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          },
+          "move-old": {
+            "token": 10,
+            "result": false
+          },
+          "move-current": {
+            "token": 11,
+            "result": true
+          },
+          "generic-resident": {
+            "token": 12,
+            "result": true
+          }
+        },
+        "callbacks": [
+          {
+            "id": "bagel",
+            "activityId": "chichi-bed",
+            "result": {}
+          }
+        ],
+        "snapshot": null
+      },
+      "operation": {
+        "token": 13,
+        "destinationId": "chichi-bed"
+      },
+      "arrival": {
+        "actors": [
+          {
+            "id": "chichi",
+            "model": "9e69a9cb-3bc2-40b9-a085-f39d9a473b82",
+            "carrier": "4ce00b52-0661-4c23-979e-d27a7d666bd2",
+            "radius": 0.5710000000000001,
+            "position": [
+              -4.5,
+              0.60145,
+              -3.2
+            ],
+            "visible": false,
+            "support": {
+              "biome": "moon",
+              "y": 0.16
+            },
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": {
+              "token": 13,
+              "destinationId": "chichi-bed",
+              "phase": "ArrivalAnimation",
+              "started": true,
+              "prepared": true,
+              "relocated": true,
+              "age": 0.4,
+              "from": {
+                "x": -450,
+                "y": 0.16,
+                "z": 596
+              },
+              "arrival": {
+                "x": -4.5,
+                "y": 0.16,
+                "z": -3.2
+              }
+            },
+            "saveProjection": {
+              "position": {
+                "x": -4.5,
+                "y": 0.16,
+                "z": -3.2
+              },
+              "transient": false
+            },
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 1,
+          "destinations": 74,
+          "latestToken": 13,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            10.906348091775442,
+            1.5323195428879828,
+            -234.01796179004165
+          ],
+          "look": [
+            13.158091222414773,
+            0.9595446790179192,
+            -233.95987495645187
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          },
+          "move-old": {
+            "token": 10,
+            "result": false
+          },
+          "move-current": {
+            "token": 11,
+            "result": true
+          },
+          "generic-resident": {
+            "token": 12,
+            "result": true
+          }
+        },
+        "callbacks": [
+          {
+            "id": "bagel",
+            "activityId": "chichi-bed",
+            "result": {}
+          }
+        ],
+        "snapshot": null
+      },
+      "finished": {
+        "actors": [
+          {
+            "id": "chichi",
+            "model": "9e69a9cb-3bc2-40b9-a085-f39d9a473b82",
+            "carrier": "4ce00b52-0661-4c23-979e-d27a7d666bd2",
+            "radius": 0.5710000000000001,
+            "position": [
+              -6,
+              0.16,
+              -3.2
+            ],
+            "visible": false,
+            "support": null,
+            "owner": {
+              "mall": false,
+              "spa": false,
+              "waterfront": false,
+              "warehouse": false
+            },
+            "operation": null,
+            "saveProjection": null,
+            "gatherTrip": false,
+            "resident": null
+          }
+        ],
+        "core": {
+          "active": 0,
+          "destinations": 74,
+          "latestToken": 13,
+          "maxConcurrent": 384
+        },
+        "camera": {
+          "position": [
+            3.577743427055566,
+            1.5606127393846378,
+            -234.63196092744346
+          ],
+          "look": [
+            5.203451133980786,
+            0.9878167522155972,
+            -234.62632407959313
+          ],
+          "following": true
+        },
+        "results": {
+          "gather:bagel": {
+            "token": 5,
+            "result": true
+          },
+          "gather:luna": {
+            "token": 6,
+            "result": true
+          },
+          "gather:nori": {
+            "token": 7,
+            "result": true
+          },
+          "gather:honey": {
+            "token": 8,
+            "result": true
+          },
+          "gather:flora": {
+            "token": 9,
+            "result": true
+          },
+          "move-old": {
+            "token": 10,
+            "result": false
+          },
+          "move-current": {
+            "token": 11,
+            "result": true
+          },
+          "generic-resident": {
+            "token": 12,
+            "result": true
+          },
+          "generic-hero": {
+            "token": 13,
+            "result": {
+              "completed": true
+            }
+          },
+          "hero": {
+            "result": {
+              "completed": true
+            }
+          }
+        },
+        "callbacks": [
+          {
+            "id": "bagel",
+            "activityId": "chichi-bed",
+            "result": {}
+          }
+        ],
+        "snapshot": null
+      }
+    }
+  },
+  "errors": [],
+  "httpErrors": [],
+  "initial": {
+    "ids": [
+      "luna",
+      "bagel",
+      "nori",
+      "honey",
+      "flora"
+    ],
+    "fromPriorWaterfront": [
+      "luna"
+    ],
+    "identities": [
+      {
+        "id": "chichi",
+        "model": "9e69a9cb-3bc2-40b9-a085-f39d9a473b82",
+        "carrier": "4ce00b52-0661-4c23-979e-d27a7d666bd2"
+      },
+      {
+        "id": "luna",
+        "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+        "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767"
+      },
+      {
+        "id": "bagel",
+        "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+        "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41"
+      },
+      {
+        "id": "nori",
+        "model": "376e33ee-78f8-4aad-ab1c-abda5c793ef0",
+        "carrier": "2c041ab5-8116-4e4b-ae99-04995adcc50c"
+      },
+      {
+        "id": "honey",
+        "model": "86fdc7fd-19b3-4557-ba7f-6b18a194f654",
+        "carrier": "ed6626da-44bd-4336-9ffc-87d2fb490682"
+      },
+      {
+        "id": "flora",
+        "model": "ace92395-39b3-4a05-b463-dea6d3c5d7bd",
+        "carrier": "7b353b9f-d19c-4a1a-a73d-09c2cb157142"
+      }
+    ]
+  },
+  "final": {
+    "actors": [
+      {
+        "id": "luna",
+        "model": "4459cf1f-4c83-4de2-a232-50dcd9e5b813",
+        "carrier": "ef0240bd-8843-4604-94a4-b7cf98971767",
+        "radius": 0.48,
+        "position": [
+          5.596532724658588,
+          0.16,
+          -234.58485734141846
+        ],
+        "visible": true,
+        "support": {
+          "biome": "homestead",
+          "y": 0.16
+        },
+        "owner": {
+          "mall": false,
+          "spa": false,
+          "waterfront": false,
+          "warehouse": false
+        },
+        "operation": null,
+        "saveProjection": null,
+        "gatherTrip": false,
+        "resident": null
+      },
+      {
+        "id": "bagel",
+        "model": "b94e7b18-491f-45d9-98a4-7315769327e1",
+        "carrier": "c886955f-8ca1-48e8-bd0e-a2d1f8208b41",
+        "radius": 0.653668,
+        "position": [
+          -3.703403063479426,
+          0.16,
+          -4.720678526378508
+        ],
+        "visible": false,
+        "support": {
+          "biome": "moon",
+          "y": 0.16
+        },
+        "owner": {
+          "mall": false,
+          "spa": false,
+          "waterfront": false,
+          "warehouse": false
+        },
+        "operation": null,
+        "saveProjection": null,
+        "gatherTrip": false,
+        "resident": null
+      },
+      {
+        "id": "nori",
+        "model": "376e33ee-78f8-4aad-ab1c-abda5c793ef0",
+        "carrier": "2c041ab5-8116-4e4b-ae99-04995adcc50c",
+        "radius": 0.48,
+        "position": [
+          -11.799254562257772,
+          0.16,
+          -244.86736601099662
+        ],
+        "visible": true,
+        "support": {
+          "biome": "homestead",
+          "y": 0.16
+        },
+        "owner": {
+          "mall": false,
+          "spa": false,
+          "waterfront": false,
+          "warehouse": false
+        },
+        "operation": null,
+        "saveProjection": null,
+        "gatherTrip": false,
+        "resident": null
+      },
+      {
+        "id": "honey",
+        "model": "86fdc7fd-19b3-4557-ba7f-6b18a194f654",
+        "carrier": "ed6626da-44bd-4336-9ffc-87d2fb490682",
+        "radius": 0.48,
+        "position": [
+          8.79028553834153,
+          0.16,
+          -237.12784145520297
+        ],
+        "visible": true,
+        "support": {
+          "biome": "homestead",
+          "y": 0.16
+        },
+        "owner": {
+          "mall": false,
+          "spa": false,
+          "waterfront": false,
+          "warehouse": false
+        },
+        "operation": null,
+        "saveProjection": null,
+        "gatherTrip": false,
+        "resident": null
+      },
+      {
+        "id": "flora",
+        "model": "ace92395-39b3-4a05-b463-dea6d3c5d7bd",
+        "carrier": "7b353b9f-d19c-4a1a-a73d-09c2cb157142",
+        "radius": 0.48,
+        "position": [
+          -1.1645480653144933,
+          0.16,
+          -256.7423944663584
+        ],
+        "visible": true,
+        "support": {
+          "biome": "homestead",
+          "y": 0.16
+        },
+        "owner": {
+          "mall": false,
+          "spa": false,
+          "waterfront": false,
+          "warehouse": false
+        },
+        "operation": null,
+        "saveProjection": null,
+        "gatherTrip": false,
+        "resident": null
+      },
+      {
+        "id": "chichi",
+        "model": "9e69a9cb-3bc2-40b9-a085-f39d9a473b82",
+        "carrier": "4ce00b52-0661-4c23-979e-d27a7d666bd2",
+        "radius": 0.5710000000000001,
+        "position": [
+          -6,
+          0.16,
+          -3.2
+        ],
+        "visible": false,
+        "support": null,
+        "owner": {
+          "mall": false,
+          "spa": false,
+          "waterfront": false,
+          "warehouse": false
+        },
+        "operation": null,
+        "saveProjection": null,
+        "gatherTrip": false,
+        "resident": null
+      }
+    ],
+    "core": {
+      "active": 0,
+      "destinations": 74,
+      "latestToken": 13,
+      "maxConcurrent": 384
+    },
+    "camera": {
+      "position": [
+        3.577743427055566,
+        1.5606127393846378,
+        -234.63196092744346
+      ],
+      "look": [
+        5.203451133980786,
+        0.9878167522155972,
+        -234.62632407959313
+      ],
+      "following": true
+    },
+    "results": {
+      "gather:bagel": {
+        "token": 5,
+        "result": true
+      },
+      "gather:luna": {
+        "token": 6,
+        "result": true
+      },
+      "gather:nori": {
+        "token": 7,
+        "result": true
+      },
+      "gather:honey": {
+        "token": 8,
+        "result": true
+      },
+      "gather:flora": {
+        "token": 9,
+        "result": true
+      },
+      "move-old": {
+        "token": 10,
+        "result": false
+      },
+      "move-current": {
+        "token": 11,
+        "result": true
+      },
+      "generic-resident": {
+        "token": 12,
+        "result": true
+      },
+      "generic-hero": {
+        "token": 13,
+        "result": {
+          "completed": true
+        }
+      },
+      "hero": {
+        "result": {
+          "completed": true
+        }
+      }
+    },
+    "callbacks": [
+      {
+        "id": "bagel",
+        "activityId": "chichi-bed",
+        "result": {}
+      }
+    ],
+    "snapshot": {
+      "catLocations": {
+        "luna": {
+          "biome": "homestead",
+          "x": 5.596532724658588,
+          "y": 0.16,
+          "z": 10.415142658581544,
+          "yaw": -1.654382298997295,
+          "at": 1795900281829
+        },
+        "bagel": {
+          "biome": "moon",
+          "x": -3.703403063479426,
+          "y": 0.16,
+          "z": -4.720678526378508,
+          "yaw": 2.2672917119437317,
+          "at": 1795900281507
+        },
+        "nori": {
+          "biome": "homestead",
+          "x": -11.799254562257772,
+          "y": 0.16,
+          "z": 0.13263398900338075,
+          "yaw": -1.652292295992724,
+          "at": 1795900281829
+        },
+        "honey": {
+          "biome": "homestead",
+          "x": 8.79028553834153,
+          "y": 0.16,
+          "z": 7.872158544797031,
+          "yaw": 0.9583864332549944,
+          "at": 1795900281829
+        },
+        "flora": {
+          "biome": "homestead",
+          "x": -1.1645480653144933,
+          "y": 0.16,
+          "z": -11.742394466358405,
+          "yaw": 3.126512547920836,
+          "at": 1795900281507
+        },
+        "chichi": {
+          "biome": "moon",
+          "x": -6,
+          "y": 0.16,
+          "z": -3.2,
+          "yaw": -1.5707963267948966,
+          "at": 1795900281829
+        }
+      },
+      "catDestinations": {
+        "luna": "homestead",
+        "moti": "moon",
+        "bagel": "moon",
+        "nori": "homestead",
+        "honey": "homestead",
+        "flora": "homestead"
+      },
+      "catPosition": {
+        "biome": "moon",
+        "x": -6,
+        "z": -3.2
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+PORTAL_OPEN {"position":[195,0.16,-265],"core":{"active":1,"destinations":66,"latestToken":1,"maxConcurrent":384},"operations":[{"id":"chichi","phase":"OpeningPortal","prepared":true,"started":true,"age":0.2,"arrival":{"x":-449.1663390305355,"y":-0.04475185206077771,"z":595.5146657657352},"from":{"x":195,"y":0.16,"z":-265},"points":[{"x":-449.1663390305355,"y":-0.04475185206077771,"z":595.5146657657352},{"x":-447.8893942892714,"y":-0.3767574847894335,"z":594.7165753024451},{"x":-446.61244954800736,"y":-0.7087631175180893,"z":593.9184848391551}]}],"errors":[]}
+BOARDING {"position":[-445.5997598031388,-0.9778310238075356,593.2627164159596],"core":{"active":0,"destinations":66,"latestToken":1,"maxConcurrent":384},"operations":[],"warehouse":"boarding","errors":[]}
+WAREHOUSE_PROGRESS {"position":[3070,-450.308,1400],"core":{"active":0,"destinations":66,"latestToken":1,"maxConcurrent":384},"operations":[],"warehouse":"airlock-in","errors":[]}
+SPA_REQUEST {"id":"luna","diagnostic":{"free":true,"ownedFree":true,"mood":"happy","job":false,"schedule":{"day":0,"job":"rest","evening":"walk"},"crew":false,"home":false,"resident":false,"friend":false,"leisure":false,"mall":false,"spa":false,"chill":false,"court":false,"meal":false,"swim":false,"pending":false,"gather":false,"npcManualRemaining":-69107.79999998212,"profileManualRemaining":-1795900260224,"profileTrip":false},"ok":true}
+SPA_ARRIVED {"id":"luna","position":[-450,-164.988,767],"support":true,"active":false}
+MALL_ARRIVED {"id":"luna","position":[-450,-156.32,530.2],"visit":{"floor":2,"phase":"inspect","storeId":"mall-nike"},"active":false}
+TRAMPOLINE_ARRIVED {"id":"luna","position":[671,0.7018877858581521,460],"visit":{"phase":"prepare","kind":"bounce"},"active":false,"ops":[]}
+PASS actual Warehouse portal→native fleet and selected SPA-room portal
+PASS original native recall group, resident move/latest token, camera rebase, supported save projection and generic activities

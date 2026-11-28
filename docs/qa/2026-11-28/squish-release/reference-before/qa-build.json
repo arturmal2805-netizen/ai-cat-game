@@ -1,0 +1,8 @@
+{
+  "sha256": "5e126d1dba023d0f6949a585944ebe73bc350ca8f1c7a8f3cc98cc767b32b661",
+  "baseline": "f1abf006e2354ccad74a2c8884699f4562b5c958",
+  "node": "v22.23.5",
+  "head": "49c5038cace06c8e544baa5bd99d26838e291177",
+  "dirty": "?? scripts/__pycache__/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}
