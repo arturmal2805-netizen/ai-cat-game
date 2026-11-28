@@ -1,0 +1,232 @@
+diff --git a/public/cat-teleportation-system.js b/public/cat-teleportation-system.js
+index 55b91bb..daee1b9 100644
+--- a/public/cat-teleportation-system.js
++++ b/public/cat-teleportation-system.js
+@@ -3,7 +3,7 @@ const finite=p=>p&&[p.x,p.y,p.z].every(Number.isFinite);
+ const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+ // The world owns ONE coordinator. Destinations provide their existing physical
+ // navigation and activity callbacks; no geometry, wallet or cat rig is created.
+-export function createCatTeleportationSystem({getActors,effects=null,canTravel=()=>true,canSimulate=()=>true,onBegin=()=>true,onRelocate=()=>{},onError=()=>{},reducedMotion=false,maxConcurrent=48}={}){
++export function createCatTeleportationSystem({getActors,effects=null,canTravel=()=>true,canSimulate=()=>true,onBegin=()=>true,onRelocate=()=>{},onError=()=>{},reducedMotion=false,maxConcurrent=384}={}){
+   const destinations=new Map(),operations=new Map();let serial=0,disposed=false;
+   const actor=id=>getActors().find(a=>a.id===id);
+   const current=op=>!disposed&&operations.get(op.id)===op;
+diff --git a/public/squish-interior-art.js b/public/squish-interior-art.js
+index ef271be..12a6324 100644
+--- a/public/squish-interior-art.js
++++ b/public/squish-interior-art.js
+@@ -1,3 +1,4 @@
++import {decorateSquishInterior} from "./squish-interior-decor.js";
+ import {createSquishEnvironment} from "./squish-environment.js";
+ import * as T from "three";
+ import { bindSquishVisualLOD } from "./squish-visual-lod.js";
+@@ -413,6 +414,7 @@ export function* squishInteriorArtSteps() {
+   }
+   yield;
+   // Finish fixed static draws by material. Tubes do not each cost a draw.
++  yield* decorateSquishInterior({batch,g,mat,gold,cream,pink,violet,white,warm,box,sphere,cylinder,ring,tube,sign});
+   const mergedByMaterial = new Map();
+   for (const b of batches.values()) {
+     let group = mergedByMaterial.get(b.material);
+@@ -438,7 +440,7 @@ export function* squishInteriorArtSteps() {
+     sectors: SQUISH_SECTORS,
+     collectables: placements.length,
+     visualVersion:20,
+-    visualPass:1,
++    visualPass:2,
+     environment: env,
+     update(dt, eye) {
+       visualLOD.update(dt, eye);
+diff --git a/public/squish-soft-body.js b/public/squish-soft-body.js
+index b53772f..ab8c1b6 100644
+--- a/public/squish-soft-body.js
++++ b/public/squish-soft-body.js
+@@ -147,6 +147,16 @@ export class SquishSoftBody {
+       (x * (v * r - w * t) + y * (w * s - u * r) + z * (u * t - v * s)) / 6
+     );
+   }
++  setSlimeMode(mode) {
++    if (!['slime-soft','slime-gooey','slime-ultra'].includes(mode) ||
++        !['slime','slime-soft','slime-gooey','slime-ultra'].includes(this.profile.materialId) || this.contacts.size) return false;
++    // Keep the exact material-space field/history; never reset a toy to switch
++    // an unloaded rheology. Active paws/grips must leave before changing it.
++    this.profile = squishMaterial(mode);
++    this.dynamicProfile = dynamicSquishProfile(mode);
++    this.sleeping=false;this.quietSteps=0;
++    return true;
++  }
+   setContact(
+     id,
+     {
+diff --git a/public/warehouse-world.js b/public/warehouse-world.js
+index cdcfc2f..aa8c920 100644
+--- a/public/warehouse-world.js
++++ b/public/warehouse-world.js
+@@ -1,3 +1,4 @@
++import {createSquishAudio} from "./squish-audio.js";
+ import {catArrivalCandidates,catTeleportDestination} from "./cat-teleport-destinations.js";
+ import { createWarehouseThirdPersonCamera } from "./squish-manual-camera.js";
+ import { createSquishNavigation } from "./squish-navigation.js";
+@@ -59,6 +60,8 @@ export function createWarehouseWorld({
+         getPaws: () => pawContacts.diagnostics,
+       })
+     : null;
++  const materialAudio=createSquishAudio(container,container.ownerDocument.defaultView);
++  let audioSampleAge=0;
+   let selectedMaterial = "jelly",
+     interior = null,
+     interiorPending = null,
+@@ -134,6 +137,26 @@ export function createWarehouseWorld({
+   panel.append(status);
+   button("Закрити", () => exit());
+   container.append(panel);
++  const soundToggle=button('🔇 Звук сквишів',()=>{
++    materialAudio.setEnabled(!materialAudio.enabled);
++    soundToggle.textContent=materialAudio.enabled?'🔊 Звук сквишів':'🔇 Звук сквишів';
++    soundToggle.setAttribute('aria-pressed',String(materialAudio.enabled));
++  },'squishSound');
++  soundToggle.setAttribute('aria-pressed','false');
++  soundToggle.style.cssText='min-height:32px;font-size:12px';
++  const slimeMode=document.createElement('select');slimeMode.dataset.squishSlimeMode='';
++  slimeMode.setAttribute('aria-label','Режим слайму');
++  for(const [value,text] of [['slime-soft','М’який слайм'],['slime-gooey','Тягучий слайм'],['slime-ultra','Глибокий слайм']]){
++    const option=document.createElement('option');option.value=value;option.textContent=text;slimeMode.append(option);
++  }
++  slimeMode.hidden=true;panel.append(slimeMode);
++  slimeMode.onchange=()=>{
++    const solver=interior?.userData.toys.find(t=>t.userData.material==='slime')?.userData.solver;
++    if(!solver?.setSlimeMode(slimeMode.value)){
++      slimeMode.value=solver?.dynamicProfile.materialId||'slime-soft';
++      onError('Спочатку звільни слайм від лапок або захвату.');
++    }
++  };
+   const inspectInterior = button(
+     "✨ Squish Warehouse",
+     () => void openInterior(),
+@@ -265,6 +288,8 @@ export function createWarehouseWorld({
+   async function openInterior(material = selectedMaterial) {
+     selectedMaterial = material;
+     if (!(await ensureInterior())) return false;
++    slimeMode.hidden=material!=='slime';
++    slimeMode.value=interior.userData.toys.find(t=>t.userData.material==='slime')?.userData.solver.dynamicProfile.materialId||'slime-soft';
+     squishPlayer.show(true);
+     const d =
+       SQUISH_DEMONSTRATORS.find((d) => d.id === material) ||
+@@ -527,8 +552,24 @@ export function createWarehouseWorld({
+         pawContacts.flush(dt, interior.userData.toys);
+         testScene?.update(dt);
+       } else pawContacts.clear();
++      if(materialAudio.enabled){
++        const visible=!!interior?.visible&&!container.ownerDocument.hidden;
++        audioSampleAge+=dt;
++        if(!visible){materialAudio.update(dt,[],false);audioSampleAge=0;}
++        else if(audioSampleAge>=.1){
++          const samples=interior.userData.toys.map(toy=>{
++            const s=toy.userData.solver,contacts=[...s.contacts.values()].map(c=>({id:c.contactId,accumulatedCreep:c.dynamic.accumulatedCreep}));
++            let creep=0,depth=0;for(let i=0;i<s.count;i++){creep=Math.max(creep,s.creep[i]);depth=Math.max(depth,s.original[i*3+1]-s.position[i*3+1]);}
++            return{id:toy.uuid,material:toy.userData.material,contacts,maxContactDepth:depth,
++              solver:{contacts:contacts.length,impactEvents:s.impactEvents,totalImpactImpulse:s.totalImpactImpulse,accumulatedCreep:creep,maxDeformation:depth},
++              butter:toy.userData.butter?.diagnostics,crunchy:toy.userData.crunchy?.diagnostics};
++          });
++          materialAudio.update(audioSampleAge,samples,true);audioSampleAge=0;
++        }
++      }
+       debug?.update(dt);
+     },
++    get audioDiagnostics(){return materialAudio.diagnostics;},
+     get pawDiagnostics() {
+       return pawContacts.diagnostics;
+     },
+@@ -678,6 +719,7 @@ export function createWarehouseWorld({
+       pawContacts.clear();
+       squishVisits.clear();
+       squishPlayer.dispose();
++      materialAudio.dispose();
+       debug?.dispose();
+       testScene?.dispose();
+       manualPhysics.reset();
+diff --git a/scripts/audit-squish-interior.mjs b/scripts/audit-squish-interior.mjs
+index df3ea16..4f01a80 100644
+--- a/scripts/audit-squish-interior.mjs
++++ b/scripts/audit-squish-interior.mjs
+@@ -132,6 +132,21 @@ export async function auditSquishInterior({
+   if(process.env.CHICHI_SQUISH_LIGHT_PROBE){
+     const r=await page.evaluate(()=>{const q=__lagoonQA,T=q.THREE,m=q.warehouse().interior.userData.toys[0].userData.meshes[0].material,prepared=q.renderer.properties.get(m).envMap,scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,2),geometry=new T.PlaneGeometry(2,2),material=new T.MeshBasicMaterial({map:prepared,toneMapped:false,depthTest:false}),mesh=new T.Mesh(geometry,material),target=new T.WebGLRenderTarget(336,256),old=q.renderer.getRenderTarget();scene.add(mesh);camera.position.z=1;q.renderer.setRenderTarget(target);q.renderer.render(scene,camera);const pixels=new Uint8Array(336*256*4);q.renderer.readRenderTargetPixels(target,0,0,336,256,pixels);q.renderer.setRenderTarget(old);const canvas=document.createElement('canvas');canvas.width=336;canvas.height=256;canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(pixels),336,256),0,0);const result={raw:canvas.toDataURL('image/png').split(',')[1],maximum:pixels.reduce((a,b,i)=>i%4===3?a:Math.max(a,b),0),mean:pixels.reduce((a,b,i)=>i%4===3?a:a+b,0)/(336*256*3),materialName:m.name};target.dispose();material.dispose();geometry.dispose();return result;});await writeFile(join(review,'probe-map.png'),Buffer.from(r.raw,'base64'));delete r.raw;await writeFile(join(review,'probe-map.json'),JSON.stringify(r,null,2));
+   }
++  if(process.env.CHICHI_SQUISH_UI_AUDIT){
++    await activate('[data-squish-zone="slime"]');
++    const select=page.locator('[data-squish-slime-mode]');await select.waitFor({state:'visible'});
++    const modes=[];for(const mode of ['slime-gooey','slime-ultra','slime-soft']){
++      await select.selectOption(mode);
++      const state=await page.evaluate(()=>{const t=__lagoonQA.warehouse().interior.userData.toys.find(t=>t.userData.material==='slime');return{mode:t.userData.solver.dynamicProfile.materialId,mesh:t.userData.meshes[0].geometry.uuid,contacts:t.userData.solver.contacts.size};});
++      assert.equal(state.mode,mode);assert.equal(state.contacts,0);modes.push(state);
++    }
++    assert.equal(new Set(modes.map(m=>m.mesh)).size,1,'same actual physics mesh across all3rheologies');
++    await activate('[data-squish-sound]');await page.waitForFunction(()=>__lagoonQA.warehouse().audioDiagnostics.unlocked,{timeout:15000});
++    const audio=await page.evaluate(()=>__lagoonQA.warehouse().audioDiagnostics);assert(audio.enabled&&audio.unlocked);assert.equal(audio.maxVoices,4);
++    await activate('[data-squish-sound]');const muted=await page.evaluate(()=>__lagoonQA.warehouse().audioDiagnostics);assert(!muted.enabled);assert.equal(muted.activeVoices,0);
++    await writeFile(join(review,'interior-ui-state.json'),JSON.stringify({modes,audio,muted,audibleListeningVerified:false},null,2));
++    await page.screenshot({path:join(review,'interior-native-controls.png')});
++  }
+   assert.deepEqual(httpErrors, []);
+   await writeFile(
+     join(review, "interior-result.json"),
+diff --git a/scripts/check-aquarium.cjs b/scripts/check-aquarium.cjs
+index 4162dbe..7fd8234 100644
+--- a/scripts/check-aquarium.cjs
++++ b/scripts/check-aquarium.cjs
+@@ -720,12 +720,12 @@ async function localWorker() {
+       if(process.env.CHICHI_FORECOURT_AUDIT){const {auditForecourt}=await import('./audit-forecourt-native.mjs');await auditForecourt({page,review,errors,httpErrors});return;}
+       if(process.env.CHICHI_OCEAN_AREA_AUDIT){const {auditOceanAreaNative}=await import('./audit-ocean-area-native.mjs');await auditOceanAreaNative({page,review,errors,httpErrors,baseline:!!baseline});return;}
+       if(process.env.CHICHI_GLOBAL_BUTTON_AUDIT){const {auditGlobalButton}=await import('./audit-global-button.mjs');await auditGlobalButton({page,review,errors,httpErrors});return;}
+-      if(process.env.CHICHI_TELEPORT_AUDIT){const {auditCatTeleport}=await import('./audit-cat-teleport-native.mjs');await auditCatTeleport({page,review,errors,httpErrors});return;}
++      if(process.env.CHICHI_TELEPORT_AUDIT){const {auditCatTeleport}=await import('./audit-cat-teleport-native.mjs');await auditCatTeleport({page,review,errors,httpErrors});if(process.env.CHICHI_TELEPORT_DISPATCH_AUDIT){const {auditCatTeleportDispatch}=await import('./audit-cat-teleport-dispatch-native.mjs');await auditCatTeleportDispatch({page,review,errors,httpErrors,privateFixture:true});}return;}
+       if(process.env.CHICHI_SPACE_JUMP_AUDIT){const {auditSpaceJump}=await import('./audit-space-jump-native.mjs');await auditSpaceJump({page,review,errors,httpErrors});return;}
+       if(process.env.CHICHI_MANUAL_BUSY_AUDIT){const {auditManualBusy}=await import('./audit-manual-busy-native.mjs');await auditManualBusy({page,review,errors,httpErrors});return;}
+       if(process.env.CHICHI_GLOBAL_MANUAL_AUDIT){const {auditGlobalManual}=await import('./audit-global-manual.mjs');await auditGlobalManual({page,context,browser,base,headers,review,errors,httpErrors});return;}
+       if(process.env.CHICHI_MALL_PALETTE_AUDIT){const {auditMallPaletteNative}=await import('./audit-mall-palette-native.mjs');await auditMallPaletteNative({page,review,errors,httpErrors});return;}
+-      if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='bench'){const {auditSquishBench}=await import('./audit-squish-bench.mjs');await auditSquishBench({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
++      if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='bench'){const {auditSquishBench}=await import('./audit-squish-bench.mjs');await auditSquishBench({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});if(process.env.CHICHI_SQUISH_REVIEW_AFTER_TEMPORAL){await page.evaluate(()=>{const b=__lagoonQA.warehouse().testScene;b.reset();b.setPlaying(false);b.root.visible=false;});const {auditSquishInterior}=await import('./audit-squish-interior.mjs');await auditSquishInterior({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});}return;}
+       if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='interior'){const {auditSquishInterior}=await import('./audit-squish-interior.mjs');await auditSquishInterior({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
+       if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='advanced'){const {auditSquishAdvanced}=await import('./audit-squish-advanced.mjs');await auditSquishAdvanced({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
+       if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='materials'){const {auditSquishMaterials}=await import('./audit-squish-materials.mjs');await auditSquishMaterials({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
+diff --git a/test/cat-teleportation.test.mjs b/test/cat-teleportation.test.mjs
+index 445c90f..4f1acf4 100644
+--- a/test/cat-teleportation.test.mjs
++++ b/test/cat-teleportation.test.mjs
+@@ -88,3 +88,14 @@ test('save/load during recall retains the island command and stores the actual s
+  assert.equal(restored.catLocations.chichi.biome,b.id);assert.equal(restored.catLocations.chichi.y,.16);assert.equal(restored.catLocations.chichi.z,375);assert.equal(restored.coins,game.coins);assert.equal(restored.diamonds,game.diamonds);assert.deepEqual(restored.placements,game.placements);
+  tick(s);assert(await op.result);assert.equal(s.saveProjection(a.id),null);
+ });
++
++test('all129 native-sized guests queue behind12 portal slots without silently dropping invitations',async()=>{
++ const actors=Array.from({length:129},(_,i)=>({id:'guest-'+i,position:new T.Vector3(i*3,.16,-100),radius:.6}));
++ let active=0,peak=0;const slots=new Set(),effects={acquire(){if(slots.size>=12)return null;const e={};slots.add(e);peak=Math.max(peak,++active);return e;},release(e){if(slots.delete(e))active--;},update(){},dispose(){slots.clear();}};
++ const core=createCatTeleportationSystem({getActors:()=>actors,effects}),points=actors.map((_,i)=>({x:100+(i%13)*3,y:-120,z:Math.floor(i/13)*3}));
++ core.register({destinationId:'group',arrivalPoints:()=>points,checkArrival:p=>p.y===-120});
++ const ops=actors.map(a=>core.request(a.id,'group'));assert(ops.every(Boolean),'every free guest is accepted into the bounded queue');await flush();
++ for(let i=0;i<160&&core.operations.size;i++)core.update(.1);
++ assert((await Promise.all(ops.map(o=>o.result))).every(Boolean));assert.equal(core.operations.size,0);assert.equal(peak,12);assert.equal(active,0);assert.equal(new Set(actors.map(a=>a.position.toArray().join(','))).size,129);
++ for(const a of actors)assert.equal(a.position.y,-120);core.dispose();
++});
+diff --git a/test/squish-dynamic-material.test.mjs b/test/squish-dynamic-material.test.mjs
+index 1f49e6d..419422a 100644
+--- a/test/squish-dynamic-material.test.mjs
++++ b/test/squish-dynamic-material.test.mjs
+@@ -240,3 +240,16 @@ test("time-dependent cage motion updates actual visible body and shared support
+     u.dispose();
+   }
+ });
++
++test('existing Slime rheology selector preserves loaded history and rejects changes beneath active paws',()=>{
++ const s=new SquishSoftBody({material:'slime',size:[5,4.4,4.5]});
++ s.setContact('paw',{point:[0,3.3,0],force:42,physicalLoad:true});
++ for(let i=0;i<120;i++)s.step(1/60);
++ assert.equal(s.setSlimeMode('slime-ultra'),false);
++ s.release('paw');const creep=s.creep.slice(),positions=s.position.slice(),time=s.time;
++ assert(s.setSlimeMode('slime-gooey'));assert.equal(s.dynamicProfile.materialId,'slime-gooey');
++ assert.deepEqual(s.creep,creep);assert.deepEqual(s.position,positions);assert.equal(s.time,time);
++ assert(s.setSlimeMode('slime-ultra'));assert(s.dynamicProfile.maximumImmersion>.6);
++ assert.equal(s.setSlimeMode('jelly'),false);
++ assert.equal(new SquishSoftBody({material:'jelly'}).setSlimeMode('slime-soft'),false);
++});

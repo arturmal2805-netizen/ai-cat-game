@@ -1,0 +1,8 @@
+{
+  "sha256": "e43eac28b5539664976f8374eb2aa29dbf35c091176b5c8c4a608320af0cc573",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "07dc0577567d82a80987f5b531625b12ff9b50f1",
+  "dirty": " M public/cat-teleportation-system.js\n M public/squish-interior-art.js\n M public/squish-soft-body.js\n M public/warehouse-world.js\n M scripts/audit-squish-interior.mjs\n M scripts/check-aquarium.cjs\n M test/cat-teleportation.test.mjs\n M test/squish-dynamic-material.test.mjs\n?? scripts/__pycache__/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

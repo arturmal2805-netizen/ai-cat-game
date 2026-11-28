@@ -8,8 +8,11 @@ export async function auditSquishInterior({
   httpErrors,
   desktop,
 }) {
-  const activate = (s) =>
-    desktop ? page.locator(s).click() : page.locator(s).tap();
+  const activate = async (s) => {
+    // A previous developer close-up must never override an authored UI camera.
+    await page.evaluate(()=>delete __lagoonQA.oceanReviewCamera);
+    return desktop ? page.locator(s).click() : page.locator(s).tap();
+  };
   await page.evaluate(() => {
     const q = __lagoonQA;
     q.freeze = false;
@@ -21,13 +24,11 @@ export async function auditSquishInterior({
   });
   await page.waitForFunction(
     () => !!__lagoonQA.islands.get("autumn")?.userData.ocean?.warehouse,
-    { timeout: 240000 },
+    null,{ timeout: 240000 },
   );
   await activate(".warehouse-access");
   await activate("[data-warehouse-interior]");
-  await page.waitForFunction(() => !!__lagoonQA.warehouse().interior, {
-    timeout: 180000,
-  });
+  await page.waitForFunction(() => !!__lagoonQA.warehouse().interior, null, {timeout:180000});
   await page.evaluate(() => {
     const q = __lagoonQA;
     q.manualFrames = true;
@@ -50,14 +51,17 @@ export async function auditSquishInterior({
   const frames = [];
   const shot = async (id) => {
     await step(120);
-    const r = await page.evaluate(() => {
+    const r = await page.evaluate((id) => {
       const q = __lagoonQA,
         w = q.warehouse(),
         a = w.interior.userData.art;
+      const toy=w.interior.userData.toys.find(t=>t.userData.sectorId===id);
+      const expectedTarget=toy?toy.getWorldPosition(new q.THREE.Vector3()).add(new q.THREE.Vector3(0,4,-2)).toArray():null;
       q.drawFrame();
       q.renderer.getContext().finish();
       return {
         raw: q.renderer.domElement.toDataURL("image/png").split(",")[1],
+        expectedTarget,
         camera: {
           position: q.camera.position.toArray(),
           target: q.look.toArray(),
@@ -84,7 +88,8 @@ export async function auditSquishInterior({
           solver: t.userData.solver.diagnostics(),
         })),
       };
-    });
+    },id);
+    if(r.expectedTarget)assert(Math.hypot(...r.camera.target.map((n,i)=>n-r.expectedTarget[i]))<.1,'authored UI camera actually looks at '+id);
     await writeFile(
       join(review, `interior-${id}.png`),
       Buffer.from(r.raw, "base64"),
@@ -141,7 +146,7 @@ export async function auditSquishInterior({
       assert.equal(state.mode,mode);assert.equal(state.contacts,0);modes.push(state);
     }
     assert.equal(new Set(modes.map(m=>m.mesh)).size,1,'same actual physics mesh across all3rheologies');
-    await activate('[data-squish-sound]');await page.waitForFunction(()=>__lagoonQA.warehouse().audioDiagnostics.unlocked,{timeout:15000});
+    await activate('[data-squish-sound]');await page.waitForFunction(()=>__lagoonQA.warehouse().audioDiagnostics.unlocked,null,{timeout:15000});
     const audio=await page.evaluate(()=>__lagoonQA.warehouse().audioDiagnostics);assert(audio.enabled&&audio.unlocked);assert.equal(audio.maxVoices,4);
     await activate('[data-squish-sound]');const muted=await page.evaluate(()=>__lagoonQA.warehouse().audioDiagnostics);assert(!muted.enabled);assert.equal(muted.activeVoices,0);
     await writeFile(join(review,'interior-ui-state.json'),JSON.stringify({modes,audio,muted,audibleListeningVerified:false},null,2));
