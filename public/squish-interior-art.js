@@ -11,7 +11,8 @@ export function* squishInteriorArtSteps() {
   const geometries = new Set(),
     materials = new Set(),
     textures = new Set(),
-    batches = new Map();
+    batches = new Map(),
+    walkSurfaces = [];
   const env=createSquishEnvironment();
   textures.add(env);
   const mat = (options) => {
@@ -78,6 +79,7 @@ export function* squishInteriorArtSteps() {
     position,
     scale = [1, 1, 1],
     rotation = [0, 0, 0],
+    walkable = false,
   ) => {
     const key = geometry.uuid + material.uuid;
     let b = batches.get(key);
@@ -87,7 +89,20 @@ export function* squishInteriorArtSteps() {
     d.scale.set(...scale);
     d.rotation.set(...rotation);
     d.updateMatrix();
-    b.matrices.push(d.matrix.clone());
+    const matrix=d.matrix.clone();
+    b.matrices.push(matrix);
+    if(walkable){
+      // Query-only mesh: the rendered batch and this ray target share the
+      // original cylinder geometry, material and exact instance transform.
+      // It is never attached to the scene or submitted as another draw.
+      const surface=new T.Mesh(geometry,material);
+      surface.name='Warehouse original batched walking surface';
+      surface.matrixAutoUpdate=false;surface.matrixWorldAutoUpdate=false;
+      surface.matrix=matrix;
+      if(!geometry.boundingBox)geometry.computeBoundingBox();
+      surface.userData.walkBounds=geometry.boundingBox.clone().applyMatrix4(matrix);
+      walkSurfaces.push(surface);
+    }
   };
   const tube = (points, r, material, segments = 48) => {
     const geom = g(
@@ -223,8 +238,8 @@ export function* squishInteriorArtSteps() {
   for (const sector of SQUISH_SECTORS) {
     const { x, z, colour } = sector,
       colourMat = mat({ color: colour, roughness: 0.23, clearcoat: 1 });
-    batch(cylinder, gold, [x, -0.14, z], [9, 0.34, 9]);
-    batch(cylinder, colourMat, [x, 0.06, z], [8.8, 0.08, 8.8]);
+    batch(cylinder, gold, [x, -0.14, z], [9, 0.34, 9], [0,0,0], true);
+    batch(cylinder, colourMat, [x, 0.06, z], [8.8, 0.08, 8.8], [0,0,0], true);
     ring(x, 0.14, z, 8.7, warm, 0.05);
     ring(x,-.18,z,8.96,gold,.1);
     ring(x,-.02,z,8.9,neon,.032);
@@ -437,6 +452,7 @@ export function* squishInteriorArtSteps() {
   }
   root.userData = {
     blockers,
+    walkSurfaces,
     sectors: SQUISH_SECTORS,
     collectables: placements.length,
     visualVersion:20,
@@ -447,6 +463,7 @@ export function* squishInteriorArtSteps() {
     },
     dispose() {
       visualLOD.dispose();
+      walkSurfaces.length=0;
       root.removeFromParent();
       geometries.forEach((g) => g.dispose());
       materials.forEach((m) => m.dispose());
