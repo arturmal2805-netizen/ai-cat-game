@@ -83,6 +83,30 @@ test('native AI grounded approach uses the visible platform without inventing so
   }finally{interior.userData.toys.length=0;toy.userData.dispose();toy.removeFromParent();}
 });
 
+test('AI exit caches the real raised landing height and keeps its entire descent ballistic above the cap',()=>{
+  const s=SQUISH_SECTORS[0],toy=createSquishToy();toy.position.set(s.x,0,s.z);interior.add(toy);interior.userData.toys.push(toy);
+  const x=1000+s.x,z=2000+s.z,top=toy.userData.surface(x,z),dt=1/60;
+  try{
+    for(const grounded of [true,false]){
+      const visits=createSquishCatVisits({getInterior:()=>interior,origin:{x:0,z:0},...(grounded?{getGround:(_id,p)=>nav.ground(p,.3)}:{})}),
+        v={id:'exit-fixture',local:{x,y:top+.012,z},activity:{action:'explore'},boat:1,walkPhase:0,squishWanted:true,frame:{}};
+      visits.update(v,dt,0);const state=visits.get(v.id);state.phase='exit';v.manualWanted=true;
+      const positions=[];let target=null,ballistic=0,finished=false;
+      for(let i=0;i<300;i++){
+        const running=visits.update(v,dt,i*dt),current=visits.get(v.id);positions.push(v.local.y);
+        if(current?.from&&!target){target={...current.to};assert.equal(target.x,x);assert.equal(target.z,z+4.8);assert(Math.abs(target.y-floor-(grounded?.472:0))<1e-8);}
+        if(grounded){const support=nav.ground(v.local,.3);if(support&&!support.toy)assert(v.local.y>=support.y-1e-7,'exit trajectory never enters the visible cap before handoff');}
+        if(current?.from&&i>=2){const a=(positions[i]-2*positions[i-1]+positions[i-2])/(dt*dt);assert(Math.abs(a+9.81)<1e-4,'the descent keeps native gravity, without air clamping');ballistic++;}
+        if(!running){finished=true;break;}
+      }
+      assert(finished&&ballistic>10);assert(target);
+      assert(Math.abs(v.local.y-floor-(grounded?.472:0))<1e-8,'omitting the support callback retains the original floor endpoint');
+      assert(v.local.y<=positions.at(-2)+1e-7,'the final grounded handoff does not snap upward');
+      assert.equal(v.local.x,target.x);assert.equal(v.local.z,target.z);
+    }
+  }finally{interior.userData.toys.length=0;toy.userData.dispose();toy.removeFromParent();}
+});
+
 test('disposing the art releases shared platform resources once and removes query ownership',()=>{
   const geometry=art.userData.walkSurfaces[0].geometry,material=art.userData.walkSurfaces[0].material;let geometryDisposals=0,materialDisposals=0;
   geometry.addEventListener('dispose',()=>geometryDisposals++);material.addEventListener('dispose',()=>materialDisposals++);
