@@ -65,7 +65,7 @@ export async function auditCatTeleportDispatch({page,review,errors=[],httpErrors
   const command=async(kind,ids,biome)=>{
     const current=await page.evaluate(()=>__lagoonSaveQA.getGame());
     const next=kind==='gather'?gatherCats(current,biome,{ids}):moveResidentToBiome(current,ids[0],biome);
-    await page.evaluate(next=>__lagoonSaveQA.commit(next),next);
+    await page.evaluate(next=>__lagoonSaveQA.commit(next,true,{snapshotLocations:false}),next);
   };
   const physical=(actor,biome)=>{
     assert(actor.support,actor.id+' retains actual native support');
