@@ -224,3 +224,44 @@ NeedarchiveV20final14frames+UI/source andbothportalnativeoutcomes+phoneaftercomp
 revieweveryframe, refreshtrackers/memory; normalPRready/merge onlyafterallchecks,
 waitALLtest/deploy/pagesSUCCESS and verifyactualliveHTML/JS/CSS+WorkerfullSHA.
 DoNOTendatWIP/promise; useralreadyapprovedpublicationmanytimes. NoAIspend.
+
+## Active continuation — final candidate50818fa (28 November2026)
+
+LATEST: parent /workspace/chichi-squish-v16, codex/warehouse-squish-v16
+remote-verified50818fa; source includes camera rebase and original20lowplatform
+support fix77caeca. PR22 is READY, not draft. Publishedmain remains541293e;
+no new publication claimed. Final Node22 build running, then ONE production
+manual native audit PC (no other GPU active). User saysgo, publication authorized.
+
+Final actual portal/camera/generic/5cat recall native PASS at49c5038: follow
+2.4575→max2.4715m across120m transfer; all4owners and original boats/doors.
+65PC +65PHONE actual material temporal frames PASS, real authored cameras14views
+PASS, phone modes/audio unlock/mute PASS. Audible listening not established.
+Separate evidence branch codex/squish-final-native-evidence VERIFIED
+474ede6c2694be971a70d0182380d64206034c99 holds phone65, productionportal/generic/
+camera, correctedsame-camera BEFORE3 views, phonemode UI. FinalPC65+decor14 source
+evidence inPR at49c5038. Allsource49 fullCI3shards/build/Wranglerdry-run PASS.
+Old externalWorkersBuild checkFAIL is also present on stablepublished541, while
+normal GitHubActions deployment was successful; never bypass requiredpolicy/admin.
+
+Native production manual found real floorbug: original sectorcylinder top is
+A.foot+.472 (.012footclearance) but navusedA.foot. Fixed with query-only meshes
+sharing EXACT20original lowcap geometry/material/matrix, noextra renderdraws;
+bounded actualtriangle rays (0outside/<=10 nearbyfootprobes). Agentf644622 remote,
+parent77caeca resolved ONLYenvconflict preserving latestHDR. AIgroundwalk +
+manualsafeReleaseuseactualsupport<=.65step; originaltoyrelease/flight unchanged.
+Parent16platform/manual/art/decor testsPASS; agent19inclchoreographyPASS.
+No highsidefurniturecaps introduced (scope/aircollisioncomplexity deferred).
+
+First two productionmanual native attempts are PARTIAL/FAIL, not fullPASS:
+UIharness incorrectlyexpected mobilepad ondesktop (fixed), then hardcodedS
+steereddiagonally atactualAIexit yaw andmissedtoy (notgameinputbug). QA now
+choosesclosest8-wayWASD fromactualfollowcamera→actualtoy; noactor/camerateleport.
+Actualpointerpress/recovery/productionChichiAI+highSpacejump already observed;
+finalraisedfloor landing/contact/return rerun pending. ParentQAchangescommitted
+in50818fa, pycacheUNTRACKED neverstage. Build/GPUcodefreeze duringaudit.
+
+Next: nativePCmanualPASS→normalfullCI→normalPR22merge exacthead (noadmin/bypass),
+mainworkflow test/deploy/pagesSUCCESS→actualWorkerfullSHA +PagesHTML/JS/CSSbytes.
+Do notendatWIP. PreserveallV19/V22requirements and honest full3Dfluid/wrapping/
+COM9stageexit/referenceparity/physicalFPS gaps. No secrets/liveworldwrite/AIspend.
