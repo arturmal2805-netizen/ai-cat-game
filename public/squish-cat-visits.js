@@ -4,9 +4,18 @@ import { WAREHOUSE as W } from "./mosasaur-expansion-data.js";
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
 // Local sequence owned by the EXISTING Warehouse visitor, retaining the same
 // native carrier/ship/safe-shore save. Ballistic ascent/descent never teleports.
-export function createSquishCatVisits({ getInterior, origin }) {
+export function createSquishCatVisits({ getInterior, origin, getGround = null }) {
   const owned = new Map();
+  const groundPoint={x:0,y:0,z:0};
+  function supported(v,p){
+    if(!getGround)return null;
+    groundPoint.x=origin.x+p.x;groundPoint.y=p.y;groundPoint.z=origin.z+p.z;
+    const hit=getGround(v.id,groundPoint);
+    return hit&&!hit.toy?hit:null;
+  }
+  function placeOnGround(v){const hit=supported(v,v.local);if(hit)v.local.y=hit.y;}
   function walk(v, to, dt) {
+    const hit=supported(v,to);if(hit)to={...to,y:hit.y};
     const d = distance(v.local, to),
       step = Math.min(d, 3.5 * dt);
     if (d > 0.001) {
@@ -20,6 +29,7 @@ export function createSquishCatVisits({ getInterior, origin }) {
         phase: (v.walkPhase += step * 2.2),
       };
     }
+    placeOnGround(v);
     return d <= step + 0.001;
   }
   function flight(s, v, to, dt) {
@@ -305,6 +315,7 @@ export function createSquishCatVisits({ getInterior, origin }) {
       }
     } else if (s.phase === "exit") {
       if (flight(s, v, base, dt)) {
+        placeOnGround(v);
         v.squishDone = true;
         v.frame.squish = null;
         if (v.manualWanted) {

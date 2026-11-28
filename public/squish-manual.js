@@ -187,10 +187,8 @@ export function createSquishManual({
       releasing = true;
       input = zero;
       pendingJump = false;
-      return (
-        !airborne &&
-        !getNavigation().ground(state || getActor().position, getRadius())?.toy
-      );
+      ensure();
+      return this.safeToRelease;
     },
     get frame() {
       return sample();
@@ -202,13 +200,9 @@ export function createSquishManual({
       return releasing;
     },
     get safeToRelease() {
-      return (
-        releasing &&
-        !airborne &&
-        state &&
-        Math.abs(state.y - floor) < 0.1 &&
-        !getNavigation().ground(state, getRadius())?.toy
-      );
+      if(!releasing||airborne||!state)return false;
+      const ground=getNavigation().ground(state,getRadius());
+      return!!ground&&!ground.toy&&Math.abs(state.y-ground.y)<.1&&Math.abs(ground.y-floor)<=.65;
     },
     reset() {
       state = null;

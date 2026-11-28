@@ -148,6 +148,7 @@ export function createWarehouseWorld({
   const squishVisits = createSquishCatVisits({
       getInterior: () => interior,
       origin,
+      getGround:(id,p)=>navigation.ground(p,getActors().find(a=>a.id===id)?.radius||.6),
     }),
     pawContacts = createSquishCatContacts();
   button(

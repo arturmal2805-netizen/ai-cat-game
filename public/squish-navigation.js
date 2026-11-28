@@ -6,7 +6,27 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
     point = new T.Vector3(),
     ray = new T.Raycaster(),
     delta = new T.Vector3(),
-    box = new T.Box3();
+    box = new T.Box3(),
+    local = new T.Vector3(),
+    down = new T.Vector3(0,-1,0),
+    probe = new T.Vector3(),
+    inverse = new T.Matrix4(),
+    hits = [];
+  function staticHeight(art,p){
+    if(!art?.userData.walkSurfaces?.length)return null;
+    local.set(p.x,p.y,p.z).applyMatrix4(inverse);
+    let height=null;
+    for(const surface of art.userData.walkSurfaces){
+      const bounds=surface.userData.walkBounds;
+      if(local.x<bounds.min.x||local.x>bounds.max.x||local.z<bounds.min.z||local.z>bounds.max.z)continue;
+      surface.matrixWorld.multiplyMatrices(art.matrixWorld,surface.matrix);
+      box.copy(bounds).applyMatrix4(art.matrixWorld);
+      probe.set(p.x,box.max.y+.1,p.z);ray.set(probe,down);ray.near=0;ray.far=box.max.y-box.min.y+.2;
+      hits.length=0;ray.intersectObject(surface,false,hits);
+      if(hits.length){const y=hits[0].point.y+.012;if(height===null||y>height)height=y;}
+    }
+    return height;
+  }
   function query(p, radius = 0.6, from = null, { raw = false } = {}) {
     if (!inside(p, radius)) return null;
     const interior = getInterior();
@@ -25,9 +45,16 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
       )
         return null;
     }
-    let y = floor,
+    const art=interior.userData.art;
+    if(art?.userData.walkSurfaces?.length){art.updateWorldMatrix(true,false);inverse.copy(art.matrixWorld).invert();}
+    const platform=staticHeight(art,p);
+    let staticEdge=floor;
+    if(radius>0)for(const [dx,dz]of [[radius,0],[-radius,0],[0,radius],[0,-radius]]){
+      probe.set(p.x+dx,p.y,p.z+dz);const h=staticHeight(art,probe);if(h!==null)staticEdge=Math.max(staticEdge,h);
+    }
+    let y = Math.max(floor,platform??floor),
       toy = null,
-      edge = floor;
+      edge = staticEdge;
     for (const t of interior.userData.toys) {
       t.getWorldPosition(point);
       const s = t.userData.solver.size;
