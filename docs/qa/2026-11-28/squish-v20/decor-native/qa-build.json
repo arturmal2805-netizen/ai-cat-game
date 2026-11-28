@@ -1,0 +1,8 @@
+{
+  "sha256": "8a524473b736abff389757d2f55420710e64778e148015e3fba609c2fb4d2362",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "705c982dea699ce5f918687f019e7e31645e36df",
+  "dirty": " M docs/specifications/warehouse-access-protection-2026-11-27.json\n M scripts/audit-squish-interior.mjs\n M scripts/check-aquarium.cjs\n?? scripts/__pycache__/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

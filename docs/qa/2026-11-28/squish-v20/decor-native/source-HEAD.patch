@@ -1,0 +1,140 @@
+diff --git a/docs/specifications/warehouse-access-protection-2026-11-27.json b/docs/specifications/warehouse-access-protection-2026-11-27.json
+index ee03e6f..5b0ab41 100644
+--- a/docs/specifications/warehouse-access-protection-2026-11-27.json
++++ b/docs/specifications/warehouse-access-protection-2026-11-27.json
+@@ -16,14 +16,16 @@
+     "public/waterfront-runtime.js",
+     "public/leisure-runtime.js",
+     "public/app.js",
+-    "public/chichi-manual.js"
++    "public/chichi-manual.js",
++    "public/adoption.js",
++    "public/resident-actions.js"
+   ],
+   "frozenFiles": {
+     "package-lock.json": "b3d16d1c9aa17089e38d9dd4805f4177e5e5beac1293c4898e7e8ec964a1ddbe",
+     "package.json": "9802861e43b55082045938dfc6fe0197b3714b60daf28c6380527fcc43fa7165",
+-    "public/adoption.js": "a314764e03f44ad761a212698689b4bee8ed98ea26ba0b1c1070f03867545fee",
++    "public/adoption.js": "7ba733d586fb4988e2c1c8a2c5c91df46b1a4c8b9292282ce457b48fdf646d73",
+     "public/advanced-assets.js": "6c6cdbea1267119d6e43934dbfcae3905ee8d7de74f9e56eb5894fc5126e1d55",
+-    "public/app.js": "a8aaf2d7bb3ceca0553f515f84ba91b14dd8a66de06c23cc37a3cef6401f8f68",
++    "public/app.js": "654b2a03de1f4b76b1b3cb369e2b9ce8c2e3d107df0c936e375a6ac8e7d02bdc",
+     "public/aquarium-assets.js": "0501e2a5c4e0764e3446d40b437755ca6076ac67f765ffa44cb1e49fa3b60575",
+     "public/aquarium-biome.js": "8dfa75d910342f2c25f66526e333ee8b94106b5aac27d5d20a5d638112db18db",
+     "public/aquarium-data.js": "92e9097d774ff682a4c276d085312d5094a88f720baf2e535315f97f06a66e73",
+@@ -290,7 +292,7 @@
+     "public/render-visibility.js": "49d9b92d170f62351da8e2efb2b0e69e55090512b87dd66f3a685b6b86897ce9",
+     "public/renewal-data.js": "a10ed581d32f0789dd95ee92474ff436f139746707a1a5802f26cbf531617b1b",
+     "public/renewed-biomes.js": "a4720f4de3b3fcfbd2b159c78739f5afd8fe9bbf55daa188e2d812c16d655a9c",
+-    "public/resident-actions.js": "5a02b9d61f00fd061f4c3c4aee4e53a7c0e0f5ae7f1da6c8f7d2339d6314e8b8",
++    "public/resident-actions.js": "63557789469b5032330d5ee369eb8eed3927d3f72759ce65a641105e501f28bd",
+     "public/resident-play.js": "cfc096f7bdd4a65ef6efdbee73424bb01e203f351f52ea7743068e18a90ad4c0",
+     "public/resident-preparation.js": "920820433d726b9137e0e2241ac70b4224826ee6b424f3536bf81a16683d7441",
+     "public/resort-pier-link-data.js": "3e83c4fbf51be7bcd0b86bb2ed45d13f59f6253e7837fe81db4b969bc05e4a10",
+@@ -542,8 +544,19 @@
+       {
+         "file": "public/app.js",
+         "old": "695efbcd3f6146a72b44aa6e69060cb62afd5dee9ccf69cfdc92d4c5d395eff0",
+-        "new": "a8aaf2d7bb3ceca0553f515f84ba91b14dd8a66de06c23cc37a3cef6401f8f68"
++        "new": "654b2a03de1f4b76b1b3cb369e2b9ce8c2e3d107df0c936e375a6ac8e7d02bdc"
++      },
++      {
++        "file": "public/adoption.js",
++        "old": "a314764e03f44ad761a212698689b4bee8ed98ea26ba0b1c1070f03867545fee",
++        "new": "7ba733d586fb4988e2c1c8a2c5c91df46b1a4c8b9292282ce457b48fdf646d73"
++      },
++      {
++        "file": "public/resident-actions.js",
++        "old": "5a02b9d61f00fd061f4c3c4aee4e53a7c0e0f5ae7f1da6c8f7d2339d6314e8b8",
++        "new": "63557789469b5032330d5ee369eb8eed3927d3f72759ce65a641105e501f28bd"
+       }
+-    ]
++    ],
++    "sameDestinationCommands": "Explicit V21 movement commands clear only selected stale location records and skip old physical snapshot at commit, retaining normal save format/world sync and exact protected hashes. Other command/reward/economy paths unchanged."
+   }
+ }
+diff --git a/scripts/audit-squish-interior.mjs b/scripts/audit-squish-interior.mjs
+index 4f01a80..fb5cec1 100644
+--- a/scripts/audit-squish-interior.mjs
++++ b/scripts/audit-squish-interior.mjs
+@@ -8,8 +8,11 @@ export async function auditSquishInterior({
+   httpErrors,
+   desktop,
+ }) {
+-  const activate = (s) =>
+-    desktop ? page.locator(s).click() : page.locator(s).tap();
++  const activate = async (s) => {
++    // A previous developer close-up must never override an authored UI camera.
++    await page.evaluate(()=>delete __lagoonQA.oceanReviewCamera);
++    return desktop ? page.locator(s).click() : page.locator(s).tap();
++  };
+   await page.evaluate(() => {
+     const q = __lagoonQA;
+     q.freeze = false;
+@@ -21,13 +24,11 @@ export async function auditSquishInterior({
+   });
+   await page.waitForFunction(
+     () => !!__lagoonQA.islands.get("autumn")?.userData.ocean?.warehouse,
+-    { timeout: 240000 },
++    null,{ timeout: 240000 },
+   );
+   await activate(".warehouse-access");
+   await activate("[data-warehouse-interior]");
+-  await page.waitForFunction(() => !!__lagoonQA.warehouse().interior, {
+-    timeout: 180000,
+-  });
++  await page.waitForFunction(() => !!__lagoonQA.warehouse().interior, null, {timeout:180000});
+   await page.evaluate(() => {
+     const q = __lagoonQA;
+     q.manualFrames = true;
+@@ -50,14 +51,17 @@ export async function auditSquishInterior({
+   const frames = [];
+   const shot = async (id) => {
+     await step(120);
+-    const r = await page.evaluate(() => {
++    const r = await page.evaluate((id) => {
+       const q = __lagoonQA,
+         w = q.warehouse(),
+         a = w.interior.userData.art;
++      const toy=w.interior.userData.toys.find(t=>t.userData.sectorId===id);
++      const expectedTarget=toy?toy.getWorldPosition(new q.THREE.Vector3()).add(new q.THREE.Vector3(0,4,-2)).toArray():null;
+       q.drawFrame();
+       q.renderer.getContext().finish();
+       return {
+         raw: q.renderer.domElement.toDataURL("image/png").split(",")[1],
++        expectedTarget,
+         camera: {
+           position: q.camera.position.toArray(),
+           target: q.look.toArray(),
+@@ -84,7 +88,8 @@ export async function auditSquishInterior({
+           solver: t.userData.solver.diagnostics(),
+         })),
+       };
+-    });
++    },id);
++    if(r.expectedTarget)assert(Math.hypot(...r.camera.target.map((n,i)=>n-r.expectedTarget[i]))<.1,'authored UI camera actually looks at '+id);
+     await writeFile(
+       join(review, `interior-${id}.png`),
+       Buffer.from(r.raw, "base64"),
+@@ -141,7 +146,7 @@ export async function auditSquishInterior({
+       assert.equal(state.mode,mode);assert.equal(state.contacts,0);modes.push(state);
+     }
+     assert.equal(new Set(modes.map(m=>m.mesh)).size,1,'same actual physics mesh across all3rheologies');
+-    await activate('[data-squish-sound]');await page.waitForFunction(()=>__lagoonQA.warehouse().audioDiagnostics.unlocked,{timeout:15000});
++    await activate('[data-squish-sound]');await page.waitForFunction(()=>__lagoonQA.warehouse().audioDiagnostics.unlocked,null,{timeout:15000});
+     const audio=await page.evaluate(()=>__lagoonQA.warehouse().audioDiagnostics);assert(audio.enabled&&audio.unlocked);assert.equal(audio.maxVoices,4);
+     await activate('[data-squish-sound]');const muted=await page.evaluate(()=>__lagoonQA.warehouse().audioDiagnostics);assert(!muted.enabled);assert.equal(muted.activeVoices,0);
+     await writeFile(join(review,'interior-ui-state.json'),JSON.stringify({modes,audio,muted,audibleListeningVerified:false},null,2));
+diff --git a/scripts/check-aquarium.cjs b/scripts/check-aquarium.cjs
+index 7fd8234..78deb08 100644
+--- a/scripts/check-aquarium.cjs
++++ b/scripts/check-aquarium.cjs
+@@ -725,7 +725,7 @@ async function localWorker() {
+       if(process.env.CHICHI_MANUAL_BUSY_AUDIT){const {auditManualBusy}=await import('./audit-manual-busy-native.mjs');await auditManualBusy({page,review,errors,httpErrors});return;}
+       if(process.env.CHICHI_GLOBAL_MANUAL_AUDIT){const {auditGlobalManual}=await import('./audit-global-manual.mjs');await auditGlobalManual({page,context,browser,base,headers,review,errors,httpErrors});return;}
+       if(process.env.CHICHI_MALL_PALETTE_AUDIT){const {auditMallPaletteNative}=await import('./audit-mall-palette-native.mjs');await auditMallPaletteNative({page,review,errors,httpErrors});return;}
+-      if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='bench'){const {auditSquishBench}=await import('./audit-squish-bench.mjs');await auditSquishBench({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});if(process.env.CHICHI_SQUISH_REVIEW_AFTER_TEMPORAL){await page.evaluate(()=>{const b=__lagoonQA.warehouse().testScene;b.reset();b.setPlaying(false);b.root.visible=false;});const {auditSquishInterior}=await import('./audit-squish-interior.mjs');await auditSquishInterior({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});}return;}
++      if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='bench'){const {auditSquishBench}=await import('./audit-squish-bench.mjs');await auditSquishBench({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
+       if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='interior'){const {auditSquishInterior}=await import('./audit-squish-interior.mjs');await auditSquishInterior({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
+       if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='advanced'){const {auditSquishAdvanced}=await import('./audit-squish-advanced.mjs');await auditSquishAdvanced({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}
+       if(process.env.CHICHI_SQUISH_AUDIT&&process.env.CHICHI_SQUISH_STAGE==='materials'){const {auditSquishMaterials}=await import('./audit-squish-materials.mjs');await auditSquishMaterials({page,review,errors,httpErrors,desktop:!!process.env.CHICHI_DESKTOP});return;}

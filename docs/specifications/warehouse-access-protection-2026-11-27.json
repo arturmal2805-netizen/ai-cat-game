@@ -18,7 +18,8 @@
     "public/app.js",
     "public/chichi-manual.js",
     "public/adoption.js",
-    "public/resident-actions.js"
+    "public/resident-actions.js",
+    "public/chichi-camera.js"
   ],
   "frozenFiles": {
     "package-lock.json": "b3d16d1c9aa17089e38d9dd4805f4177e5e5beac1293c4898e7e8ec964a1ddbe",
@@ -85,7 +86,7 @@
     "public/cat-view-policy.js": "83aab88b4aed15a2737e93a1086169b5d4080d1856e5c2a2a2740d048415d18c",
     "public/cat-wealth.js": "403839f28b653069cc49d82655a10bb77738a6e54b6738529c0d74f58e7b722e",
     "public/catalog-previews.js": "13c30d54db9a77acf4b38544903be6ca88a4ba797774cfd9e5c65bb67fa95bb5",
-    "public/chichi-camera.js": "4fb07aa8c69ecd2211f4d397757a9cfdbb414ec3f9e21eabef9584bafe78c52c",
+    "public/chichi-camera.js": "74db31a4d95775403fe1f52ad7a58a0321275e4b704cdc66f70d82d0712cdfa4",
     "public/chichi-manual.js": "a8b8301e4643e16724de49c33200c7c18e75ed8b49d733ac72f7ffebf28812d9",
     "public/chichi-model.js": "a286b22eacca7813e1c6d59b3b672034b5f6b74ed7ac7c270390bdf71e96a59d",
     "public/chichi-sculpt.js": "9a3059bfad8189a1aacee15c07ced1496259f6f0d24fc7a7855559e41250a9c8",
@@ -555,8 +556,14 @@
         "file": "public/resident-actions.js",
         "old": "5a02b9d61f00fd061f4c3c4aee4e53a7c0e0f5ae7f1da6c8f7d2339d6314e8b8",
         "new": "63557789469b5032330d5ee369eb8eed3927d3f72759ce65a641105e501f28bd"
+      },
+      {
+        "file": "public/chichi-camera.js",
+        "old": "4fb07aa8c69ecd2211f4d397757a9cfdbb414ec3f9e21eabef9584bafe78c52c",
+        "new": "74db31a4d95775403fe1f52ad7a58a0321275e4b704cdc66f70d82d0712cdfa4"
       }
     ],
-    "sameDestinationCommands": "Explicit V21 movement commands clear only selected stale location records and skip old physical snapshot at commit, retaining normal save format/world sync and exact protected hashes. Other command/reward/economy paths unchanged."
+    "sameDestinationCommands": "Explicit V21 movement commands clear only selected stale location records and skip old physical snapshot at commit, retaining normal save format/world sync and exact protected hashes. Other command/reward/economy paths unchanged.",
+    "followCamera": "Optional rebase method used only by new portal relocation shifts cached world points while preserving existing follow transition/zoom/mode. Every original method is unchanged; native camera regressions cover ordinary paths."
   }
 }
