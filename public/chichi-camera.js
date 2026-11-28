@@ -36,6 +36,15 @@ export function createChichiCamera(
       return enabled;
     },
     setEnabled,
+    // A portal changes the coordinate frame, not the follow mode. Preserve
+    // the current blend/zoom and translate every cached world-space point so
+    // an unfinished transition or occlusion fallback cannot revisit the origin.
+    rebase(delta, look) {
+      for (const point of [face, eye, normalEye, normalLook, fromEye, fromLook, lastLook, lastSafeEye]) point.add(delta);
+      camera.position.add(delta);
+      look.add(delta);
+      camera.updateMatrixWorld();
+    },
     setTarget(nextHead, look) {
       if (head === nextHead) return;
       fromEye.copy(camera.position);
