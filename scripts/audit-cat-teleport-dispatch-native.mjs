@@ -151,15 +151,15 @@ export async function auditCatTeleportDispatch({page,review,errors=[],httpErrors
       await step(1);await page.waitForTimeout(0);
     }
     const moved=await read([followed],true),moveCallbacks=await page.evaluate(()=>__lagoonQA.dispatchAudit.moveCallbacks);
+    const cameraDistance=s=>Math.hypot(...s.camera.position.map((v,i)=>v-s.actors[0].position[i]));
+    const initialDistance=cameraDistance(cameraBefore),maxDistance=Math.max(...cameraFrames.map(cameraDistance));
+    report.sections.moveAndCancel={oldOp,currentOp,moveCallbacks,cameraBefore,cameraFrames,finished:moved,initialDistance,maxDistance};await write();
     assert.equal(moved.results['move-old'].result,false);assert.equal(moved.results['move-current'].result,true);
     assert.deepEqual(moveCallbacks,{old:0,current:1});physical(moved.actors[0],'homestead');
     assert(Math.hypot(moved.actors[0].position[0]-latestTarget.x,moved.actors[0].position[2]-latestTarget.z)<=14.1);
-    const cameraDistance=s=>Math.hypot(...s.camera.position.map((v,i)=>v-s.actors[0].position[i]));
-    const initialDistance=cameraDistance(cameraBefore),maxDistance=Math.max(...cameraFrames.map(cameraDistance));
     assert(cameraBefore.camera.following&&moved.camera.following);
     assert(Math.hypot(...moved.actors[0].position.map((v,i)=>v-cameraBefore.actors[0].position[i]))>80,'camera audit includes an actual distant coordinate jump');
     assert(maxDistance<Math.max(25,initialDistance+8),'followed camera remains near its actual cat instead of flying across the map');
-    report.sections.moveAndCancel={oldOp,currentOp,moveCallbacks,cameraBefore,cameraFrames,finished:moved,initialDistance,maxDistance};await write();
 
     // An existing free HOME_OBJECT exercises generic native dispatch/activity.
     const resident=ids[1],decision=manualInteraction(worldSnapshot(await page.evaluate(()=>__lagoonSaveQA.getGame())),{activityId:'chichi-bed'},'happy');

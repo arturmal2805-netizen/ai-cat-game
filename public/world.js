@@ -6302,7 +6302,7 @@ export function createWorld(container, initialGame, callbacks = {}, {residentMod
     effects:createCatPortalVisuals(scene,{getCamera:()=>camera}),reducedMotion:reduced,
     canTravel:id=>!(id==='chichi'&&(manualWalk?.airborne||submarine?.active))&&!waterfront?.unsafe(id)&&!warehouseVisits?.has(id)&&!resortSpa?.transportFrame(id)&&resortSpa?.canTeleport(id)!==false&&!draggingCat,
     onBegin:(id,op)=>{teleportBeginning.add(id);try{mall?.detachForTeleport(id);if(id==='chichi'){manualWalk?.stop();callbacks.onControlChichi?.();cancelHeroActivity(!!op.metadata?.ticket);heroGather=null;jobs.cancel(id);crew.cancel(id);housingLife.cancel?.(id);}else{cancelResident(id,!!op.metadata?.ticket);const n=npcs.get(id);if(n){n.leisureBiome=op.destination.worldId;n.manualUntil=performance.now()+60000;}}return true;}finally{teleportBeginning.delete(id);}},
-    onRelocate:(id,op)=>{if(faceCamera.enabled&&followedCatId===id){faceCamera.setEnabled(false,look);const delta=new THREE.Vector3().subVectors(op.arrival,op.from);look.add(delta);desiredLook.add(delta);camera.position.add(delta);camera.updateMatrixWorld();faceCamera.setEnabled(true,look);}},onError:message=>callbacks.onReaction?.(message)});
+    onRelocate:(id,op)=>{if(faceCamera.enabled&&followedCatId===id){const delta=new THREE.Vector3().subVectors(op.arrival,op.from);faceCamera.rebase(delta,look);desiredLook.add(delta);}},onError:message=>callbacks.onReaction?.(message)});
   for(const owner of [mall,resortSpa,waterfront,warehouseVisits])for(const entry of owner.teleportDestinations())catTeleport.register(entry);
   syncTeleportDestinations();
   requestAnimationFrame(loop);
