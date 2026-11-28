@@ -177,3 +177,27 @@ variety remain visibly behind the supplied art), full3Dfluid wrapping, nativecal
 ultrabuoancy, COMweightshift, complete9stage stickyexit, everypose/impactlevel/full
 video/AI/audio acceptance and physicaldeviceFPS. Existing exact V19tracker remains
 mandatory. Neither CI nor nativepass means the user visually approved this work.
+
+## Final release-candidate correction — 2026-11-28
+
+Camera rebase is integrated at49c5038: actual production 120m transfer keeps
+follow distance2.4575–2.4715m. Four owners, five-resident recall/latest-command
+replacement, generic hero/resident send and safe save projection native PASS.
+Full source49c5038 CI3shards/build/Wrangler dry-run PASS. PR deploy/pages skips
+are expected; publication is still pending and must be verified on main.
+
+All65 real phone temporal states now PASS in addition to65PC. Exact mobile,
+production portal/camera/generic and corrected same-camera BEFORE evidence is
+remote-verified on codex/squish-final-native-evidence at474ede6c2694be971a70d0182380d64206034c99.
+Phone emulation is not a physical-device FPS measurement. Art comparison remains
+visibly short of the supplied reference; all advanced limitations above remain.
+
+Production native manual review found the visible .472m sector platform absent
+from navigation.77caeca adds query-only meshes sharing the exact original20 low
+cylinder cap geometries/materials/matrices, bounded nearby triangle queries and
+.012m foot clearance. Rendering/geometry/exterior/ten anchors unchanged. AI ground
+approach/exit and safe manual release now use this real static support. Existing
+toy release/9.81 flight and global controller remain unchanged.16 integrated
+platform/manual/art/decor tests PASS; final production input rerun pending.
+The audit chooses actual native WASD toward the toy from the authored exit yaw,
+rather than assuming S always faces the target. No actor/camera placement hack.

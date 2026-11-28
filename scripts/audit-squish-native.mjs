@@ -64,6 +64,9 @@ export async function auditRelease({
       return {
         raw: q.renderer.domElement.toDataURL("image/png").split(",")[1],
         solver: s.diagnostics(),
+        actorPosition:q.chichiCarrier.position.toArray(),
+        actorYaw:q.chichiCarrier.rotation.y,
+        actualInput:q.manualWalk().inputState,
         surfaceMaterial: {
           roughness: t.userData.meshes[0].material.roughness,
           opacity: t.userData.meshes[0].material.opacity,
@@ -380,8 +383,8 @@ export async function auditRelease({
         console.log("SQUISH_MANUAL_TRACE", JSON.stringify(manualTrace.at(-1)));
       }
       if (
-        st.manual === "chichi" &&
-        (await page.locator(".chichi-walk-controls").isVisible())
+        st.manual === "chichi" && st.active &&
+        (desktop || (await page.locator(".chichi-walk-controls").isVisible()))
       ) {
         ready = true;
         break;
@@ -419,19 +422,23 @@ export async function auditRelease({
     const floor = await page.evaluate(
       () => __lagoonQA.chichiCarrier.position.y,
     );
+    const plan=await page.evaluate(()=>{
+      const q=__lagoonQA,T=q.THREE,p=q.chichiCarrier.position,t=q.warehouse().interior.userData.toys.find(t=>t.userData.material===q.squishReviewMaterial).getWorldPosition(new T.Vector3()),forward=new T.Vector2(q.look.x-q.camera.position.x,q.look.z-q.camera.position.z).normalize(),side=new T.Vector2(forward.y,-forward.x),desired=new T.Vector2(t.x-p.x,t.z-p.z).normalize();
+      const options=[['KeyW',1,0],['KeyS',-1,0],['KeyA',0,1],['KeyD',0,-1],['KeyW','KeyA',1,1],['KeyW','KeyD',1,-1],['KeyS','KeyA',-1,1],['KeyS','KeyD',-1,-1]];
+      let best=null;for(const option of options){const f=option.at(-2),r=option.at(-1),v=forward.clone().multiplyScalar(f).addScaledVector(side,r).normalize(),score=v.dot(desired);if(!best||score>best.score)best={keys:option.slice(0,-2),score};}
+      return{...best,from:p.toArray(),target:t.toArray(),cameraForward:forward.toArray(),policy:'Native WASD aims at actual toy from current authored AI exit yaw; no actor or camera coordinate mutation.'};
+    });
+    await writeFile(join(review,'manual-input-plan.json'),JSON.stringify(plan,null,2));
     let controlCdp;
     if (desktop) {
-      await page.keyboard.down("KeyS");
+      for(const key of plan.keys)await page.keyboard.down(key);
       await page.keyboard.down("Space");
     } else {
-      const points = await page.evaluate(() =>
-        [
-          '.chichi-walk-controls [data-walk-key="KeyS"]',
-          "[data-warehouse-jump]",
-        ].map((s, i) => {
+      const points = await page.evaluate(keys =>
+        [...keys.map(key=>'.chichi-walk-controls [data-walk-key="'+key+'"]'),"[data-warehouse-jump]"].map((s, i) => {
           const r = document.querySelector(s).getBoundingClientRect();
           return { x: r.x + r.width / 2, y: r.y + r.height / 2, id: 51 + i };
-        }),
+        }),plan.keys,
       );
       controlCdp = await page.context().newCDPSession(page);
       await controlCdp.send("Input.dispatchTouchEvent", {
@@ -449,7 +456,7 @@ export async function auditRelease({
       "keyboard/touch produces real high jump, not a camera animation",
     );
     if (desktop) {
-      await page.keyboard.up("KeyS");
+      for(const key of plan.keys)await page.keyboard.up(key);
       await page.keyboard.up("Space");
     } else {
       await controlCdp.send("Input.dispatchTouchEvent", {
@@ -482,6 +489,7 @@ export async function auditRelease({
         ),
       };
     });
+    await writeFile(join(review,'manual-landing-state.json'),JSON.stringify({floor,height,plan,landed},null,2));
     assert.equal(landed.manual, "chichi");
     assert(landed.contacts > 0, "manual actor actually loads soft surface");
     assert(landed.paws.every((p) => Math.abs(p.error) < 0.06));
