@@ -314,7 +314,8 @@ export function createSquishCatVisits({ getInterior, origin, getGround = null })
         s.age = 0;
       }
     } else if (s.phase === "exit") {
-      if (flight(s, v, base, dt)) {
+      const landing=!s.from?supported(v,base):null;
+      if (flight(s, v, landing?{...base,y:landing.y}:base, dt)) {
         placeOnGround(v);
         v.squishDone = true;
         v.frame.squish = null;
