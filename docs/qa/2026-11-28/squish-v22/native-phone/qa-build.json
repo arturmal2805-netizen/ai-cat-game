@@ -1,0 +1,8 @@
+{
+  "sha256": "8a524473b736abff389757d2f55420710e64778e148015e3fba609c2fb4d2362",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "85c102794c1bafa37b53aef46e02c67ba61055a5",
+  "dirty": " M docs/SQUISH_V20_V21_IMPLEMENTATION_TRACKER.md\n?? scripts/__pycache__/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

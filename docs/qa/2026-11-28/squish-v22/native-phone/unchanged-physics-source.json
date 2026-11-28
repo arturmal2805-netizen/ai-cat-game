@@ -1,0 +1,170 @@
+[
+  {
+    "file": "squish-materials.js",
+    "captured": "619d3420b603bc029d07decadd1e8ef7d865a4fa07ad5046fd914d234ce2d81c",
+    "release49": "619d3420b603bc029d07decadd1e8ef7d865a4fa07ad5046fd914d234ce2d81c",
+    "equal": true
+  },
+  {
+    "file": "squish-cloud-geometry.js",
+    "captured": "55398b3c8eb1eb981328610186579a98ab58e8219eb8dbf33a30c0c509ea0de3",
+    "release49": "55398b3c8eb1eb981328610186579a98ab58e8219eb8dbf33a30c0c509ea0de3",
+    "equal": true
+  },
+  {
+    "file": "squish-giant.js",
+    "captured": "41f1ffe355b6190505237ab46cc674784908721329e6a21dbf725aa44885cd89",
+    "release49": "41f1ffe355b6190505237ab46cc674784908721329e6a21dbf725aa44885cd89",
+    "equal": true
+  },
+  {
+    "file": "squish-physics-lod.js",
+    "captured": "f038fc8f39a2e64c9c7ca55c510f59e7ecc97c66ffe8d5119c7a8085d4e1de29",
+    "release49": "f038fc8f39a2e64c9c7ca55c510f59e7ecc97c66ffe8d5119c7a8085d4e1de29",
+    "equal": true
+  },
+  {
+    "file": "squish-test-scene.js",
+    "captured": "bf0ef576c063ddcdbd1d82c0a1a0edc4d38a1dc6b430046987609333502f8385",
+    "release49": "bf0ef576c063ddcdbd1d82c0a1a0edc4d38a1dc6b430046987609333502f8385",
+    "equal": true
+  },
+  {
+    "file": "squish-butter.js",
+    "captured": "f6b360d17f815bca141182e9759d0a0ecb8f46c83aa12c57792a50f81f662415",
+    "release49": "f6b360d17f815bca141182e9759d0a0ecb8f46c83aa12c57792a50f81f662415",
+    "equal": true
+  },
+  {
+    "file": "squish-interior-decor.js",
+    "captured": "6151c22ed46a6201d416a0ee0b4ebe49512ab5c8e8f78659f24db1334db1e44d",
+    "release49": "6151c22ed46a6201d416a0ee0b4ebe49512ab5c8e8f78659f24db1334db1e44d",
+    "equal": true
+  },
+  {
+    "file": "squish-dynamic-material.js",
+    "captured": "038f3524ebd895e6ebfea4e39d79df7e92f9ea31e28cdea0762520b57d974100",
+    "release49": "038f3524ebd895e6ebfea4e39d79df7e92f9ea31e28cdea0762520b57d974100",
+    "equal": true
+  },
+  {
+    "file": "squish-navigation.js",
+    "captured": "ed56e77e343b3ea30ac40bc09d3f163bce99a1b55b567342edee1b15cab63d64",
+    "release49": "ed56e77e343b3ea30ac40bc09d3f163bce99a1b55b567342edee1b15cab63d64",
+    "equal": true
+  },
+  {
+    "file": "squish-model.js",
+    "captured": "937213971f48011dd5d4537381d8ed0ffab7e510f8d3f63814897f1fa36918b4",
+    "release49": "937213971f48011dd5d4537381d8ed0ffab7e510f8d3f63814897f1fa36918b4",
+    "equal": true
+  },
+  {
+    "file": "squish-cat-choreography.js",
+    "captured": "29c49e8e713821edb18bd0b4750e7be0cac75e58a024989abacab9adbc5f0097",
+    "release49": "29c49e8e713821edb18bd0b4750e7be0cac75e58a024989abacab9adbc5f0097",
+    "equal": true
+  },
+  {
+    "file": "squish-audio.js",
+    "captured": "1769f735dc3b3fa1d2925855816e171ecf5d6774252b1f32224254e537f98e89",
+    "release49": "1769f735dc3b3fa1d2925855816e171ecf5d6774252b1f32224254e537f98e89",
+    "equal": true
+  },
+  {
+    "file": "squish-crunchy.js",
+    "captured": "d2bfcaa70106e7a4530a91be4595882d330891bf522abe3634358058ffb68050",
+    "release49": "d2bfcaa70106e7a4530a91be4595882d330891bf522abe3634358058ffb68050",
+    "equal": true
+  },
+  {
+    "file": "squish-soft-body.js",
+    "captured": "8fa018f4014dcc4f868b02f013b968872e6e1c4ca806bce4317db4d5534b41c6",
+    "release49": "8fa018f4014dcc4f868b02f013b968872e6e1c4ca806bce4317db4d5534b41c6",
+    "equal": true
+  },
+  {
+    "file": "squish-diagnostics.js",
+    "captured": "05aae606864fff4da17dfb8812e1ef678d5a0a0fa80c3cc2f6fceb8d77e40891",
+    "release49": "05aae606864fff4da17dfb8812e1ef678d5a0a0fa80c3cc2f6fceb8d77e40891",
+    "equal": true
+  },
+  {
+    "file": "squish-interior-layout.js",
+    "captured": "ec1a792c129530dd9792521ab30c0c9caea30a93bfbe69d01b2e0cf3e4bc5f72",
+    "release49": "ec1a792c129530dd9792521ab30c0c9caea30a93bfbe69d01b2e0cf3e4bc5f72",
+    "equal": true
+  },
+  {
+    "file": "squish-player.js",
+    "captured": "0fa31e0d65dcbfcd103de3487e72518c8044bae615ef80b036d844977b2c1ebd",
+    "release49": "0fa31e0d65dcbfcd103de3487e72518c8044bae615ef80b036d844977b2c1ebd",
+    "equal": true
+  },
+  {
+    "file": "squish-slime-merge.js",
+    "captured": "ee936c83876aabdbe7a2bbba9269f5d724f58ac5c877eff94703d83c0e09713c",
+    "release49": "ee936c83876aabdbe7a2bbba9269f5d724f58ac5c877eff94703d83c0e09713c",
+    "equal": true
+  },
+  {
+    "file": "squish-gpu-cage.js",
+    "captured": "7763ebf5a4b90b8931328662061bf358b2e19eb61ed0c3ffc0c04dd18935f293",
+    "release49": "7763ebf5a4b90b8931328662061bf358b2e19eb61ed0c3ffc0c04dd18935f293",
+    "equal": true
+  },
+  {
+    "file": "squish-manual.js",
+    "captured": "3d4a9769bc55d6ed0b9ec51ad858b2acac6a90390a429314af8f17dd73f0becc",
+    "release49": "3d4a9769bc55d6ed0b9ec51ad858b2acac6a90390a429314af8f17dd73f0becc",
+    "equal": true
+  },
+  {
+    "file": "squish-cat-visits.js",
+    "captured": "199694d114fdfb77a3dca676567cb5bdb1229b193a769882f8a6f810e032732a",
+    "release49": "199694d114fdfb77a3dca676567cb5bdb1229b193a769882f8a6f810e032732a",
+    "equal": true
+  },
+  {
+    "file": "squish-foam.js",
+    "captured": "5b067725d1108134db188edd79607eedb6da68bb04e9eb3c64353d81aaaa6dfb",
+    "release49": "5b067725d1108134db188edd79607eedb6da68bb04e9eb3c64353d81aaaa6dfb",
+    "equal": true
+  },
+  {
+    "file": "squish-interior-art.js",
+    "captured": "74bdebcb11299032f877bd117ce8528b847d675f28fc9496d6d9dbd0a4666088",
+    "release49": "74bdebcb11299032f877bd117ce8528b847d675f28fc9496d6d9dbd0a4666088",
+    "equal": true
+  },
+  {
+    "file": "squish-cat-contacts.js",
+    "captured": "df68df44103b3e9b21a5a8cd5af0d19141d3935d5991300b5e5a8f288adbf86f",
+    "release49": "df68df44103b3e9b21a5a8cd5af0d19141d3935d5991300b5e5a8f288adbf86f",
+    "equal": true
+  },
+  {
+    "file": "squish-visual-lod.js",
+    "captured": "48e447cd6c101b6fd24b0d9509d223f590be438d0db16fd3f049b8d7faeb59a2",
+    "release49": "48e447cd6c101b6fd24b0d9509d223f590be438d0db16fd3f049b8d7faeb59a2",
+    "equal": true
+  },
+  {
+    "file": "squish-manual-camera.js",
+    "captured": "3402d8d2c4b288f156dd4df3d57f4230353ef889f6c929620ed3d75923e68457",
+    "release49": "3402d8d2c4b288f156dd4df3d57f4230353ef889f6c929620ed3d75923e68457",
+    "equal": true
+  },
+  {
+    "file": "squish-environment.js",
+    "captured": "06b84dc6b27fcf405d0d7beb608bea63cb84d3bf9a305a6c2de840e69a5ce576",
+    "release49": "06b84dc6b27fcf405d0d7beb608bea63cb84d3bf9a305a6c2de840e69a5ce576",
+    "equal": true
+  },
+  {
+    "file": "squish-slime.js",
+    "captured": "66f3ac309d123f01d757c666ccbcf366b691f1796762155937314e3e802e1e2f",
+    "release49": "66f3ac309d123f01d757c666ccbcf366b691f1796762155937314e3e802e1e2f",
+    "equal": true
+  }
+]
