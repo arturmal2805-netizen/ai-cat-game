@@ -1,17 +1,19 @@
-# Current — Squish Warehouse release candidate, 28 November2026
+# Current — Squish Warehouse merged, 29 November2026
 
 ## Source and publication
 
 - Active `/workspace/chichi-squish-v16`, branch `codex/warehouse-squish-v16`.
 - Latest remote verified **462b33b2f6af46d804ae879b4dfa05dbacb83eb5**.
-- PR22 READY: https://github.com/arturmal2805-netizen/ai-cat-game/pull/22 .
-- Published main still **541293e6f5d9ba24e0f71485820e4e2547e01da8**.
+- PR22 normally SQUASH MERGED, no admin/bypass: https://github.com/arturmal2805-netizen/ai-cat-game/pull/22 .
+- Main **2828973a15de1c17dbcfb4376a822038a51b345b**, same exact public tree as462b33b:
+  **4021f79556d501db0669803b73a5bc19e9d0dd0b**. Main publication workflow **46238432684** running.
+- Last verified LIVE release still **541293e6f5d9ba24e0f71485820e4e2547e01da8**.
   No new publication claimed. User repeatedly authorized publication and parallel
   work; finish it without repeated permission questions or ending at WIP.
-- Current full CI **46192566136** targets462b33b. Prior49c5038 full3shards,
+- Exact source462b33b full CI **46192566136** PASSED all3shards+test/build/dry-run. Prior49c5038 full3shards,
   independentbuild andWranglerdry-run PASS (46189977512). PR deploy/pages skip
-  is expected and is not publication. Wait exact-candidate fullCI, normal merge,
-  then main test/deploy/pages and actual HTTP+Worker fullSHA. No admin/bypass.
+  is expected and is not publication. Exact candidateCI and normal merge DONE;
+  wait main test/deploy/pages and actual HTTP+Worker fullSHA. No admin/bypass.
 - External obsolete `Workers Builds: chichi-cat-world` reportsFAIL also on stable
   published541; normal GitHubActions deploy was successful. Do not call allchecks
   green or reconfigure Cloudflare integration.
@@ -25,10 +27,11 @@ actual S+D+Space,4.48695m rise above platform, actual Jelly landing4contacts,
 max paw/actualtriangleerror.000769m, safeReturn, noGL/HTTP faults. No actor/camera
 coordinate mutation. Final source462b33b adds supported AI exit trajectory below.
 
-**ONE GPU currently active:** final phone production manual path, source462b33b,
-execsession2860, `/workspace/qa/squish-v22-production-manual-phone` and `.log`.
-Do not start another GPU or edit/build parent source while it captures. Need both
-manual-native-result andprototype-result passed with emptyerrors.
+Final phone production manual source462b33b PASS, no GPU currently running:
+`/workspace/qa/squish-v22-production-manual-phone` and`.log`; bothnativeResultfiles
+passed, noJS/HTTP,4actualcontacts, maxpawerror.000552m and4.48695mSpaceheight.
+Phone includes final actual-cap AI exit trajectory. EveryoriginalPNG/JSON/source
+snapshot/gzipbundle/overlay/log hashed and archived withPCproof below.
 
 Earlier actual native130 temporal frames PASS:65PC +65PHONE for5materials, original
 createCat/four skinned paws/83.385N staticweight/fixed60, load0,.2,.5,1,2,4,6,10s
@@ -49,10 +52,11 @@ Luna actualSPA -164.988→MallNikefloor2 -156.32→net.7018878. Camera2.4575→m
 across120m transfer; originalcat/carrierIDs retained.
 
 Separate remoteevidence branch `codex/squish-final-native-evidence` at
-**474ede6c2694be971a70d0182380d64206034c99**: phone65, finalproductionportals/camera,
-corrected actualsame-camera BEFORE3views, phoneUI. Agentv21_remaining_dispatch
-currently archiving PCmanual+16/25CPUlogs and eventualphone PASS into separate
-evidence worktree/branch only. Do notpush evidenceHEAD toPR source.
+**5239adb05058c185f48f9f384d2b34d2ca1fbe5b** (remoteverified): phone65, finalproductionportals/camera,
+corrected actualsame-camera BEFORE3views, phoneUI, BOTHproductionmanualPC+phone,
+16/25CPUlogs underdocs/qa/2026-11-28/squish-v22/production-manual. Agentfailed
+usageLimit beforearchive; parentfinished it. Actual evidenceworktree
+/workspace/chichi-squish-final-native-evidence. Do notpush evidenceHEAD toPRsource.
 
 ## Latest real bug fixes
 
@@ -89,12 +93,15 @@ authorizedexacthashupdates. No playerworldwrites, no paidAI calls.
 
 ## Next concrete steps
 
-1. Finish phone productionmanual run; inspect actualimages/results, archiveexactsource.
-2. Exact462b33bfullCI→normalPR22merge→mainalltest/deploy/pagesSUCCESS.
-3. Verify Worker `/api/status` fullmainSHA/protocol/cloudSave plus actualPages
-   HTML/JS/CSS fingerprints. Query?v alone is not evidence.
-4. Refresh thisrecord with merge/liveproof and finaluserlink; do notclaimallV22
-   requirementsdone orreferenceparity.
+1. Wait main workflow46238432684 alltest/deploy/pagesSUCCESS (started07:32UTC29Nov).
+2. Run prepared read-only `/workspace/qa/verify-squish-release.mjs` with fullmainSHA
+   usingNode22 fromparent. It independentlybundles exactidenticalpublictree with
+   productionoptions andcomparesactualliveHTML/JS/CSShashes plusWorkerstatus/header/
+   cloudSave/protocol. Expected JS34ad57d48ea376ca..., CSS6009872ae8865f57...,
+   HTMLdee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8.
+   No paidinference orplayerworldwrites. Evidencefolder `/workspace/qa/squish-release-2828973a`.
+3. Archive livereceipt+helper/workflowreceipt to evidencebranch, updateCURRENT
+   liveSHA and giveuseractualsiteURL. Do notendatWIP or claimallV22complete.
 
 Node22 PATH `/home/agent/.npm/_npx/52027bd8fc0022aa/node_modules/.bin`.
 OneGPU only; privateSQLite; no secrets/liveworlds inGit. Neverstagepycache.
