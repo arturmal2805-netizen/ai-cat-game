@@ -1,0 +1,55 @@
+{
+  "main": "2828973a15de1c17dbcfb4376a822038a51b345b",
+  "source": "462b33b2f6af46d804ae879b4dfa05dbacb83eb5",
+  "rootTree": "cf1963c7df7370359e7a0a148f3de84e0ed686a2",
+  "files": {
+    "README.md": {
+      "bytes": 2109,
+      "sha256": "c65426522aaa5024769bc8b779565d3590deb5bf14e06e872adb2fbeea426791"
+    },
+    "actual-server-verification.txt": {
+      "bytes": 477,
+      "sha256": "23d9cb16a83e670179e0996479763f1312a770cc00c8b321db6efddfdf60cc9f"
+    },
+    "exact-release-verification-source.tar.gz": {
+      "bytes": 8361,
+      "sha256": "ff4da9aa461183efb0c6565c97c7528a9077a1f2bf1368dbbe13cb7704cfcd52"
+    },
+    "expected-assets.json": {
+      "bytes": 581,
+      "sha256": "501b6517b40db52283110068b4b80d3224ecc8683c9a7083c38d3a29ef81b044"
+    },
+    "finalize-squish-release-receipt.py": {
+      "bytes": 3623,
+      "sha256": "dfe5209aa5c167d94d11fba24f7903adab8195073b3ec981be76dc6060c41627"
+    },
+    "live-html.html": {
+      "bytes": 31956,
+      "sha256": "dee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8"
+    },
+    "live-receipt.json": {
+      "bytes": 2301,
+      "sha256": "88b61d76e409a1ce76716cf0ec9c08d737b2432b61b84e053799e07b30d02969"
+    },
+    "live-script.js.gz": {
+      "bytes": 983248,
+      "sha256": "222d755d3225e5e0f88ce92e0315525efa98ae3a0d00aae7cd6fff29a7d80394"
+    },
+    "live-style.css": {
+      "bytes": 70099,
+      "sha256": "6009872ae8865f57fb8d358ee2e71be2eac6ad5bdac240cba496a6664983b2d3"
+    },
+    "published-verification.json": {
+      "bytes": 3507,
+      "sha256": "842b00dcbfcb7b711240bb8f7bbfe85afa89f1be5c180f8c9b064555533c4d59"
+    },
+    "verify-squish-release.mjs": {
+      "bytes": 4784,
+      "sha256": "b1bd34726d61d3bd216a361f2d4b65a007a9df6006432d08c4154ca5da78295f"
+    },
+    "workflow-result.json": {
+      "bytes": 10852,
+      "sha256": "05c9a6e36f8dac1116c749a150944dcd21fae24c7ab4d0cb30bc156324b6e954"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-11-29T07:48:45.100Z",
+  "release": "2828973a15de1c17dbcfb4376a822038a51b345b",
+  "publicTree": "4021f79556d501db0669803b73a5bc19e9d0dd0b",
+  "scriptVersion": "34ad57d48ea376ca",
+  "styleVersion": "6009872ae8865f57",
+  "html": "dee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8",
+  "script": "34ad57d48ea376ca93d71c6e039e361c8468b95a6cd7d1eeb648f779cd560a54",
+  "style": "6009872ae8865f57fb8d358ee2e71be2eac6ad5bdac240cba496a6664983b2d3",
+  "method": "Rebuild exact identical public tree with Node22 and the production esbuild/options/versionSiteAssets, without changing source files.",
+  "pages": {
+    "html": {
+      "url": "https://arturmal2805-netizen.github.io/ai-cat-game/?releaseProbe=2828973a15de1c17dbcfb4376a822038a51b345b",
+      "status": 200,
+      "bytes": 31956,
+      "sha256": "dee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8",
+      "match": true,
+      "etag": "\"6b0bd8b3-7cd4\"",
+      "cacheControl": "max-age=600"
+    },
+    "script": {
+      "url": "https://arturmal2805-netizen.github.io/ai-cat-game/dist/app.js?v=34ad57d48ea376ca&releaseProbe=2828973a15de1c17dbcfb4376a822038a51b345b",
+      "status": 200,
+      "bytes": 3057864,
+      "sha256": "34ad57d48ea376ca93d71c6e039e361c8468b95a6cd7d1eeb648f779cd560a54",
+      "match": true,
+      "etag": "\"6b0bd8b3-2ea8c8\"",
+      "cacheControl": "max-age=600"
+    },
+    "style": {
+      "url": "https://arturmal2805-netizen.github.io/ai-cat-game/style.css?v=6009872ae8865f57&releaseProbe=2828973a15de1c17dbcfb4376a822038a51b345b",
+      "status": 200,
+      "bytes": 70099,
+      "sha256": "6009872ae8865f57fb8d358ee2e71be2eac6ad5bdac240cba496a6664983b2d3",
+      "match": true,
+      "etag": "\"6b0bd8b3-111d3\"",
+      "cacheControl": "max-age=600"
+    }
+  },
+  "worker": {
+    "url": "https://chichi-cat-world.arturmal2805.workers.dev/api/status?revision=2828973a15de1c17dbcfb4376a822038a51b345b",
+    "match": false,
+    "locallyVerified": false,
+    "error": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+    "followup": "Use the actual main GitHub Actions Verify release/shared saves step and its exact source+full SHA as independent remote verification. Do not claim this blocked local request passed."
+  },
+  "pagesPassed": true,
+  "passed": false
+}

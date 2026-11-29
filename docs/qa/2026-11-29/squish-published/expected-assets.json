@@ -1,0 +1,10 @@
+{
+  "release": "2828973a15de1c17dbcfb4376a822038a51b345b",
+  "publicTree": "4021f79556d501db0669803b73a5bc19e9d0dd0b",
+  "scriptVersion": "34ad57d48ea376ca",
+  "styleVersion": "6009872ae8865f57",
+  "html": "dee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8",
+  "script": "34ad57d48ea376ca93d71c6e039e361c8468b95a6cd7d1eeb648f779cd560a54",
+  "style": "6009872ae8865f57fb8d358ee2e71be2eac6ad5bdac240cba496a6664983b2d3",
+  "method": "Rebuild exact identical public tree with Node22 and the production esbuild/options/versionSiteAssets, without changing source files."
+}
