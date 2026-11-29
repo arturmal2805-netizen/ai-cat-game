@@ -134,7 +134,7 @@
     "public/gather-system.js": "8bd4dacf1cf7f187adce4c1788f02249d3050633ee3afe627b32fd0cac74a673",
     "public/geometry-bounds.js": "c048659bddb61df4497364f6e228a7ea3f53f823d49e8d46440c918290bcf844",
     "public/geometry-cache.js": "49972d04183b861336ede9accaeaf8cc5ab1041ec0347f5b4d077771abb48723",
-    "public/geometry-residency.js": "6bbda29acc2e5dd909f412a8eaba87042343e222f0eb9582785035766598bbe2",
+    "public/geometry-residency.js": "81e94f117e9509460d3e5264ff742ff333d0950c5e22b327270428bee9e43b0f",
     "public/geometry-tasks.js": "8518b207cf6ac4adf27b8bebab2af270d923037c12ea6e481615d90d9a2ee6f2",
     "public/gpu-frame-queue.js": "a52f8b59855491a5c98c3827eecb6e2676530374558e298cf0bce3991a3ef535",
     "public/gpu-profile.js": "31d7d9062276250579947a0a117ec7ef001314382cbc7d85866313b4373a688f",

@@ -31,9 +31,9 @@ const advance = (s, seconds) => {
   for (let i = 0; i < Math.round(seconds * 60); i++) s.step(1 / 60);
 };
 
-test("all five materials have measured ten-second local load and release laws", () => {
+test("all six materials have measured ten-second local load and release laws", () => {
   const curves = {};
-  for (const material of ["jelly", "foam", "cloud", "butter", "slime"]) {
+  for (const material of ["jelly", "foam", "cloud", "butter", "slime", "crunchy"]) {
     const s = make(material),
       frames = [];
     for (let i = 0; i < 600; i++) {
@@ -75,6 +75,10 @@ test("all five materials have measured ten-second local load and release laws", 
       "continuous sustained creep " + material,
     );
   assert(curves.cloud.at(-1).depth > curves.foam.at(-1).depth + 0.15);
+  assert(curves.crunchy[2].depth > 0.12, "granular body visibly yields under a held paw");
+  assert(curves.crunchy.at(-1).depth > 0.25, "filler has room to redistribute over time");
+  assert(curves.crunchy.at(-1).depth < curves.jelly.at(-1).depth,
+    "crunchy remains firmer than elastic jelly under the same load");
 });
 
 test("load magnitude and area drive material response, three slime variants stay distinct and bounded", () => {

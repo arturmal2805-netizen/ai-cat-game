@@ -95,10 +95,13 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     compliance: 0.0004,
     damping: 10,
     materialClass: "granular-filled-solid",
-    effectiveStiffness: 220,
-    creepRate: 0.12,
+    // The former 42 N paw load made only a 0.16 m dent after ten seconds on
+    // the 4 m QA body. Keep a firm granular skin but let sustained load move
+    // its 12 physical filler clusters far enough to read on screen.
+    effectiveStiffness: 120,
+    creepRate: 0.2,
     creepTimeConstant: 8,
-    creepStiffness: 300,
+    creepStiffness: 150,
     viscosity: 2400,
     maximumCompression: 0.28,
     maximumImmersion: 0.28,
