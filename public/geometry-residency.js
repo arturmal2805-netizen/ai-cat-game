@@ -113,6 +113,11 @@ export function createGeometryResidency(
         if (record.refaulting) { stats.rapidRefaults++; stats.rapidRefaultBytes += bytes; }
         retired.delete(geometry);
       }
+    } else if (record.used !== used) {
+      // Keep the map in actual use order. Sweep can walk cold entries directly
+      // instead of sorting the entire multi-island geometry set every 100 ms.
+      records.delete(geometry);
+      records.set(geometry, record);
     }
     record.used = used;
     record.frame = Number.isFinite(frame) ? frame : -1;
@@ -157,7 +162,7 @@ export function createGeometryResidency(
         idle = r => r.used < cutoff || (frameRetirement && !timeGrace.has(r.geometry) && now - r.used >= activeWindow &&
           Number.isFinite(frame) && r.frame >= 0 && frame - r.frame >= idleFrames),
         held = r => refaultProtection && refaultAllowance > 0 && now < r.holdUntil,
-        candidates = [...records.values()].filter(idle).sort((a, b) => a.used - b.used);
+        candidates = [...records.values()].filter(idle);
       // This owner snapshot is bookkeeping, like the candidate list above.
       // Preserve the full existing 2 ms budget for actual buffer retirement.
       const pressureLimit = refaultProtection && stats.bytes > refaultLimit && candidates.some(held)

@@ -4053,9 +4053,14 @@ export function createWorld(container, initialGame, callbacks = {}, {residentMod
     }
     frameProfile?.section("cameraAndIslands");
     if (!dialogOpen) stepLeisure(dt, time, now);
+    frameProfile?.section("leisure");
     if(warehouseAccess)warehouseAccess.hidden=focused!=='autumn'||!game.unlocked.includes('autumn');
-    if(!dialogOpen){catTeleport?.update(dt);mall?.update(dt,time);resortSpa?.update(dt,time,reduced);waterfront?.update(dt,time,reduced);warehouseVisits?.update(dt,time);}
+    if(!dialogOpen){catTeleport?.update(dt);mall?.update(dt,time);resortSpa?.update(dt,time,reduced);waterfront?.update(dt,time,reduced);}
+    frameProfile?.section("venueTravel");
+    if(!dialogOpen)warehouseVisits?.update(dt,time);
+    frameProfile?.section("warehouseTravel");
     const wallNow = Date.now();animalGuests.sync(game,wallNow);
+    frameProfile?.section("guestSync");
     const
       lifeClock = game.jobCity ? cityClock(game.jobCity, wallNow) : null,
       restContext = { clock: lifeClock, partners: familyLinks,guestHomes:new Set(animalGuests.active.map(v=>v.houseId)) };
@@ -4112,6 +4117,7 @@ export function createWorld(container, initialGame, callbacks = {}, {residentMod
         },
       });
     }
+    frameProfile?.section("jobs");
     if (!dialogOpen && game.housing && game.jobCity) {
       const actors = lifeActors;
       for (const a of actors) {
@@ -4152,10 +4158,11 @@ export function createWorld(container, initialGame, callbacks = {}, {residentMod
         },
       });
     }
+    frameProfile?.section("housing");
     animalGuests.update(game,wallNow,time,focused===HOUSING_ID&&!islands.get(HOUSING_ID)?.userData.lowOnly);
     const awayIds=animalGuests.active.map(v=>v.animalId),awayKey=awayIds.join('|'),awayTarget=islands.get(ZOO_ID);
     if(awayKey!==zooAwayKey||awayTarget!==zooAwayTarget){zooAwayKey=awayKey;zooAwayTarget=awayTarget;awayTarget?.userData.setZooGuests?.(new Set(awayIds));}
-    frameProfile?.section("jobsAndHomes");
+    frameProfile?.section("guestAnimation");
     const spaBarGroup = itemGroups.get("spa-bar");
     if (spaBarGroup) {
       let servingVisit = null;
@@ -5835,6 +5842,7 @@ export function createWorld(container, initialGame, callbacks = {}, {residentMod
     if(!dialogOpen&&waterfront?.has('chichi'))applyWaterfrontCatMotion(cat,waterfront.frame('chichi'),time,reduced);
     if(court.get('chichi')?.zooCarry&&!dialogOpen)relaxCarriedCat(cat,court.get('chichi').zooCarry,time,reduced);
     if(!dialogOpen){warehouseVisits?.applyCatPose('chichi',cat,chichiCarrier,time,reduced);warehouseVisits?.finalizeFrame(dt);}
+    frameProfile?.section("warehouseContacts");
     mall?.updateHeld();resortSpa?.updateHeld();
     const spongeFriend = itemGroups.get("bikini-sponge");
     if (spongeFriend?.userData.playing && spongeFriend.userData.pose) {

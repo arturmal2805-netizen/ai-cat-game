@@ -56,6 +56,23 @@ test("floor walking cannot pass through the body; manual jump lands on actual to
   assert(landed, "real jump reaches a supported soft surface");
   toy.userData.dispose();
 });
+test("stationary Warehouse jump samples its deforming surface once per physics step", () => {
+  const { toy, nav, manual } = setup();
+  const ground = nav.ground;
+  let samples = 0;
+  nav.ground = (...args) => {
+    samples++;
+    return ground(...args);
+  };
+  manual.transport({ forward: 0, side: 0, heading: 0, jump: true });
+  for (let i = 0; i < 12; i++) {
+    const before = samples;
+    manual.update(1 / 60);
+    assert.equal(samples - before, 1, `physics step ${i} repeated an unchanged surface query`);
+  }
+  assert(manual.airborne);
+  toy.userData.dispose();
+});
 test("manual release while airborne keeps ownership until a gravity-based landing on a clear floor", () => {
   const { toy, actor, manual } = setup();
   manual.transport({ forward: 1, side: 0, heading: Math.PI, jump: true });

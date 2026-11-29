@@ -102,9 +102,11 @@ export function createSquishManual({
       vx = releaseVelocity?.x ?? dx,
       vz = releaseVelocity?.z ?? dz;
     for (const key of ["x", "z"]) {
+      const travel = (key === "x" ? vx : vz) * h;
+      if (Math.abs(travel) < 1e-8) continue;
       const candidate = {
           ...state,
-          [key]: state[key] + (key === "x" ? vx : vz) * h,
+          [key]: state[key] + travel,
         },
         hit = nav.ground(candidate, radius);
       if (!hit) continue;
@@ -119,7 +121,10 @@ export function createSquishManual({
         }
       }
     }
-    ground = nav.ground(state, radius);
+    // A vertical jump or an obstructed step stays at the same exact X/Z.
+    // Reuse the already sampled deformed skin instead of raycasting it again.
+    if (state.x !== old.x || state.z !== old.z)
+      ground = nav.ground(state, radius);
     if (airborne) {
       const prior = state.y;
       state.y += vy * h - 0.5 * 9.81 * h * h;
