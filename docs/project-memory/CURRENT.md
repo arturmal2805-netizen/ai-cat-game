@@ -1,6 +1,15 @@
-# Current — Warehouse reference polish ACTIVE, 29 November2026
+# Current — Warehouse reference polish PUBLISHED, 29 November2026
 
-## Published and verified
+## Latest live release receipt — 29 Nov 2026
+
+- LIVE `main` **c1492d29eff8ba2387fe4edb08c81bd3a112b71d**; release parent **2111fa315b93bb21abbe2554ae03f4d9c520685d** (PR #23).
+- Main workflow **46271402257** PASS: all 3 test shards, Wrangler dry-run, production Worker deploy/release verification, Pages deploy.
+- Verified live Pages HTTP 200 at `https://arturmal2805-netizen.github.io/ai-cat-game/`; published HTML loads `dist/app.js?v=735c53395910383f` (HTTP 200, 3,072,237 bytes). Bundle includes `squish-owned-pearl-marble-v25-room-2`, `squishJellyPath`, and `frame-profile`.
+- FPS panel is created automatically at game start and can be targeted with `#frame-profile`; report button is present. Browser/device FPS is measured on the player's own hardware. Headless SwiftShader numbers are not representative.
+- Source visual improvement is a working update, not exact reference parity. Remaining art/physical-device performance gaps stay open below.
+- Regression lock now records the approved continuous Giant torso positions/indexes in `test/squish-giant-normals.test.mjs`; its focused test passes 4/4. Full main workflow passed.
+
+## Earlier V16–V22 verification (superseded by latest live release)
 
 - LIVE main **2828973a15de1c17dbcfb4376a822038a51b345b**.
 - [Game](https://arturmal2805-netizen.github.io/ai-cat-game/?v=2828973a).
