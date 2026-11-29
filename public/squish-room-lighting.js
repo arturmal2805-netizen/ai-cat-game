@@ -6,7 +6,7 @@ import { SQUISH_SECTORS } from './squish-interior-layout.js';
 // a reflected image. One shared atlas replaces per-fixture dynamic lights.
 export const ROOM_LIGHT_BOUNDS = Object.freeze([-224, -136, 448, 160]);
 export function* squishRoomLightSteps() {
-  const width=256,height=128,data=new Float32Array(width*height*4);
+  const width=256,height=128,data=new Uint16Array(width*height*4);
   for(let y=0;y<height;y++){
     for(let x=0;x<width;x++){
       const px=ROOM_LIGHT_BOUNDS[0]+(x+.5)/width*ROOM_LIGHT_BOUNDS[2],
@@ -28,11 +28,11 @@ export function* squishRoomLightSteps() {
         occlusion=Math.min(occlusion,1-underShelf*.5);
       }
       const i=(y*width+x)*4;
-      data[i]=Math.min(4,r);data[i+1]=Math.min(4,g);data[i+2]=Math.min(4,b);data[i+3]=occlusion;
+      data[i]=T.DataUtils.toHalfFloat(Math.min(4,r));data[i+1]=T.DataUtils.toHalfFloat(Math.min(4,g));data[i+2]=T.DataUtils.toHalfFloat(Math.min(4,b));data[i+3]=T.DataUtils.toHalfFloat(occlusion);
     }
     if(y%8===7)yield;
   }
-  const texture=new T.DataTexture(data,width,height,T.RGBAFormat,T.FloatType);
+  const texture=new T.DataTexture(data,width,height,T.RGBAFormat,T.HalfFloatType);
   texture.name='Warehouse existing shelf/rim static irradiance';
   texture.minFilter=texture.magFilter=T.LinearFilter;
   texture.needsUpdate=true;

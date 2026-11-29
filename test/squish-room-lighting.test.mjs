@@ -4,13 +4,14 @@ import * as T from 'three';
 import {squishRoomLightSteps,bindSquishRoomLighting,ROOM_LIGHT_BOUNDS} from '../public/squish-room-lighting.js';
 
 function bake(){const it=squishRoomLightSteps();let r,n=0;do{r=it.next();n++;}while(!r.done);return {texture:r.value,steps:n};}
-function pixel(t,x,z){const [a,b,w,h]=ROOM_LIGHT_BOUNDS,ix=Math.max(0,Math.min(t.image.width-1,Math.floor((x-a)/w*t.image.width))),iy=Math.max(0,Math.min(t.image.height-1,Math.floor((z-b)/h*t.image.height)));return [...t.image.data.slice((iy*t.image.width+ix)*4,(iy*t.image.width+ix)*4+4)];}
+function pixel(t,x,z){const [a,b,w,h]=ROOM_LIGHT_BOUNDS,ix=Math.max(0,Math.min(t.image.width-1,Math.floor((x-a)/w*t.image.width))),iy=Math.max(0,Math.min(t.image.height-1,Math.floor((z-b)/h*t.image.height)));return [...t.image.data.slice((iy*t.image.width+ix)*4,(iy*t.image.width+ix)*4+4)].map(T.DataUtils.fromHalfFloat);}
 test('one immutable shared irradiance field follows actual fixture positions with bounded energy and cooperative baking',()=>{
  const a=bake(),b=bake();
  try{
-  assert(a.steps>=16);assert.equal(a.texture.image.data.byteLength,256*128*4*4);
+  assert(a.steps>=16);assert.equal(a.texture.image.data.byteLength,256*128*4*2);
+  assert.equal(a.texture.type,T.HalfFloatType,'filterable WebGL2 half float, no optional float32 linear-filter extension');
   assert.deepEqual(a.texture.image.data,b.texture.image.data);
-  assert(a.texture.image.data.every(Number.isFinite));assert(a.texture.image.data.reduce((m,v)=>Math.max(m,v),0)<4.001);
+  assert(a.texture.image.data.every(v=>Number.isFinite(T.DataUtils.fromHalfFloat(v))));assert(a.texture.image.data.reduce((m,v)=>Math.max(m,T.DataUtils.fromHalfFloat(v)),0)<4.001);
   const shelf=pixel(a.texture,30,-42.55),aisle=pixel(a.texture,15,15),rim=pixel(a.texture,38.7,-36);
   assert(shelf[0]>aisle[0]*3,'real shelf strip irradiance exceeds unlit aisle');
   assert(rim[0]>aisle[0]*2,'original gold podium rim contributes local warm light');
