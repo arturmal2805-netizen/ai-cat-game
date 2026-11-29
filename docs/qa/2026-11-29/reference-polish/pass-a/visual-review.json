@@ -1,0 +1,13 @@
+{
+  "stage": "pass-a",
+  "reference": "Latest user inline V20 pinkJelly/collection wall/white giant. Original reference image bytes are not mounted; no fabricated path/hash or replacement artwork.",
+  "nativeAcceptance": "All3same-camera close views and no GL/HTTP faults PASS. Functional evidence is separate from artistic acceptance.",
+  "visualAcceptance": "CHANGES_REQUIRED",
+  "findings": [
+    "Jelly inclusions now visible and shell translucent, but ears/body too optically thin; increase density while keeping real inclusions.",
+    "Floor reflection field has excessive broad white patches; reduce floor IBL gain and use Lambert material diffuse colour so metal gains no fake diffuse.",
+    "Giant has original UV seam/facet bands even at zero load; preserve analytic rest normals and transport with actual cage.",
+    "Collection editions still too uniform; add bounded ornaments retaining every original2220body/smile/transform/colour byte."
+  ],
+  "next": "PassB same-camera real capture after corrections, all10sector andphone checks, actualphysics/manual sequences before publication."
+}
