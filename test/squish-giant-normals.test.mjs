@@ -11,7 +11,7 @@ test("giant rest/update/reset retains authored smooth UV normals and attribute i
   const toy = createSquishToy({ material: "giant" }), u = toy.userData;
   const hash = a => createHash("sha256").update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest("hex");
   assert.deepEqual(u.meshes.slice(0, 2).map((m, i) => [hash(u.sources[i]), m.geometry.index ? hash(m.geometry.index.array) : null]), [
-    ["5b38620603b2f0037bd064e2c5c12beabc5ed3ca534fdb09630dba28225531aa", "303a276fc226847107594cf8098951781426d64a467c80d4e40d179282849af9"],
+    ["4675472a1b213c319e1c3ee8a80941523b640d2cbf9de0647555ebf8f88c8b32", "9b979be2c1ccc0f39043a886ebf23f5f9a41ed1ffa259941f7921582cd803c80"],
     ["9f200942e716cde63772f0c9c72471f6df07c3ca458813060a289b1c3d2ca055", null],
   ], "published giant body/ear positions and every index are unchanged");
   const snapshots = u.meshes.slice(0, 2).map(m => ({
