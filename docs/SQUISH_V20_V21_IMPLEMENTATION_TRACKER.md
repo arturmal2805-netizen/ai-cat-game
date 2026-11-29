@@ -225,3 +225,16 @@ Actual GPU comparison pending; analytic localbounce is NOT raytracing/reflectedi
 14initial architecture/navigation/detail tests PASS. Native COM load transfer and
 actual Jelly shell/bubble optical ordering are independent parallel drafts.
 Full reference parity still OPEN. This checkpoint is WIP, not published.
+
+PassA actualnative3closeviews atcc2659e: shader/HTTP/actualcameraPASS, artistic
+CHANGES_REQUIRED. Jellyrealbubbles/translucency improved; floor showedbroadwhite
+HDRreflectionpatches; original giantbodyUVseamnormals visiblyfaceted. Exactsource
+PNG/JSON/bundle andexplicitreview remoteevidence dcf7ac4998abd8809e1de5743956d6d9e9152b05
+under docs/qa/2026-11-29/reference-polish/pass-a (evidencebranchonly).
+PassB corrects addedbounce toBRDF_Lambert(material.diffuseColor), respecting
+metalness; reducesfloorIBL/roughnessovershoot andbroadsoftboxenergy, raisesJelly
+absorptionboundedly.740crown/bow/starcharms joinexistingmaterialbatches; original
+2220body/smilevertices/indices/instanceposes/colours hash-identical to2828973.
+7preservation/optics/lighttestsPASS; initialstarindexbatchmismatchcaughtbytests
+andfixedBEFOREbrowserrun. True giantnormaltransport andnativeadhesiveexit drafts
+remainisolated; nofakeverifiedclaim untilactualnewimages/tests.

@@ -83,10 +83,10 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
         float jellyView=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
         float jellyThickness=uSquishJellyPath*jellyView;
         vec3 jellyTransmission=exp(-vec3(.035,.30,.12)*jellyThickness);
-        float jellyDensity=1.-exp(-.16*jellyThickness);
+        float jellyDensity=1.-exp(-.24*jellyThickness);
         float jellyFresnel=.0255+.9745*pow(1.-jellyView,5.);
         diffuseColor.rgb*=mix(vec3(1.),jellyTransmission,.35);
-        diffuseColor.a=clamp(jellyFresnel+(1.-jellyFresnel)*jellyDensity,.12,.94);`,
+        diffuseColor.a=clamp(jellyFresnel+(1.-jellyFresnel)*jellyDensity,.18,.94);`,
       );
     }
     s.fragmentShader = s.fragmentShader.replace(
@@ -98,7 +98,7 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
     );
   };
   m.customProgramCacheKey = () =>
-    "warehouse-local-squish-pbr-" + (type === "jelly" ? "v4-" : "v3-") + type;
+    "warehouse-local-squish-pbr-" + (type === "jelly" ? "v5-" : "v3-") + type;
   return m;
 }
 // A new toy prop, never a replacement for an approved live cat mesh.

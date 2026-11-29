@@ -63,8 +63,8 @@ export function bindSquishRoomLighting(material,texture,root){
       float roomHeight=.3+.7*exp(-max(vSquishRoomPosition.y,0.)*.1);
       reflectedLight.indirectDiffuse*=.36*roomBounce.a;
       reflectedLight.directDiffuse*=.8;
-      reflectedLight.indirectDiffuse+=diffuseColor.rgb*roomBounce.rgb*roomHeight*.45;`);
+      reflectedLight.indirectDiffuse+=BRDF_Lambert(material.diffuseColor)*roomBounce.rgb*roomHeight*1.4;`);
   };
-  material.customProgramCacheKey=()=>key+'-room-bounce-v1';
+  material.customProgramCacheKey=()=>key+'-room-bounce-v2';
   material.userData.squishRoomLighting={texture,origin};
 }
