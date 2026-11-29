@@ -1,5 +1,6 @@
 import {decorateSquishInterior} from "./squish-interior-decor.js";
 import {createSquishEnvironment} from "./squish-environment.js";
+import {squishRoomLightSteps,bindSquishRoomLighting} from "./squish-room-lighting.js";
 import * as T from "three";
 import { bindSquishVisualLOD } from "./squish-visual-lod.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -15,6 +16,8 @@ export function* squishInteriorArtSteps() {
     walkSurfaces = [];
   const env=createSquishEnvironment();
   textures.add(env);
+  const roomLight=yield* squishRoomLightSteps();
+  textures.add(roomLight);
   const mat = (options) => {
     const m = new T.MeshPhysicalMaterial({
       envMap: env,
@@ -32,6 +35,7 @@ export function* squishInteriorArtSteps() {
       );
     };
     m.customProgramCacheKey = () => "warehouse-owned-architecture-pbr-v20";
+    bindSquishRoomLighting(m,roomLight,root);
     materials.add(m);
     return m;
   };
@@ -160,12 +164,12 @@ export function* squishInteriorArtSteps() {
   }
   // The polished overlay stays 5mm below the existing safe foot plane.
   const floor = mat({
-    color: 0xf0e4f4,
-    metalness: 0.02,
-    roughness: 0.18,
+    color: 0xf7e8ed,
+    metalness: 0.12,
+    roughness: 0.125,
     iridescence:.14,
     iridescenceIOR:1.3,
-    clearcoatRoughness:.22,
+    clearcoatRoughness:.09,
     clearcoat: 1,
   });
   const floorFog = floor.onBeforeCompile;
@@ -185,7 +189,7 @@ export function* squishInteriorArtSteps() {
  vec2 p=marbleUV*vec2(22.,18.);float bend=sin(p.y*.7+sin(p.x*.45)*1.6);float vein=pow(1.-abs(sin(p.x*.9+bend*1.8)),18.);float grain=fract(sin(dot(floor(p*280.),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb*=.99-vein*.075+grain*.018;`,
       );
   };
-  floor.customProgramCacheKey = () => "squish-owned-pearl-marble-v20";
+  floor.customProgramCacheKey = () => "squish-owned-pearl-marble-v23-room";
   batch(
     g(new T.PlaneGeometry(164, 155)),
     floor,
@@ -458,6 +462,7 @@ export function* squishInteriorArtSteps() {
     visualVersion:20,
     visualPass:2,
     environment: env,
+    roomLight,
     update(dt, eye) {
       visualLOD.update(dt, eye);
     },

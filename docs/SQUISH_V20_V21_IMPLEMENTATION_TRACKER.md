@@ -212,3 +212,16 @@ only first exit-frame landing Y is queried before caching the original ballistic
 arc. Same XZ/launch formula/9.81 gravity; no late upward floor correction.
 Actual geometry/trajectory second-difference regression and omitted-callback
 compatibility PASS. Final production phone run includes this follow-up.
+
+## Reference polish continuation — 29 November2026
+
+Published2828973 baseline retained. New work branchcodex/warehouse-reference-polish
+fromexactmain; no older worktree reset. PassA candidate adds one shared static
+256x128RGBA diffuse irradiance atlas from EXISTING10sector shelf strips/goldrims,
+plus vertical white panels in the SAME owned HDR. Composed per-material lighting
+keeps all global lights/environment/renderer untouched, no extra draw/RT and no
+per-frame texture upload. Pearl floor uses stronger low-roughness clearcoat.
+Actual GPU comparison pending; analytic localbounce is NOT raytracing/reflectedimage.
+14initial architecture/navigation/detail tests PASS. Native COM load transfer and
+actual Jelly shell/bubble optical ordering are independent parallel drafts.
+Full reference parity still OPEN. This checkpoint is WIP, not published.

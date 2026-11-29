@@ -4,6 +4,7 @@ import { squishInteriorArtSteps } from "./squish-interior-art.js";
 import { WAREHOUSE as W } from "./mosasaur-expansion-data.js";
 import { WAREHOUSE_ACCESS as A } from "./warehouse-access-data.js";
 import { createSquishToy } from "./squish-model.js";
+import {bindSquishRoomLighting} from "./squish-room-lighting.js";
 export const SQUISH_PROTOTYPE_ANCHOR = Object.freeze({
   x: W.x - 10,
   y: A.foot + 0.36,
@@ -69,6 +70,7 @@ export function* warehouseSquishSteps(origin) {
           m.envMap = art.userData.environment;
           m.envMapIntensity = d.material === "jelly" ? 1.5 : 1.05;
           m.needsUpdate = true;
+          bindSquishRoomLighting(m,art.userData.roomLight,art);
         }
     });
     toy.position.set(d.x, 0, d.z);
