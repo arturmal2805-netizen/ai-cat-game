@@ -1,4 +1,5 @@
 import * as T from "three";
+import { SQUISH_CAT_MASS, nativeCatCenterOfMass, distributeSupportLoad } from "./squish-support-load.js";
 // Contact markers are sampled from the approved SKINNED paw vertices. Original
 // vertex buffers/anatomy are never edited. Native animateCat resets the small
 // leg-height correction on the next frame and on cancellation.
@@ -48,6 +49,7 @@ function pawMarkers(model) {
     list.body = { mesh: body, vertex: index, point: new T.Vector3() };
   }
   list.supportOffset = 0;
+  list.supports = [];
   markers.set(model, list);
   return list;
 }
@@ -218,11 +220,11 @@ export function createSquishCatContacts() {
             ],
             displacement: [0, -0.5, 0],
             radius: 1,
-            force: 8.5 * 9.81,
+            force: SQUISH_CAT_MASS * 9.81,
             physicalLoad: true,
             contactArea: 0.22,
             submergedArea: 0.018,
-            effectiveMass: 8.5,
+            effectiveMass: SQUISH_CAT_MASS,
             impactVelocity: newLanding ? impactSpeed : 0,
             impactId: landing.event,
             catId: v.id,
@@ -237,24 +239,24 @@ export function createSquishCatContacts() {
             point: b.point.toArray(),
             surface,
             error: b.point.y - surface,
-            force: 8.5 * 9.81,
+            force: SQUISH_CAT_MASS * 9.81,
             material: v.toy.userData.material,
           });
         }
         continue;
       }
-      let supports = 0;
+      const supports = v.paws.supports;
+      supports.length = 0;
       for (const p of v.paws) {
         measure(p);
-        const h = v.toy.userData.surface(p.point.x, p.point.z);
-        if (p.swing <= 0.04 && h !== null && p.point.y - h <= 0.13) supports++;
+        p.supportShare = 0;
+        p.supportHit = v.toy.userData.surfaceInfo(p.point.x, p.point.z);
+        if (p.swing <= 0.04 && p.supportHit && p.point.y - p.supportHit.y <= 0.13)
+          supports.push(p);
       }
-      // Art-tuned 8.5 kg estimate, distributed among planted paws rather than
-      // doubling/halving the cat's weight as its animation changes support.
-      const supportedWeight = (8.5 * 9.81) / Math.max(1, supports);
+      distributeSupportLoad(supports, nativeCatCenterOfMass(v.model));
       for (const p of v.paws) {
-        measure(p);
-        const hit = v.toy.userData.surfaceInfo(p.point.x, p.point.z);
+        const hit = p.supportHit;
         const target = hit?.y ?? null;
         if (p.swing > 0.04 || target === null || p.point.y - target > 0.13) {
           p.initialized = false;
@@ -275,7 +277,7 @@ export function createSquishCatContacts() {
         p.initialized = true;
         // Weight remains N throughout contact. Landing velocity becomes an
         // independently queued N*s event, once per contact, at the fixed step.
-        const force = supportedWeight,
+        const force = SQUISH_CAT_MASS * 9.81 * p.supportShare,
           key = v.id + ":paw:" + p.index;
         // Continuous planted constraints preserve viscous filtering. Tangential
         // load follows actual toe movement, not an unrelated age-based sine.
@@ -299,7 +301,7 @@ export function createSquishCatContacts() {
             : v.acting.state === "SquishTwist"
               ? "twist"
               : "paw",
-          point: [p.grip.x, y, p.grip.z],
+          point: [local.x, y, local.z],
           normal: localNormal.toArray(),
           displacement: [
             shear.x - localNormal.x * 0.45,
@@ -313,7 +315,7 @@ export function createSquishCatContacts() {
           physicalLoad: true,
           contactArea: 0.035,
           submergedArea: 0.0025,
-          effectiveMass: 8.5 / Math.max(1, supports),
+          effectiveMass: SQUISH_CAT_MASS * p.supportShare,
           impactVelocity: newLanding ? impactSpeed : 0,
           impactId: landing.event,
           catId: v.id,
@@ -321,7 +323,7 @@ export function createSquishCatContacts() {
           limbId: "paw:" + p.index,
           duration: p.contactAge,
           penetration: Math.max(0, target - p.point.y),
-          supportShare: 1 / Math.max(1, supports),
+          supportShare: p.supportShare,
           targetCompressionRatio: (v.acting.impact || 0) > 2 ? 0.25 : 0.075,
           velocity: velocity.toArray(),
         });
@@ -386,20 +388,27 @@ export function createSquishCatContacts() {
       for (const p of v.paws) {
         if (p.swing > 0.04) continue;
         measure(p);
-        const y = v.toy.userData.surface(p.point.x, p.point.z);
-        if (y === null) continue;
-        const correction = T.MathUtils.clamp(y - p.point.y, -0.14, 0.14);
-        p.leg.position.y +=
-          correction / Math.max(0.1, v.model.getWorldScale(new T.Vector3()).y);
+        const hit = v.toy.userData.surfaceInfo(p.point.x, p.point.z);
+        if (!hit) continue;
+        const y = hit.y, m = v.model.matrixWorld.elements,
+          scale = Math.max(0.1, Math.hypot(m[4], m[5], m[6])),
+          axisNormal = hit.normal.x * m[4] + hit.normal.y * m[5] + hit.normal.z * m[6];
+        // Leg local Y is tilted with the original model. Meet the actual
+        // triangle plane along that axis, including its horizontal toe motion.
+        p.leg.position.y += T.MathUtils.clamp(
+          ((y - p.point.y) * hit.normal.y) / Math.max(0.2 * scale, axisNormal),
+          -0.14 / scale, 0.14 / scale,
+        );
         refresh(v.model);
         measure(p);
+        const finalY = v.toy.userData.surface(p.point.x, p.point.z) ?? y;
         diagnostic.push({
           id: v.id,
           paw: p.index,
           point: p.point.toArray(),
-          surface: y,
-          error: p.point.y - y,
-          contact: Math.abs(p.point.y - y) < 0.13,
+          surface: finalY,
+          error: p.point.y - finalY,
+          contact: Math.abs(p.point.y - finalY) < 0.13,
           force: p.force ?? 22,
           area: 0.035,
           stickyResistance: p.stickyResistance || 0,
