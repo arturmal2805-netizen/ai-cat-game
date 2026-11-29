@@ -49,7 +49,7 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
     if(art?.userData.walkSurfaces?.length){art.updateWorldMatrix(true,false);inverse.copy(art.matrixWorld).invert();}
     const platform=staticHeight(art,p);
     let staticEdge=floor;
-    if(radius>0)for(const [dx,dz]of [[radius,0],[-radius,0],[0,radius],[0,-radius]]){
+    if(radius>0&&!raw)for(const [dx,dz]of [[radius,0],[-radius,0],[0,radius],[0,-radius]]){
       probe.set(p.x+dx,p.y,p.z+dz);const h=staticHeight(art,probe);if(h!==null)staticEdge=Math.max(staticEdge,h);
     }
     let y = Math.max(floor,platform??floor),
@@ -68,7 +68,7 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
         y = centre;
         toy = t;
       }
-      if (radius > 0)
+      if (radius > 0 && !raw)
         for (const [dx, dz] of [
           [radius, 0],
           [-radius, 0],

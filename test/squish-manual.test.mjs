@@ -73,6 +73,20 @@ test("stationary Warehouse jump samples its deforming surface once per physics s
   assert(manual.airborne);
   toy.userData.dispose();
 });
+test("raw jump height avoids edge samples while collision support still checks edges", () => {
+  const interior = new T.Group();
+  const toy = new T.Group();
+  let samples = 0;
+  toy.userData = { solver: { size: [4, 2, 4] }, surface: () => { samples++; return 1; } };
+  interior.add(toy);
+  interior.userData = { toys: [toy] };
+  const nav = createSquishNavigation({ getInterior: () => interior, floor: 0, inside: () => true });
+  const point = { x: 0, y: 1, z: 0 };
+  assert.equal(nav.ground(point, .3).y, 1);
+  assert.equal(samples, 1);
+  assert.equal(nav.support(point, .3).y, 1);
+  assert.equal(samples, 6);
+});
 test("manual release while airborne keeps ownership until a gravity-based landing on a clear floor", () => {
   const { toy, actor, manual } = setup();
   manual.transport({ forward: 1, side: 0, heading: Math.PI, jump: true });
