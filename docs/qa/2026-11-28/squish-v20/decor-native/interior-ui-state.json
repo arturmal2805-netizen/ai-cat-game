@@ -1,0 +1,40 @@
+{
+  "modes": [
+    {
+      "mode": "slime-gooey",
+      "mesh": "cda5ec6d-a82d-4de7-a805-7463c0491290",
+      "contacts": 0
+    },
+    {
+      "mode": "slime-ultra",
+      "mesh": "cda5ec6d-a82d-4de7-a805-7463c0491290",
+      "contacts": 0
+    },
+    {
+      "mode": "slime-soft",
+      "mesh": "cda5ec6d-a82d-4de7-a805-7463c0491290",
+      "contacts": 0
+    }
+  ],
+  "audio": {
+    "enabled": true,
+    "unlocked": true,
+    "activeVoices": 0,
+    "maxVoices": 4,
+    "emitted": 0,
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "disposed": false
+  },
+  "muted": {
+    "enabled": false,
+    "unlocked": true,
+    "activeVoices": 0,
+    "maxVoices": 4,
+    "emitted": 0,
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "disposed": false
+  },
+  "audibleListeningVerified": false
+}

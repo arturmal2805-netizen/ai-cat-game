@@ -16,6 +16,7 @@ export function moveResidentToBiome(game, id, biome) {
     throw Error("Цього котика або острів ще не відкрито.");
   const next = structuredClone(game);
   next.catDestinations[id] = biome;
+  delete next.catLocations?.[id];
   return next;
 }
 export function completeResidentAction(game, id, decision, now = Date.now(), result = {}) {

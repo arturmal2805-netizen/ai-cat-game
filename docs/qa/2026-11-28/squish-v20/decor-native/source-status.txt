@@ -1,0 +1,4 @@
+ M docs/specifications/warehouse-access-protection-2026-11-27.json
+ M scripts/audit-squish-interior.mjs
+ M scripts/check-aquarium.cjs
+?? scripts/__pycache__/

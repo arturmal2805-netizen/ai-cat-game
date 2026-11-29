@@ -66,9 +66,12 @@ export function gatherCats(game, biome, {ids=null,now=Date.now()}={}) {
     throw Error("Сначала откройте остров.");
   const next = structuredClone(game);
   const selected=new Set(ids||gatherCandidates(game,now));
-  for (const cat of activeCats(game)) if(selected.has(cat.id))next.catDestinations[cat.id] = biome;
+  for (const cat of activeCats(game)) if(selected.has(cat.id)){
+    next.catDestinations[cat.id] = biome;
+    delete next.catLocations?.[cat.id];
+  }
   const arrival = byBiome(biome).arrival || [0, 0];
-  if(selected.has("chichi")){next.catPosition = { biome, x: arrival[0], z: arrival[1] };next.care.resting = null;}
+  if(selected.has("chichi")){next.catPosition = { biome, x: arrival[0], z: arrival[1] };next.care.resting = null;delete next.catLocations?.chichi;}
   return next;
 }
 export function normalizeDestinations(raw, game) {

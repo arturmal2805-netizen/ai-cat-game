@@ -1206,7 +1206,7 @@ function showBikiniFriend(id, catId = "chichi") {
             { activityId: id, characterAction: intent },
             "happy",
           );
-          commit(moveResidentToBiome(game, catId, "bikini"));
+          commit(moveResidentToBiome(game, catId, "bikini"), true, {snapshotLocations:false});
           $("item-dialog").close();
           if (!world.performResident(catId, decision))
             toast("Друг пока занят. Попробуйте чуть позже.");
@@ -1584,15 +1584,15 @@ try {
             toast("Чичи зараз зайнята. Спробуйте після її пригоди.");
             return false;
           }
-          commit(moveResidentToBiome(game, id, biome));
-          if (!world.moveResident(id, biome, { nearChichi: true }))
-            return false;
-          return manualActivity({ friendId: id });
+          commit(moveResidentToBiome(game, id, biome), true, {snapshotLocations:false});
+          return world.moveResident(id, biome, { nearChichi: true }, {
+            onArrival: () => !busy && manualActivity({ friendId: id }),
+          });
         }
         const decision = selection
           ? manualInteraction(worldSnapshot(game), selection, "happy")
           : null;
-        commit(moveResidentToBiome(game, id, biome));
+        commit(moveResidentToBiome(game, id, biome), true, {snapshotLocations:false});
         const started = decision
           ? world.performResident(id, decision)
           : world.moveResident(id, biome, point);
@@ -2810,7 +2810,7 @@ $("island-gather").onclick = () => {
   if (busy || buildMode) return;
   try {
     const ids=world?.gatherCandidates?.();
-    commit(gatherCats(game, selectedIsland,{ids}));
+    commit(gatherCats(game, selectedIsland,{ids}), true, {snapshotLocations:false});
     world?.gather(selectedIsland,ids);
     $("island-dialog").close();
     toast(ids?.length===0?"Котики зараз працюють або сплять — покличте їх пізніше.":"Вільні котики вирушають у " + byBiome(selectedIsland).name + " 🐾");
