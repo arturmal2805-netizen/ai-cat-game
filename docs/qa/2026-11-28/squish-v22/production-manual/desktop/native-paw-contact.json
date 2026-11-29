@@ -1,0 +1,78 @@
+{
+  "state": {
+    "manual": null,
+    "wanted": false,
+    "active": false,
+    "startFailure": null,
+    "ground": {
+      "y": -446.784635580136,
+      "biome": "autumn"
+    },
+    "phase": "visit",
+    "squish": "AlternatingKnead",
+    "paws": [
+      {
+        "id": "chichi",
+        "paw": 0,
+        "point": [
+          3089.678741578334,
+          -446.7738443752715,
+          1203.6499525115707
+        ],
+        "surface": -446.77384437527155,
+        "error": 5.684341886080802e-14,
+        "contact": true,
+        "force": 27.795,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 2,
+        "point": [
+          3090.2304510062436,
+          -446.77824226049614,
+          1203.6045081184113
+        ],
+        "surface": -446.77824226049614,
+        "error": 0,
+        "contact": true,
+        "force": 27.795,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 3,
+        "point": [
+          3090.274775209494,
+          -446.7527749712417,
+          1204.377981353258
+        ],
+        "surface": -446.75277497124165,
+        "error": -5.684341886080802e-14,
+        "contact": true,
+        "force": 27.795,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      }
+    ],
+    "position": [
+      3090,
+      -446.75272017678554,
+      1204
+    ]
+  },
+  "phases": [
+    null,
+    "boarding",
+    "outbound",
+    "leaving-boat",
+    "airlock-in",
+    "lobby-walk",
+    "visit"
+  ]
+}

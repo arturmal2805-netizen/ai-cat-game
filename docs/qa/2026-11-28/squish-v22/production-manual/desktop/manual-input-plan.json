@@ -1,0 +1,22 @@
+{
+  "keys": [
+    "KeyS",
+    "KeyD"
+  ],
+  "score": 0.9995814769850316,
+  "from": [
+    3089.90665638838,
+    -449.83599999999996,
+    1208.8952040124318
+  ],
+  "target": [
+    3090,
+    -449.948,
+    1204
+  ],
+  "cameraForward": [
+    -0.7000956742356804,
+    0.7140490507776674
+  ],
+  "policy": "Native WASD aims at actual toy from current authored AI exit yaw; no actor or camera coordinate mutation."
+}

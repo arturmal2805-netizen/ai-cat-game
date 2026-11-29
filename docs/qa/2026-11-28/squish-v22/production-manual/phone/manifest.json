@@ -1,0 +1,153 @@
+{
+  "source": "462b33b2f6af46d804ae879b4dfa05dbacb83eb5",
+  "qaBuild": {
+    "sha256": "04caa26c36800504f862d831292fef0f0eb03d3605735840c92401adf120765c",
+    "baseline": null,
+    "node": "v22.23.5",
+    "head": "462b33b2f6af46d804ae879b4dfa05dbacb83eb5",
+    "dirty": "?? scripts/__pycache__/\n",
+    "sourceOverlay": "source-HEAD.patch"
+  },
+  "kind": "Actual original Chichi production portal, native submarine/pressure doors, pointer press/recovery, AI/manual handoff, real keyboard or held touch Space jump, four native paws on actual deformed triangles, safe Return.",
+  "nativeResult": {
+    "desktop": false,
+    "heightAbovePlatform": 4.486950000000036,
+    "contacts": 4,
+    "maxPawTriangleError": 0.0005518466599028216
+  },
+  "limits": "Software Chromium/phone viewport, no physical-device FPS or latency claim; no visual reference parity. Desktop precedes the final AI exit-trajectory fix6feddfc; phone includes it. Exact source snapshot/bundle/dirty metadata retained; no live player or paid inference used.",
+  "files": {
+    "exact-snapshotted-modules.tar.gz": {
+      "bytes": 1163219,
+      "sha256": "2be6d11b6236ac5f28311ccff2e8c0570509a3130ac720967a8616bf6051dd62"
+    },
+    "manual-actual-jump.json": {
+      "bytes": 3393,
+      "sha256": "96f1411d1c7a4ffa7663b2629378cf28d97e0d5946947499bf2b6ff2a1577e13"
+    },
+    "manual-actual-jump.png": {
+      "bytes": 674502,
+      "sha256": "cfd2dbd7e07799addc58b0c4bfe59103d5a81011bd4b48713d4f65087ac2d116"
+    },
+    "manual-handoff-trace.json": {
+      "bytes": 789,
+      "sha256": "e523e95f706b65af84ef0b9db0336dea81cce479aacb8409678bd402e096ce48"
+    },
+    "manual-input-plan.json": {
+      "bytes": 407,
+      "sha256": "3eb289828b6f4ca7d180550d41f1018c065cb4fc0bcf4aa66056ecd2078bbfc2"
+    },
+    "manual-landing-state.json": {
+      "bytes": 2413,
+      "sha256": "ef587d9ca9552ea1b8b5ea82100419fe4a016843eef6d13cc5681ba2380c7201"
+    },
+    "manual-native-result.json": {
+      "bytes": 5754,
+      "sha256": "675d68cebb723ad75800a64840144b077d0cb49b1b12e3a3244c4141f62fe5dc"
+    },
+    "manual-safe-release.json": {
+      "bytes": 3407,
+      "sha256": "6c7fe6835abf9133a8daf6d542ff76fe774903372b50a468db67381a66b3bc63"
+    },
+    "manual-safe-release.png": {
+      "bytes": 382940,
+      "sha256": "d19a5cdb5200a1a2a33411567bb5e26e402878502e7160b48c484952b0ba6241"
+    },
+    "manual-soft-surface-landing.json": {
+      "bytes": 15679,
+      "sha256": "cca337438a2b84edf9f108ef5cd109453bdbe1e28d861aa05e620fa173a74450"
+    },
+    "manual-soft-surface-landing.png": {
+      "bytes": 682391,
+      "sha256": "80c8e7ce6103ae5fcc3dfb59c263c36e9e5cb8e0fbdd055faa7d68812843303a"
+    },
+    "native-paw-contact-sequence.json": {
+      "bytes": 1314,
+      "sha256": "cbb9f2e68abf314f1b33e560658092e78cebfb160a13f363ad357288bf70a0ec"
+    },
+    "native-paw-contact.json": {
+      "bytes": 1615,
+      "sha256": "bb52c24fbe01d45e984ce21649839ed05b04b84eee8136be9e39604a86d67c2d"
+    },
+    "one-squish-native-knead.json": {
+      "bytes": 12505,
+      "sha256": "85d41acc3683857229f684ae9fce0965578df6975d45714ad41205311f9363a1"
+    },
+    "one-squish-native-knead.png": {
+      "bytes": 925288,
+      "sha256": "b00cfc0565067043c43d6b6d5d1d8738f9c66c488a28d36ff868e62fd8dcd807"
+    },
+    "one-squish-native-paws.json": {
+      "bytes": 12582,
+      "sha256": "dcf31205c69aaff9209cb7c8aeeb816e22e5706f70e7013467d29ce5e07ccfbc"
+    },
+    "one-squish-native-paws.png": {
+      "bytes": 927117,
+      "sha256": "58d79c7d2eab9f3faa23d20c4510900f3a28396071ff42d8ca54268e3e02598e"
+    },
+    "one-squish-press.json": {
+      "bytes": 4279,
+      "sha256": "d3e40b9fdef70c942eb1192572c667a1c1661e79946f812596bafae331c6ada3"
+    },
+    "one-squish-press.png": {
+      "bytes": 827250,
+      "sha256": "c26ae38eeb5e4d7f55dee9126a3ea1b11ea16138c5f4caaa7957510c66ed502e"
+    },
+    "one-squish-recovery.json": {
+      "bytes": 3220,
+      "sha256": "bf52789b51be9e176d262e3398cc69539a227a4301285354f170864cdaace4ab"
+    },
+    "one-squish-recovery.png": {
+      "bytes": 808721,
+      "sha256": "b9cdedf3b20c1a980508d42dd4ccf017aab8b2bda7b7791b26d5b39c2f7809b2"
+    },
+    "one-squish-release.json": {
+      "bytes": 3208,
+      "sha256": "55eaa530e0a12067406616939b87492201442fe608ae89b9804bf7044caaef7f"
+    },
+    "one-squish-release.png": {
+      "bytes": 806509,
+      "sha256": "23ca8ee34bec98fae6760293b7593376d54dc1bdedd03062fbbd1cea3b0aaa76"
+    },
+    "one-squish-rest.json": {
+      "bytes": 2973,
+      "sha256": "8d69becb983e22f9997385eb9dcab1d3f4c485c3a8149a435b26bcb158c4c42f"
+    },
+    "one-squish-rest.png": {
+      "bytes": 809173,
+      "sha256": "5f919a7141a6c4aecbee394377acaf01a477f36dd2b16dfc6ec3a38d2fed02de"
+    },
+    "prototype-result.json": {
+      "bytes": 8324,
+      "sha256": "a51844579a4557f214b8bbf6918b69fa350b48f0e2d4f72a6b557d728cf7771d"
+    },
+    "qa-app.js.gz": {
+      "bytes": 1340822,
+      "sha256": "09e4b08357a20dc0346231bc1db2638fa81dbcb3428d0d31ccbf9c32db2f857f"
+    },
+    "qa-build.json": {
+      "bytes": 258,
+      "sha256": "e8fb92968307b04e03d5b70317f7a3f3bd1bd9f435cd5a9c19fb3e2d4d00c7aa"
+    },
+    "runner-output.txt": {
+      "bytes": 696,
+      "sha256": "08c4c98aa2c61490143a2f3b96ec912efd6641bd362d31e4b92d1044c1f50217"
+    },
+    "source-HEAD.patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-cached.patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-files.json": {
+      "bytes": 47188,
+      "sha256": "41c3f95f48212a552d1a0b71446775e1e0438a9e185586898c31f9e4d61ef63a"
+    },
+    "source-status.txt": {
+      "bytes": 24,
+      "sha256": "4224c30e6213b81fbe557cfda279f16ebd75bd1d72c1e3f324dcb6b416404dbb"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "floor": -449.83599999999996,
+  "height": -445.3490499999999,
+  "plan": {
+    "keys": [
+      "KeyS",
+      "KeyD"
+    ],
+    "score": 0.9995814769850316,
+    "from": [
+      3089.90665638838,
+      -449.83599999999996,
+      1208.8952040124318
+    ],
+    "target": [
+      3090,
+      -449.948,
+      1204
+    ],
+    "cameraForward": [
+      -0.7000956742356804,
+      0.7140490507776674
+    ],
+    "policy": "Native WASD aims at actual toy from current authored AI exit yaw; no actor or camera coordinate mutation."
+  },
+  "landed": {
+    "p": [
+      3089.870479122087,
+      -447.07960210090425,
+      1205.228715822095
+    ],
+    "manual": "chichi",
+    "wanted": true,
+    "active": true,
+    "startFailure": null,
+    "ground": {
+      "y": -447.0593318740963,
+      "biome": "autumn"
+    },
+    "paws": [
+      {
+        "id": "chichi",
+        "paw": 0,
+        "point": [
+          3090.1570862412796,
+          -447.1932333902709,
+          1205.5905772603526
+        ],
+        "surface": -447.1934514629541,
+        "error": 0.00021807268319662398,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 1,
+        "point": [
+          3090.0997504026727,
+          -446.984258604328,
+          1204.8020298334436
+        ],
+        "surface": -446.9840559784856,
+        "error": -0.00020262584234842507,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 2,
+        "point": [
+          3089.603228598824,
+          -447.1949861169569,
+          1205.5837025256521
+        ],
+        "surface": -447.19573925022394,
+        "error": 0.0007531332670396296,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 3,
+        "point": [
+          3089.6326673892527,
+          -446.95746404758364,
+          1204.829675981726
+        ],
+        "surface": -446.9566954674756,
+        "error": -0.0007685801080583587,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      }
+    ],
+    "contacts": 4
+  }
+}

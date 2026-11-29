@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: all 22 native actions have bounded distinct material sequences and finite reversible reactions
+ok 1 - all 22 native actions have bounded distinct material sequences and finite reversible reactions
+  ---
+  duration_ms: 15.557102
+  type: 'test'
+  ...
+# Subtest: original native belly settles onto cloud skin and releases without changing original geometry
+ok 2 - original native belly settles onto cloud skin and releases without changing original geometry
+  ---
+  duration_ms: 3029.150554
+  type: 'test'
+  ...
+# Subtest: giant admits two existing visitors into separate retained slots without overlapping or overbooking
+ok 3 - giant admits two existing visitors into separate retained slots without overlapping or overbooking
+  ---
+  duration_ms: 1.215524
+  type: 'test'
+  ...
+# Subtest: autonomous approach follows aisles, uses 9.81 gravity, finishes bounce before manual descent and releases ownership
+ok 4 - autonomous approach follows aisles, uses 9.81 gravity, finishes bounce before manual descent and releases ownership
+  ---
+  duration_ms: 7.631328
+  type: 'test'
+  ...
+# Subtest: manual request while safely approaching does not force a return voyage or finish the routine
+ok 5 - manual request while safely approaching does not force a return voyage or finish the routine
+  ---
+  duration_ms: 2.569184
+  type: 'test'
+  ...
+# Subtest: manual native paws conform on a steep soft slope and restore the original rig orientation
+ok 6 - manual native paws conform on a steep soft slope and restore the original rig orientation
+  ---
+  duration_ms: 691.017053
+  type: 'test'
+  ...
+# Subtest: the twenty low platform query meshes reuse original rendered cylinder geometry, material and exact transforms
+ok 7 - the twenty low platform query meshes reuse original rendered cylinder geometry, material and exact transforms
+  ---
+  duration_ms: 8.527418
+  type: 'test'
+  ...
+# Subtest: native triangle support resolves every .472m sector step, lower gold rim, actual circular edge and base fallback
+ok 8 - native triangle support resolves every .472m sector step, lower gold rim, actual circular edge and base fallback
+  ---
+  duration_ms: 14.931133
+  type: 'test'
+  ...
+# Subtest: deformed toy skin still has priority over its rendered platform and raised static ground releases safely
+ok 9 - deformed toy skin still has priority over its rendered platform and raised static ground releases safely
+  ---
+  duration_ms: 36.89144
+  type: 'test'
+  ...
+# Subtest: walking queries raycast only nearby original caps and a real jump from the raised platform lands on toy skin
+ok 10 - walking queries raycast only nearby original caps and a real jump from the raised platform lands on toy skin
+  ---
+  duration_ms: 1897.439376
+  type: 'test'
+  ...
+# Subtest: native AI grounded approach uses the visible platform without inventing soft contact
+ok 11 - native AI grounded approach uses the visible platform without inventing soft contact
+  ---
+  duration_ms: 21.453024
+  type: 'test'
+  ...
+# Subtest: AI exit caches the real raised landing height and keeps its entire descent ballistic above the cap
+ok 12 - AI exit caches the real raised landing height and keeps its entire descent ballistic above the cap
+  ---
+  duration_ms: 524.579396
+  type: 'test'
+  ...
+# Subtest: disposing the art releases shared platform resources once and removes query ownership
+ok 13 - disposing the art releases shared platform resources once and removes query ownership
+  ---
+  duration_ms: 0.739738
+  type: 'test'
+  ...
+# Subtest: Warehouse offers are compact, stable, unlocked-only and use the existing leisure action vocabulary
+ok 14 - Warehouse offers are compact, stable, unlocked-only and use the existing leisure action vocabulary
+  ---
+  duration_ms: 1.444415
+  type: 'test'
+  ...
+# Subtest: small shuttle route retains an open swept hull, physical floor and a continuous return without teleporting
+ok 15 - small shuttle route retains an open swept hull, physical floor and a continuous return without teleporting
+  ---
+  duration_ms: 100.006195
+  type: 'test'
+  ...
+# Subtest: the actual doorway cuts crossing triangles rather than hiding whole facade segments
+ok 16 - the actual doorway cuts crossing triangles rather than hiding whole facade segments
+  ---
+  duration_ms: 3.857827
+  type: 'test'
+  ...
+# Subtest: pressure entry has real independently moving doors, a constant floor and no simultaneously open seals
+ok 17 - pressure entry has real independently moving doors, a constant floor and no simultaneously open seals
+  ---
+  duration_ms: 711.565675
+  type: 'test'
+  ...
+# Subtest: a bounded submarine fleet carries every queued visitor through both doors and back without duplicate actors
+ok 18 - a bounded submarine fleet carries every queued visitor through both doors and back without duplicate actors
+  ---
+  duration_ms: 149.45533
+  type: 'test'
+  ...
+# Subtest: entrance floor is the actual scaled native base and original facade vertices survive the aperture
+ok 19 - entrance floor is the actual scaled native base and original facade vertices survive the aperture
+  ---
+  duration_ms: 249.155131
+  type: 'test'
+  ...
+# Subtest: Warehouse activities validate through the existing AI catalogue without new inference or money fields
+ok 20 - Warehouse activities validate through the existing AI catalogue without new inference or money fields
+  ---
+  duration_ms: 101.688572
+  type: 'test'
+  ...
+# Subtest: only explicitly authorized entrance/controller/catalogue files change from the published broad Warehouse
+ok 21 - only explicitly authorized entrance/controller/catalogue files change from the published broad Warehouse
+  ---
+  duration_ms: 26.63061
+  type: 'test'
+  ...
+# Subtest: cancellation in every physical phase returns safely; manual takeover stays latched through boarding and flight
+ok 22 - cancellation in every physical phase returns safely; manual takeover stays latched through boarding and flight
+  ---
+  duration_ms: 122.124883
+  type: 'test'
+  ...
+# Subtest: all three shuttle slots retain full hull clearance in both shipping lanes
+ok 23 - all three shuttle slots retain full hull clearance in both shipping lanes
+  ---
+  duration_ms: 167.499119
+  type: 'test'
+  ...
+# Subtest: actual docking berths keep the native submarine hull above water rather than inside a solid slab
+ok 24 - actual docking berths keep the native submarine hull above water rather than inside a solid slab
+  ---
+  duration_ms: 211.351117
+  type: 'test'
+  ...
+# Subtest: a late control request during the return voyage transfers once at the dry shore without reversing the boat
+ok 25 - a late control request during the return voyage transfers once at the dry shore without reversing the boat
+  ---
+  duration_ms: 3.42243
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3917.468409

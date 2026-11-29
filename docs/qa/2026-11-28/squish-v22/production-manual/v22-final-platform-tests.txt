@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: ten sectors gain bounded real batched decorations with owned resources and unchanged anchors
+ok 1 - ten sectors gain bounded real batched decorations with owned resources and unchanged anchors
+  ---
+  duration_ms: 46.867077
+  type: 'test'
+  ...
+# Subtest: all decoration bounds clear every existing toy approach and the front exit corridor
+ok 2 - all decoration bounds clear every existing toy approach and the front exit corridor
+  ---
+  duration_ms: 40.070885
+  type: 'test'
+  ...
+# Subtest: repeated construction is deterministic and the existing resource sets dispose every addition once
+ok 3 - repeated construction is deterministic and the existing resource sets dispose every addition once
+  ---
+  duration_ms: 33.797812
+  type: 'test'
+  ...
+# Subtest: ten distinct sectors stay inside the frozen shell with bounded static draws and complete disposal
+ok 4 - ten distinct sectors stay inside the frozen shell with bounded static draws and complete disposal
+  ---
+  duration_ms: 849.104839
+  type: 'test'
+  ...
+# Subtest: floor walking cannot pass through the body; manual jump lands on actual toy skin
+ok 5 - floor walking cannot pass through the body; manual jump lands on actual toy skin
+  ---
+  duration_ms: 1329.249735
+  type: 'test'
+  ...
+# Subtest: manual release while airborne keeps ownership until a gravity-based landing on a clear floor
+ok 6 - manual release while airborne keeps ownership until a gravity-based landing on a clear floor
+  ---
+  duration_ms: 1427.073278
+  type: 'test'
+  ...
+# Subtest: manual camera cannot cut through the actual soft skin
+ok 7 - manual camera cannot cut through the actual soft skin
+  ---
+  duration_ms: 20.410886
+  type: 'test'
+  ...
+# Subtest: actual deep-water Warehouse floor is walkable when no toy is underneath
+ok 8 - actual deep-water Warehouse floor is walkable when no toy is underneath
+  ---
+  duration_ms: 22.938966
+  type: 'test'
+  ...
+# Subtest: venue camera rises over soft ears instead of zooming into the native cat face
+ok 9 - venue camera rises over soft ears instead of zooming into the native cat face
+  ---
+  duration_ms: 16.399246
+  type: 'test'
+  ...
+# Subtest: scoped third-person adapter retains a full cat view above real ears
+ok 10 - scoped third-person adapter retains a full cat view above real ears
+  ---
+  duration_ms: 18.438181
+  type: 'test'
+  ...
+# Subtest: the twenty low platform query meshes reuse original rendered cylinder geometry, material and exact transforms
+ok 11 - the twenty low platform query meshes reuse original rendered cylinder geometry, material and exact transforms
+  ---
+  duration_ms: 7.434438
+  type: 'test'
+  ...
+# Subtest: native triangle support resolves every .472m sector step, lower gold rim, actual circular edge and base fallback
+ok 12 - native triangle support resolves every .472m sector step, lower gold rim, actual circular edge and base fallback
+  ---
+  duration_ms: 10.097462
+  type: 'test'
+  ...
+# Subtest: deformed toy skin still has priority over its rendered platform and raised static ground releases safely
+ok 13 - deformed toy skin still has priority over its rendered platform and raised static ground releases safely
+  ---
+  duration_ms: 45.89268
+  type: 'test'
+  ...
+# Subtest: walking queries raycast only nearby original caps and a real jump from the raised platform lands on toy skin
+ok 14 - walking queries raycast only nearby original caps and a real jump from the raised platform lands on toy skin
+  ---
+  duration_ms: 1705.149316
+  type: 'test'
+  ...
+# Subtest: native AI grounded approach uses the visible platform without inventing soft contact
+ok 15 - native AI grounded approach uses the visible platform without inventing soft contact
+  ---
+  duration_ms: 20.310266
+  type: 'test'
+  ...
+# Subtest: disposing the art releases shared platform resources once and removes query ownership
+ok 16 - disposing the art releases shared platform resources once and removes query ownership
+  ---
+  duration_ms: 0.558639
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3089.148029

@@ -1,0 +1,132 @@
+{
+  "solver": {
+    "sleeping": false,
+    "particles": 343,
+    "constraints": 3150,
+    "contacts": 0,
+    "materialClass": "elastic-solid",
+    "materialId": "jelly",
+    "staticLoad": 0,
+    "impactEvents": 27,
+    "totalImpactImpulse": 380.44776000000024,
+    "accumulatedCreep": 0,
+    "plasticStrain": 0,
+    "plasticDisplacement": 0,
+    "dynamicContacts": [],
+    "steps": 941,
+    "time": 15.683333333333692,
+    "volumeRatio": 1.0000011964116686,
+    "minTetRatio": 0.999958663894276,
+    "maxDeformation": 0.0008501597309855156,
+    "maxStrain": 0.00016498339168578215,
+    "damage": 0,
+    "faults": 0,
+    "limitedSteps": 0,
+    "lastPhysicsMs": 0.7000000178813934,
+    "droppedTime": 0
+  },
+  "actorPosition": [
+    3089.7709260479255,
+    -449.71735012252446,
+    1210.764733908807
+  ],
+  "actorYaw": -0.10410034245603385,
+  "actualInput": {
+    "keys": [],
+    "allowed": true
+  },
+  "surfaceMaterial": {
+    "roughness": 0.085,
+    "opacity": 0.88,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.055,
+    "ior": 1.38,
+    "envMapIntensity": 1.5
+  },
+  "camera": {
+    "position": [
+      6972.930102088829,
+      9715.132932123008,
+      7479.573293968426
+    ],
+    "target": [
+      3070.0000165291917,
+      -254.16796406587568,
+      968.5002092442593
+    ],
+    "fov": 40.00946631660288,
+    "aspect": 0.5300546448087432,
+    "near": 0.5,
+    "far": 16000
+  },
+  "renderer": {
+    "dpr": 2,
+    "shadow": 1,
+    "toneMapping": 4,
+    "info": {
+      "frame": 27,
+      "calls": 589,
+      "triangles": 4994515,
+      "points": 740,
+      "lines": 0
+    }
+  },
+  "time": 15.683333333333692,
+  "sceneTime": 7,
+  "reviewHour": 12,
+  "seed": 4419,
+  "nativePaws": [],
+  "contactMeasurements": {
+    "material": "jelly",
+    "contacts": [],
+    "activePaws": 0,
+    "supportForce": 0,
+    "meanContactDepth": 0,
+    "maxContactDepth": 0,
+    "maxVertexDisplacement": 0.0004127432805089681,
+    "renderedBodyVolume": 36.79147263141577,
+    "renderedBodyVolumeRatio": 1.000002842604247,
+    "volumeMethod": "signed triangles of the actual main body; giant overlapping primitives are not a union-volume measurement",
+    "meshUpdated": true,
+    "activeNodes": 0,
+    "stiffness": 5,
+    "compliance": 0.02,
+    "viscosity": 0,
+    "creepRate": 0,
+    "elasticRecovery": 1,
+    "materialClass": "elastic-solid",
+    "timestep": 0.016666666666666666,
+    "meshVersion": 945,
+    "colliderGeometry": "bf8d0155-0d0d-4685-8e4a-58507d9d0d24",
+    "colliderFollowsRender": true,
+    "recoveryActive": true,
+    "solver": {
+      "sleeping": false,
+      "particles": 343,
+      "constraints": 3150,
+      "contacts": 0,
+      "materialClass": "elastic-solid",
+      "materialId": "jelly",
+      "staticLoad": 0,
+      "impactEvents": 27,
+      "totalImpactImpulse": 380.44776000000024,
+      "accumulatedCreep": 0,
+      "plasticStrain": 0,
+      "plasticDisplacement": 0,
+      "dynamicContacts": [],
+      "steps": 941,
+      "time": 15.683333333333692,
+      "volumeRatio": 1.0000011964116686,
+      "minTetRatio": 0.999958663894276,
+      "maxDeformation": 0.0008501597309855156,
+      "maxStrain": 0.00016498339168578215,
+      "damage": 0,
+      "faults": 0,
+      "limitedSteps": 0,
+      "lastPhysicsMs": 0.7000000178813934,
+      "droppedTime": 0
+    },
+    "lod": "ACTIVE",
+    "units": "game metres/seconds; force calibrated to an effective game mass, not laboratory measurements"
+  }
+}

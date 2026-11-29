@@ -1,0 +1,47 @@
+{
+  "manualTrace": [
+    {
+      "i": 0,
+      "manual": null,
+      "wanted": true,
+      "active": false,
+      "startFailure": null,
+      "ground": {
+        "y": -446.73897932560186,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3090,
+        -446.41626222526264,
+        1204.8022173536133
+      ]
+    },
+    {
+      "i": 5,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -449.83599999999996,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.90665638838,
+        -449.83599999999996,
+        1208.8952040124318
+      ]
+    }
+  ],
+  "dom": {
+    "hidden": false,
+    "display": "none",
+    "coarse": false
+  },
+  "errors": [],
+  "httpErrors": []
+}

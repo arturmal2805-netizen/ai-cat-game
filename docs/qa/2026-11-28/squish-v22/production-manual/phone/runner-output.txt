@@ -1,0 +1,10 @@
+NATIVE_SQUISH_CAT_PHASE undefined
+NATIVE_SQUISH_CAT_PHASE boarding
+NATIVE_SQUISH_CAT_PHASE outbound
+NATIVE_SQUISH_CAT_PHASE leaving-boat
+NATIVE_SQUISH_CAT_PHASE airlock-in
+NATIVE_SQUISH_CAT_PHASE lobby-walk
+NATIVE_SQUISH_CAT_PHASE visit
+SQUISH_MANUAL_TRACE {"i":0,"manual":null,"wanted":true,"active":false,"startFailure":null,"ground":null,"phase":"visit","paws":[],"position":[3090,-445.99370014819834,1204.8053778685255]}
+SQUISH_MANUAL_TRACE {"i":5,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-449.83599999999996,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906454105674,-449.83599999999996,1208.8950051804597]}
+SQUISH_PROTOTYPE_NATIVE_PASS

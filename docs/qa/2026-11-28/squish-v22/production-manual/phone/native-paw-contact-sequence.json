@@ -1,0 +1,67 @@
+{
+  "manual": null,
+  "wanted": false,
+  "active": false,
+  "startFailure": null,
+  "ground": {
+    "y": -446.8226335429053,
+    "biome": "autumn"
+  },
+  "phase": "visit",
+  "squish": "AlternatingKnead",
+  "paws": [
+    {
+      "id": "chichi",
+      "paw": 0,
+      "point": [
+        3089.6787416120765,
+        -446.8273483153987,
+        1203.6499524806034
+      ],
+      "surface": -446.8273483153987,
+      "error": 0,
+      "contact": true,
+      "force": 27.795,
+      "area": 0.035,
+      "stickyResistance": 0,
+      "material": "jelly"
+    },
+    {
+      "id": "chichi",
+      "paw": 1,
+      "point": [
+        3089.8109111238246,
+        -446.8227527375031,
+        1204.4420293972257
+      ],
+      "surface": -446.82275273750315,
+      "error": 5.684341886080802e-14,
+      "contact": true,
+      "force": 27.795,
+      "area": 0.035,
+      "stickyResistance": 0,
+      "material": "jelly"
+    },
+    {
+      "id": "chichi",
+      "paw": 2,
+      "point": [
+        3090.230451044365,
+        -446.8197803847101,
+        1203.604508140625
+      ],
+      "surface": -446.8197803847101,
+      "error": 0,
+      "contact": true,
+      "force": 27.795,
+      "area": 0.035,
+      "stickyResistance": 0,
+      "material": "jelly"
+    }
+  ],
+  "position": [
+    3090,
+    -446.8075570776217,
+    1204
+  ]
+}
