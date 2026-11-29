@@ -1,0 +1,114 @@
+{
+  "acceptance": "FAILED / REJECTED ATTEMPT; never final proof",
+  "reason": "Audit wrongly required mobile direction pad on desktop although native controller was active. This run is FAILED, not a game acceptance pass.",
+  "qaBuild": {
+    "sha256": "35467c8f27ded7f3496e4a19671177ed574a2dc6e99b73990d88f7f92d30d04e",
+    "baseline": null,
+    "node": "v22.23.5",
+    "head": "49c5038cace06c8e544baa5bd99d26838e291177",
+    "dirty": " M scripts/check-aquarium.cjs\n?? scripts/__pycache__/\n",
+    "sourceOverlay": "source-HEAD.patch"
+  },
+  "files": {
+    "exact-snapshotted-modules.tar.gz": {
+      "bytes": 1162273,
+      "sha256": "8f0cc5b23b5e2adceac3a905abde92909b36e057098e1cc37f94ea1419e27d72"
+    },
+    "failed-runner-output.txt": {
+      "bytes": 3942,
+      "sha256": "a8d10863eb05f2006a07d9ff6c83fc819114a4a0d05fe20ff9b66541fe5f66a2"
+    },
+    "manual-handoff-failed.json": {
+      "bytes": 2934,
+      "sha256": "55884465358be27b4affa9134fb114f8fa8b677fdb111e9d67dd2c5b7a18bec6"
+    },
+    "manual-handoff-failed.png": {
+      "bytes": 2339659,
+      "sha256": "fbc7e3fb7ac71171aac9d05a33b8f92c5219a359a1ea888229dca6e1e62b68fd"
+    },
+    "manual-handoff-trace.json": {
+      "bytes": 5257,
+      "sha256": "c8aaab35bf70a95eeb2f5a6c3ba75d56d3aab7b9408b77853e6b968d4d88bc44"
+    },
+    "native-paw-contact-sequence.json": {
+      "bytes": 1313,
+      "sha256": "76ca54ac673ba30817698dd29407d00422b5342a24f5babcbf3431ba41917302"
+    },
+    "native-paw-contact.json": {
+      "bytes": 1968,
+      "sha256": "88cb9ef4ded93fd14cb88db67477024b94fadfccb8703cee58568e3abb398354"
+    },
+    "one-squish-native-knead.json": {
+      "bytes": 12353,
+      "sha256": "fe420cf8ad1f4f7c182892e2a6f12b5d23709a52fddd5ca7af09e07d6a378ce1"
+    },
+    "one-squish-native-knead.png": {
+      "bytes": 2271237,
+      "sha256": "39a12d50c29420c6d002274156953710a1ce129c4da72eb7b093141b4854b46f"
+    },
+    "one-squish-native-paws.json": {
+      "bytes": 15449,
+      "sha256": "39d4e65bfc79d57afa1156570007b77b1ebc9b54b02c5178be1e9ed56b25a6fd"
+    },
+    "one-squish-native-paws.png": {
+      "bytes": 2272675,
+      "sha256": "174c5642e810234b657927362400b1bf77dcabb838afecc23b6fa72fe2906c63"
+    },
+    "one-squish-press.json": {
+      "bytes": 4108,
+      "sha256": "0494d3f7b770602b8424a674b3534fe5ce4cb078cbd945fcb3b16d5f92181de7"
+    },
+    "one-squish-press.png": {
+      "bytes": 2089965,
+      "sha256": "d55fb2e5ea07cfbbaaeaef1f565129fd838256410b290d6b1579f5e7d402deeb"
+    },
+    "one-squish-recovery.json": {
+      "bytes": 3090,
+      "sha256": "908664ab9b821794013a5dda05da6ea674903bac8800ff18839148d166ba765e"
+    },
+    "one-squish-recovery.png": {
+      "bytes": 2072258,
+      "sha256": "47a8d79634d9cd8b77406c9c0d61fac21bffe64f09329f5c8c47ea9cc2e2bdc8"
+    },
+    "one-squish-release.json": {
+      "bytes": 3075,
+      "sha256": "425c02d452ee67653d8e21aeea77b243db3eb28560387e586bbb7b5ef8e7c41e"
+    },
+    "one-squish-release.png": {
+      "bytes": 2071301,
+      "sha256": "55cb304ec29efe263017698aae3858390ed7b658c48284a900137857c7b178d9"
+    },
+    "one-squish-rest.json": {
+      "bytes": 2843,
+      "sha256": "b194f39e895943ffc98f5b9f8acec3c5bb2773a3061b3b7d369353119b812293"
+    },
+    "one-squish-rest.png": {
+      "bytes": 2071996,
+      "sha256": "59030f4d6fad6cf2b0d12a3d9a4bbc01c9deed3a59af4c74d10b65d79012f6b7"
+    },
+    "qa-app.js.gz": {
+      "bytes": 1340036,
+      "sha256": "197e4adafaa55d4469a2b4c059a4e57e9ea5ecab56257a7888cbf4157ac13f31"
+    },
+    "qa-build.json": {
+      "bytes": 289,
+      "sha256": "9b19e6b2de3e39456792b0f91eb1ac0d62401bc0014517981a9bf4562b165281"
+    },
+    "source-HEAD.patch": {
+      "bytes": 2059,
+      "sha256": "463545362b7254eb5e6682c51f8539bc76f89ab7656a1822ce57dc789abc2ea3"
+    },
+    "source-cached.patch": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-files.json": {
+      "bytes": 47188,
+      "sha256": "21016d5b972b351c93f3763bbf02d2afc10d1606e0538a07afc4b08bf52d7506"
+    },
+    "source-status.txt": {
+      "bytes": 54,
+      "sha256": "8c2d9037b8040419782d49c6707bde89334f545adeb7c933ba9f95ae6d99a1c2"
+    }
+  }
+}

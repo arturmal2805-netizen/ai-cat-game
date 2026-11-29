@@ -1,0 +1,94 @@
+{
+  "state": {
+    "manual": null,
+    "wanted": false,
+    "active": false,
+    "startFailure": null,
+    "ground": {
+      "y": -447.0120119253625,
+      "biome": "autumn"
+    },
+    "phase": "visit",
+    "squish": "AlternatingKnead",
+    "paws": [
+      {
+        "id": "chichi",
+        "paw": 0,
+        "point": [
+          3089.678741608456,
+          -446.9747327221271,
+          1203.6499524839255
+        ],
+        "surface": -446.9747327221271,
+        "error": 0,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 1,
+        "point": [
+          3089.8109111283948,
+          -446.93263216638553,
+          1204.4420293991811
+        ],
+        "surface": -446.93263216638553,
+        "error": 0,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 2,
+        "point": [
+          3090.230451040277,
+          -446.9815985018898,
+          1203.6045081382426
+        ],
+        "surface": -446.9815985018898,
+        "error": 0,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      },
+      {
+        "id": "chichi",
+        "paw": 3,
+        "point": [
+          3090.2747751769675,
+          -446.93621035167075,
+          1204.3779813769038
+        ],
+        "surface": -446.9362103516708,
+        "error": 5.684341886080802e-14,
+        "contact": true,
+        "force": 20.84625,
+        "area": 0.035,
+        "stickyResistance": 0,
+        "material": "jelly"
+      }
+    ],
+    "position": [
+      3090,
+      -446.94421850659603,
+      1204
+    ]
+  },
+  "phases": [
+    null,
+    "boarding",
+    "outbound",
+    "leaving-boat",
+    "airlock-in",
+    "lobby-walk",
+    "visit"
+  ]
+}

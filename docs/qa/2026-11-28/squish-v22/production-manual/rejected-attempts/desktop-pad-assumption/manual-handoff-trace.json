@@ -1,0 +1,278 @@
+{
+  "manualTrace": [
+    {
+      "i": 0,
+      "manual": null,
+      "wanted": true,
+      "active": false,
+      "startFailure": null,
+      "ground": null,
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3090,
+        -446.0192280134574,
+        1204.7783164184527
+      ]
+    },
+    {
+      "i": 5,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 120,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 240,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 360,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 480,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 600,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 720,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 840,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 960,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 1080,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 1200,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 1320,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 1440,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    },
+    {
+      "i": 1560,
+      "manual": "chichi",
+      "wanted": true,
+      "active": true,
+      "startFailure": null,
+      "ground": {
+        "y": -450.308,
+        "biome": "autumn"
+      },
+      "phase": "visit",
+      "paws": [],
+      "position": [
+        3089.906443616827,
+        -450.308,
+        1208.8949998997118
+      ]
+    }
+  ],
+  "dom": {
+    "hidden": false,
+    "display": "none",
+    "coarse": false
+  },
+  "errors": [],
+  "httpErrors": []
+}

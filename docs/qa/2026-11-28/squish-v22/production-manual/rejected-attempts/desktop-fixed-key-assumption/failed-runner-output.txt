@@ -1,0 +1,19 @@
+NATIVE_SQUISH_CAT_PHASE undefined
+NATIVE_SQUISH_CAT_PHASE boarding
+NATIVE_SQUISH_CAT_PHASE outbound
+NATIVE_SQUISH_CAT_PHASE leaving-boat
+NATIVE_SQUISH_CAT_PHASE airlock-in
+NATIVE_SQUISH_CAT_PHASE lobby-walk
+NATIVE_SQUISH_CAT_PHASE visit
+SQUISH_MANUAL_TRACE {"i":0,"manual":null,"wanted":true,"active":false,"startFailure":null,"ground":null,"phase":"visit","paws":[],"position":[3090,-446.0192280134569,1204.7783164184534]}
+SQUISH_MANUAL_TRACE {"i":5,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+AssertionError [ERR_ASSERTION]: manual actor actually loads soft surface
+    at auditRelease (file:///workspace/chichi-squish-v16/scripts/audit-squish-native.mjs:486:5)
+    at async /workspace/chichi-squish-v16/scripts/check-aquarium.cjs:732:106 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

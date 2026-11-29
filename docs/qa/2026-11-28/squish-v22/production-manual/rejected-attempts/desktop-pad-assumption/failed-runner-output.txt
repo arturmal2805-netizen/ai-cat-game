@@ -1,0 +1,32 @@
+NATIVE_SQUISH_CAT_PHASE undefined
+NATIVE_SQUISH_CAT_PHASE boarding
+NATIVE_SQUISH_CAT_PHASE outbound
+NATIVE_SQUISH_CAT_PHASE leaving-boat
+NATIVE_SQUISH_CAT_PHASE airlock-in
+NATIVE_SQUISH_CAT_PHASE lobby-walk
+NATIVE_SQUISH_CAT_PHASE visit
+SQUISH_MANUAL_TRACE {"i":0,"manual":null,"wanted":true,"active":false,"startFailure":null,"ground":null,"phase":"visit","paws":[],"position":[3090,-446.0192280134574,1204.7783164184527]}
+SQUISH_MANUAL_TRACE {"i":5,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":120,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":240,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":360,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":480,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":600,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":720,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":840,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":960,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":1080,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":1200,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":1320,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":1440,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+SQUISH_MANUAL_TRACE {"i":1560,"manual":"chichi","wanted":true,"active":true,"startFailure":null,"ground":{"y":-450.308,"biome":"autumn"},"phase":"visit","paws":[],"position":[3089.906443616827,-450.308,1208.8949998997118]}
+AssertionError [ERR_ASSERTION]: actual UI starts existing native third-person controller after safe descent
+    at auditRelease (file:///workspace/chichi-squish-v16/scripts/audit-squish-native.mjs:411:5)
+    at async /workspace/chichi-squish-v16/scripts/check-aquarium.cjs:732:106 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
