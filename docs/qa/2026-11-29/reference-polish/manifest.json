@@ -1,0 +1,25 @@
+{
+  "description": "Reference-polish continuation evidence from real local Chromium runs.",
+  "captureDate": "2026-11-29",
+  "candidateCommit": "99972338b5c863af0a68a3438eb95f175b95e994",
+  "passC": "close-up renderer review before giant shadow suppression and antialiased floor changes; retained to show iteration.",
+  "passD": "close-up review after giant plush soft-shading, antialiased pearl tile and jelly softbox changes. Visual state improved, but still below reference; do not claim 1:1 parity.",
+  "nativeAdvanced": {
+    "passed": true,
+    "states": 12,
+    "materials": [
+      "butter",
+      "slime",
+      "slime merge"
+    ],
+    "webglErrors": 0,
+    "httpErrors": 0
+  },
+  "fpsPanelCheck": {
+    "passed": true,
+    "browserErrors": 0,
+    "httpErrors": 0,
+    "note": "Profile JSON was captured on headless Chromium/SwiftShader and must not be presented as a physical device benchmark."
+  },
+  "privacy": "No user save data, cloud secrets or tokens included."
+}

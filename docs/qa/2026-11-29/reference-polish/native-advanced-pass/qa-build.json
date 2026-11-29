@@ -1,0 +1,8 @@
+{
+  "sha256": "7184e2c0ec3da6f7b3438c5ff7fd9c95ff42f0ba8174910eb225ae16f5b49b53",
+  "baseline": null,
+  "node": "v24.22.1",
+  "head": "cab87397b40a70d2e24428f566fbad2dc728c6d3",
+  "dirty": " M public/index.html\n M public/squish-environment.js\n M public/squish-giant.js\n M public/squish-interior-art.js\n M public/squish-model.js\n M test/squish-giant.test.mjs\n M test/squish-jelly-optics.test.mjs\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

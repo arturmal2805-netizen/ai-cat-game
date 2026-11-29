@@ -1,0 +1,58 @@
+{
+  "material": "butter",
+  "solver": {
+    "sleeping": false,
+    "particles": 343,
+    "constraints": 3150,
+    "contacts": 1,
+    "materialClass": "elastoplastic-solid",
+    "materialId": "butter",
+    "staticLoad": 0,
+    "adhesiveLoad": 0,
+    "impactEvents": 0,
+    "totalImpactImpulse": 0,
+    "accumulatedCreep": 0,
+    "plasticStrain": 0,
+    "plasticDisplacement": 0,
+    "dynamicContacts": [],
+    "steps": 327,
+    "time": 5.449999999999986,
+    "volumeRatio": 0.987894376678341,
+    "minTetRatio": 0.2355124475552611,
+    "maxDeformation": 1.2546600910754877,
+    "maxStrain": 0.7046514407291407,
+    "damage": 1,
+    "faults": 0,
+    "limitedSteps": 0,
+    "lastPhysicsMs": 1.199999988079071,
+    "droppedTime": 0
+  },
+  "butter": {
+    "crackedVertices": 52,
+    "maxSurfaceDamage": 1,
+    "detached": 7,
+    "activeFragments": 0
+  },
+  "camera": {
+    "position": [
+      3034,
+      -445.948,
+      1238
+    ],
+    "target": [
+      3030,
+      -447.548,
+      1233.3
+    ],
+    "fov": 48,
+    "aspect": 1.561764705882353,
+    "near": 0.08,
+    "far": 20000
+  },
+  "renderer": {
+    "dpr": 2,
+    "shadow": 1,
+    "toneMapping": 4
+  },
+  "time": 5.449999999999986
+}

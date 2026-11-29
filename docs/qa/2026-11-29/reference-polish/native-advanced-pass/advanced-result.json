@@ -1,0 +1,857 @@
+{
+  "passed": true,
+  "desktop": true,
+  "frames": [
+    {
+      "state": "rest",
+      "material": "butter",
+      "solver": {
+        "sleeping": true,
+        "particles": 64,
+        "constraints": 441,
+        "contacts": 0,
+        "materialClass": "elastoplastic-solid",
+        "materialId": "butter",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 0,
+        "time": 0,
+        "volumeRatio": 1,
+        "minTetRatio": 0.9999999999999998,
+        "maxDeformation": 0,
+        "maxStrain": 0,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 0,
+        "droppedTime": 0
+      },
+      "butter": {
+        "crackedVertices": 0,
+        "maxSurfaceDamage": 0,
+        "detached": 0,
+        "activeFragments": 0
+      },
+      "camera": {
+        "position": [
+          3034,
+          -445.948,
+          1238
+        ],
+        "target": [
+          3030,
+          -447.548,
+          1233.3
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 0
+    },
+    {
+      "state": "press",
+      "material": "butter",
+      "solver": {
+        "sleeping": false,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 1,
+        "materialClass": "elastoplastic-solid",
+        "materialId": "butter",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 12,
+        "time": 0.19999999999999998,
+        "volumeRatio": 0.9955950262473675,
+        "minTetRatio": 0.7354646998224647,
+        "maxDeformation": 0.46520076957281553,
+        "maxStrain": 0.26942599879824297,
+        "damage": 0.0678805261850357,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 1.300000011920929,
+        "droppedTime": 0
+      },
+      "butter": {
+        "crackedVertices": 0,
+        "maxSurfaceDamage": 0.0630367323756218,
+        "detached": 0,
+        "activeFragments": 0
+      },
+      "camera": {
+        "position": [
+          3034,
+          -445.948,
+          1238
+        ],
+        "target": [
+          3030,
+          -447.548,
+          1233.3
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 0.19999999999999998
+    },
+    {
+      "state": "cracked",
+      "material": "butter",
+      "solver": {
+        "sleeping": false,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 1,
+        "materialClass": "elastoplastic-solid",
+        "materialId": "butter",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 87,
+        "time": 1.4499999999999997,
+        "volumeRatio": 0.9947695277959872,
+        "minTetRatio": 0.6791332587220488,
+        "maxDeformation": 0.5897412658344774,
+        "maxStrain": 0.18543697224789293,
+        "damage": 0.5980044603347778,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 1.199999988079071,
+        "droppedTime": 0
+      },
+      "butter": {
+        "crackedVertices": 36,
+        "maxSurfaceDamage": 0.5685011148452759,
+        "detached": 0,
+        "activeFragments": 0
+      },
+      "camera": {
+        "position": [
+          3034,
+          -445.948,
+          1238
+        ],
+        "target": [
+          3030,
+          -447.548,
+          1233.3
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 1.4499999999999997
+    },
+    {
+      "state": "fractured",
+      "material": "butter",
+      "solver": {
+        "sleeping": false,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 1,
+        "materialClass": "elastoplastic-solid",
+        "materialId": "butter",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 327,
+        "time": 5.449999999999986,
+        "volumeRatio": 0.987894376678341,
+        "minTetRatio": 0.2355124475552611,
+        "maxDeformation": 1.2546600910754877,
+        "maxStrain": 0.7046514407291407,
+        "damage": 1,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 1.199999988079071,
+        "droppedTime": 0
+      },
+      "butter": {
+        "crackedVertices": 52,
+        "maxSurfaceDamage": 1,
+        "detached": 7,
+        "activeFragments": 0
+      },
+      "camera": {
+        "position": [
+          3034,
+          -445.948,
+          1238
+        ],
+        "target": [
+          3030,
+          -447.548,
+          1233.3
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 5.449999999999986
+    },
+    {
+      "state": "reset",
+      "material": "butter",
+      "solver": {
+        "sleeping": true,
+        "particles": 64,
+        "constraints": 441,
+        "contacts": 0,
+        "materialClass": "elastoplastic-solid",
+        "materialId": "butter",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 327,
+        "time": 5.449999999999986,
+        "volumeRatio": 1,
+        "minTetRatio": 0.9999999999999998,
+        "maxDeformation": 0,
+        "maxStrain": 0,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 0,
+        "droppedTime": 0
+      },
+      "butter": {
+        "crackedVertices": 0,
+        "maxSurfaceDamage": 0,
+        "detached": 0,
+        "activeFragments": 0
+      },
+      "camera": {
+        "position": [
+          3034,
+          -445.948,
+          1238
+        ],
+        "target": [
+          3030,
+          -447.548,
+          1233.3
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 5.449999999999986
+    },
+    {
+      "state": "rest",
+      "material": "slime",
+      "solver": {
+        "sleeping": true,
+        "particles": 64,
+        "constraints": 441,
+        "contacts": 0,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 0,
+        "time": 0,
+        "volumeRatio": 1,
+        "minTetRatio": 0.9999999999999998,
+        "maxDeformation": 0,
+        "maxStrain": 0,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 0,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 0,
+        "tears": 0,
+        "filaments": []
+      },
+      "coalescence": {
+        "phase": "rest",
+        "centres": [
+          0.32,
+          0.68
+        ],
+        "components": 2,
+        "volumeProxyRatio": 1.0223463687150838,
+        "isolation": 78.84375,
+        "vertices": 2832,
+        "updates": 2,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3097,
+          -444.448,
+          1242
+        ],
+        "target": [
+          3090,
+          -447.948,
+          1232
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 0
+    },
+    {
+      "state": "stretch",
+      "material": "slime",
+      "solver": {
+        "sleeping": false,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 1,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 16,
+        "time": 0.26666666666666666,
+        "volumeRatio": 0.9998621234177971,
+        "minTetRatio": 0.8982114093704197,
+        "maxDeformation": 0.18013974393093618,
+        "maxStrain": 0.11078214560460185,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 1,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 3,
+        "tears": 0,
+        "filaments": [
+          {
+            "length": 1.173931019043151,
+            "radius": 0.03709713868048371,
+            "restLength": 0.44876699065154263,
+            "finite": true,
+            "endpoint": [
+              0.8982098573031181,
+              3.2368951395936847,
+              1.2415400962568128
+            ],
+            "root": [
+              0.09272435084224441,
+              2.5813067172966035,
+              1.788816038449766
+            ],
+            "releasing": false,
+            "nativePaw": false
+          },
+          {
+            "length": 0.9838779126160488,
+            "radius": 0.04937563946979265,
+            "restLength": 0.6662913525788291,
+            "finite": true,
+            "endpoint": [
+              0.973209857303118,
+              3.2368951395936847,
+              1.2415400962568128
+            ],
+            "root": [
+              0.4747032216718358,
+              2.5853410990709467,
+              1.7846645879194405
+            ],
+            "releasing": false,
+            "nativePaw": false
+          },
+          {
+            "length": 0.8639771595493548,
+            "radius": 0.06,
+            "restLength": 0.9337344906580124,
+            "finite": true,
+            "endpoint": [
+              1.048209857303118,
+              3.2368951395936847,
+              1.2415400962568128
+            ],
+            "root": [
+              0.856682092501427,
+              2.5893754808452902,
+              1.780513137389115
+            ],
+            "releasing": false,
+            "nativePaw": false
+          }
+        ]
+      },
+      "coalescence": {
+        "phase": "rest",
+        "centres": [
+          0.32,
+          0.68
+        ],
+        "components": 2,
+        "volumeProxyRatio": 1.0223463687150838,
+        "isolation": 78.84375,
+        "vertices": 2832,
+        "updates": 2,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3097,
+          -444.448,
+          1242
+        ],
+        "target": [
+          3090,
+          -447.948,
+          1232
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 0.26666666666666666
+    },
+    {
+      "state": "release",
+      "material": "slime",
+      "solver": {
+        "sleeping": false,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 0,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 61,
+        "time": 1.016666666666668,
+        "volumeRatio": 0.9999950629344699,
+        "minTetRatio": 0.9954204949941445,
+        "maxDeformation": 0.004946524203133855,
+        "maxStrain": 0.006978657071070991,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 0.7000000178813934,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 0,
+        "tears": 0,
+        "filaments": []
+      },
+      "coalescence": {
+        "phase": "rest",
+        "centres": [
+          0.32,
+          0.68
+        ],
+        "components": 2,
+        "volumeProxyRatio": 1.0223463687150838,
+        "isolation": 78.84375,
+        "vertices": 2832,
+        "updates": 2,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3097,
+          -444.448,
+          1242
+        ],
+        "target": [
+          3090,
+          -447.948,
+          1232
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 1.016666666666668
+    },
+    {
+      "state": "twist",
+      "material": "slime",
+      "solver": {
+        "sleeping": false,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 1,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 121,
+        "time": 2.0166666666666644,
+        "volumeRatio": 0.9996491352663918,
+        "minTetRatio": 0.9138022093571373,
+        "maxDeformation": 0.1384482250333124,
+        "maxStrain": 0.05995721035944272,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 1,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 0,
+        "tears": 0,
+        "filaments": []
+      },
+      "coalescence": {
+        "phase": "rest",
+        "centres": [
+          0.32,
+          0.68
+        ],
+        "components": 2,
+        "volumeProxyRatio": 1.0223463687150838,
+        "isolation": 78.84375,
+        "vertices": 2832,
+        "updates": 2,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3097,
+          -444.448,
+          1242
+        ],
+        "target": [
+          3090,
+          -447.948,
+          1232
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 2.0166666666666644
+    },
+    {
+      "state": "rest",
+      "material": "slime",
+      "solver": {
+        "sleeping": true,
+        "particles": 343,
+        "constraints": 3150,
+        "contacts": 0,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 127,
+        "time": 2.116666666666664,
+        "volumeRatio": 1,
+        "minTetRatio": 0.9999999999999998,
+        "maxDeformation": 0,
+        "maxStrain": 0.03958078393689538,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 4.5999999940395355,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 0,
+        "tears": 0,
+        "filaments": []
+      },
+      "coalescence": {
+        "phase": "rest",
+        "centres": [
+          0.32,
+          0.68
+        ],
+        "components": 2,
+        "volumeProxyRatio": 1.0223463687150838,
+        "isolation": 78.84375,
+        "vertices": 2832,
+        "updates": 3,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3086.3,
+          -446.748,
+          1239.3
+        ],
+        "target": [
+          3086.3,
+          -449.048,
+          1234.9
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 2.116666666666664
+    },
+    {
+      "state": "merged",
+      "material": "slime",
+      "solver": {
+        "sleeping": true,
+        "particles": 64,
+        "constraints": 441,
+        "contacts": 0,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 127,
+        "time": 2.116666666666664,
+        "volumeRatio": 1,
+        "minTetRatio": 0.9999999999999998,
+        "maxDeformation": 0,
+        "maxStrain": 0,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 0,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 0,
+        "tears": 0,
+        "filaments": []
+      },
+      "coalescence": {
+        "phase": "merged",
+        "centres": [
+          0.495,
+          0.505
+        ],
+        "components": 1,
+        "volumeProxyRatio": 1.0195530726256983,
+        "isolation": 94.34375,
+        "vertices": 2184,
+        "updates": 150,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3086.3,
+          -446.748,
+          1239.3
+        ],
+        "target": [
+          3086.3,
+          -449.048,
+          1234.9
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 2.116666666666664
+    },
+    {
+      "state": "split",
+      "material": "slime",
+      "solver": {
+        "sleeping": true,
+        "particles": 64,
+        "constraints": 441,
+        "contacts": 0,
+        "materialClass": "viscoplastic-solid",
+        "materialId": "slime-soft",
+        "staticLoad": 0,
+        "adhesiveLoad": 0,
+        "impactEvents": 0,
+        "totalImpactImpulse": 0,
+        "accumulatedCreep": 0,
+        "plasticStrain": 0,
+        "plasticDisplacement": 0,
+        "dynamicContacts": [],
+        "steps": 127,
+        "time": 2.116666666666664,
+        "volumeRatio": 1,
+        "minTetRatio": 0.9999999999999998,
+        "maxDeformation": 0,
+        "maxStrain": 0,
+        "damage": 0,
+        "faults": 0,
+        "limitedSteps": 0,
+        "lastPhysicsMs": 0,
+        "droppedTime": 0
+      },
+      "filaments": {
+        "active": 0,
+        "tears": 0,
+        "filaments": []
+      },
+      "coalescence": {
+        "phase": "rest",
+        "centres": [
+          0.32,
+          0.68
+        ],
+        "components": 2,
+        "volumeProxyRatio": 1.0223463687150838,
+        "isolation": 78.84375,
+        "vertices": 2832,
+        "updates": 297,
+        "approximation": "Two overdamped centres with volume-normalized implicit surface; not full fluid simulation."
+      },
+      "camera": {
+        "position": [
+          3086.3,
+          -446.748,
+          1239.3
+        ],
+        "target": [
+          3086.3,
+          -449.048,
+          1234.9
+        ],
+        "fov": 48,
+        "aspect": 1.561764705882353,
+        "near": 0.08,
+        "far": 20000
+      },
+      "renderer": {
+        "dpr": 2,
+        "shadow": 1,
+        "toneMapping": 4
+      },
+      "time": 2.116666666666664
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "paidInferenceCalled": false,
+  "limitations": "Implicit two-mass coalescence is a volume-normalized visual approximation. Fixed-step game state captures do not measure real-device FPS. Final ten-sector interior/ASMR/full acceptance remain open."
+}

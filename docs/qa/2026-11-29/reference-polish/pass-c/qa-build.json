@@ -1,0 +1,8 @@
+{
+  "sha256": "9d67e1dc2e338d10408c3e5a39bc959f155eca4af90b6a8056c95ddf19ba3752",
+  "baseline": null,
+  "node": "v24.22.1",
+  "head": "cab87397b40a70d2e24428f566fbad2dc728c6d3",
+  "dirty": " M public/index.html\n M public/mosasaur-reef-manifest.js\n M public/squish-giant.js\n M public/squish-interior-art.js\n M public/squish-model.js\n M public/zoo-model-manifest.js\n",
+  "sourceOverlay": "source-HEAD.patch"
+}
