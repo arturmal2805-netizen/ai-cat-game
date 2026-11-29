@@ -55,9 +55,13 @@ export function giantCatGeometry(size) {
     g.translate(...centre);
     parts.push(g);
   };
-  // Belly, head and four independently loaded paws all bind to the same volume.
-  ellipsoid([sx * 0.43, sy * 0.32, sz * 0.34], [0, sy * 0.34, -sz * 0.12]);
-  ellipsoid([sx * 0.33, sy * 0.29, sz * 0.24], [0, sy * 0.43, sz * 0.15]);
+  // One continuous plush torso replaces intersecting belly/head spheres, whose
+  // overlapping surfaces made two hard crescent seams in the rendered giant.
+  const torso = new T.SphereGeometry(1, 64, 48);
+  torso.scale(sx * 0.43, sy * 0.37, sz * 0.43);
+  torso.translate(0, sy * 0.35, -sz * 0.01);
+  parts.push(torso);
+  // Four independently loaded paws still bind to the shared soft-body cage.
   for (const x of [-1, 1])
     for (const z of [-1, 1])
       ellipsoid(
@@ -83,8 +87,7 @@ export function giantRestHeight(size, x, z) {
     const q = 1 - ((x - cx) / rx) ** 2 - ((z - cz) / rz) ** 2;
     if (q >= 0) top = Math.max(top, cy + ry * Math.sqrt(q));
   };
-  ellipse(0, sy * 0.34, -sz * 0.12, sx * 0.43, sy * 0.32, sz * 0.34);
-  ellipse(0, sy * 0.43, sz * 0.15, sx * 0.33, sy * 0.29, sz * 0.24);
+  ellipse(0, sy * 0.35, -sz * 0.01, sx * 0.43, sy * 0.37, sz * 0.43);
   for (const a of [-1, 1])
     for (const b of [-1, 1])
       ellipse(

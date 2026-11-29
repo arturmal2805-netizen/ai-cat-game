@@ -116,6 +116,7 @@ test("Jelly optical path distinguishes thin ears and composes with existing GPU 
   let binding;
   try {
     const [body, ears] = u.meshes;
+    assert.equal(body.material.envMapIntensity, 1.85, "broader softboxes remain legible through the glass shell");
     assert.equal(body.material.userData.squishJellyPath.value, 4.41);
     assert.equal(ears.material.userData.squishJellyPath.value, .64);
     const key = body.material.customProgramCacheKey();
@@ -127,6 +128,7 @@ test("Jelly optical path distinguishes thin ears and composes with existing GPU 
     assert.equal(body.material.customProgramCacheKey(), key + "-gpu-cage-v1");
     assert.equal(ears.material.customProgramCacheKey(), key);
     assert(shader.fragmentShader.includes("jellyFresnel"));
+    assert(shader.fragmentShader.includes("exp(-.38*jellyThickness)"));
     assert(shader.vertexShader.includes("transformed+=squishD;"));
     for (const type of ["foam", "cloud", "butter", "slime", "crunchy", "mochi", "giant"]) {
       const m = squishSurfaceMaterial(type);

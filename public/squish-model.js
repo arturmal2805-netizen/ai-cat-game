@@ -29,12 +29,13 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
         : type === "butter"
           ? 0.33
           : type === "jelly"
-            ? 0.085
+            ? 0.1
             : 0.15,
       metalness: 0,
       clearcoat: matte ? 0 : 1,
       clearcoatRoughness: type === "jelly" ? 0.055 : 0.14,
       ior: type === "jelly" ? 1.38 : 1.5,
+      envMapIntensity: type === "jelly" ? 1.85 : 1,
       sheen: matte ? 0.8 : 0,
       sheenColor: new T.Color(0xffe0ee),
       emissive: colours[type] || colours.jelly,
@@ -83,9 +84,9 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
         float jellyView=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
         float jellyThickness=uSquishJellyPath*jellyView;
         vec3 jellyTransmission=exp(-vec3(.035,.30,.12)*jellyThickness);
-        float jellyDensity=1.-exp(-.24*jellyThickness);
+        float jellyDensity=1.-exp(-.38*jellyThickness);
         float jellyFresnel=.0255+.9745*pow(1.-jellyView,5.);
-        diffuseColor.rgb*=mix(vec3(1.),jellyTransmission,.35);
+        diffuseColor.rgb*=mix(vec3(1.),jellyTransmission,.45);
         diffuseColor.a=clamp(jellyFresnel+(1.-jellyFresnel)*jellyDensity,.18,.94);`,
       );
     }
@@ -98,7 +99,7 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
     );
   };
   m.customProgramCacheKey = () =>
-    "warehouse-local-squish-pbr-" + (type === "jelly" ? "v5-" : "v3-") + type;
+    "warehouse-local-squish-pbr-" + (type === "jelly" ? "v6-" : "v3-") + type;
   return m;
 }
 // A new toy prop, never a replacement for an approved live cat mesh.
@@ -138,6 +139,10 @@ export function createSquishToy({
     const mesh = new T.Mesh(geometry, mat);
     mesh.name = name;
     mesh.castShadow = mesh.receiveShadow = true;
+    // Roof-rib shadows were cutting hard dark bands across the very large,
+    // matte plush surface. Keep its floor shadow (castShadow) but shade the
+    // body softly from its local bounce field rather than stamping the cage.
+    if (material === "giant") mesh.receiveShadow = false;
     root.add(mesh);
     meshes.push(mesh);
     sources.push(geometry.attributes.position.array.slice());

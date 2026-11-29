@@ -238,3 +238,21 @@ absorptionboundedly.740crown/bow/starcharms joinexistingmaterialbatches; origina
 7preservation/optics/lighttestsPASS; initialstarindexbatchmismatchcaughtbytests
 andfixedBEFOREbrowserrun. True giantnormaltransport andnativeadhesiveexit drafts
 remainisolated; nofakeverifiedclaim untilactualnewimages/tests.
+
+PassC/D native close-up review (29 November): continuous enlarged torso removes
+the intersecting belly/head crescent, while the giant continues to cast its floor
+shadow without receiving hard roof-rib bands. Floor reflection intensity was
+reduced and a derivative-antialiased pearl tile/grout shader added. Jelly now has
+broader softbox highlights and stronger bounded absorption; actual shell and all
+32 inclusions remain unchanged/contained. Native visual comparison improves on
+PassA but remains CHANGES_REQUIRED: the room and plush/glass materials still lag
+the supplied high-detail reference. See local review artifacts
+/workspace/qa/squish-polish-pass-d and do not claim 1:1 parity.
+
+Focused post-edit unit coverage19/19 PASS (giant geometry/contact, jelly shell,
+room lights, COM support, real slime adhesion at the 16-contact cap). Real browser
+advanced scenario12/12 PASS across actual butter rest/press/crack/fracture/reset
+and slime rest/stretch/release/twist/merge/split; GL/HTTP errors0. Full native
+65-frame temporal evidence from the released profile is not a replacement for
+every updated visual/material/device path. Browser profile-panel UI revalidation
+and PR CI/Pages required before publishing.

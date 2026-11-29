@@ -164,14 +164,14 @@ export function* squishInteriorArtSteps() {
   }
   // The polished overlay stays 5mm below the existing safe foot plane.
   const floor = mat({
-    color: 0xf7e8ed,
-    metalness: 0.06,
-    roughness: 0.18,
-    envMapIntensity:0.7,
+    color: 0xe9d5dd,
+    metalness: 0.035,
+    roughness: 0.27,
+    envMapIntensity:0.42,
     iridescence:.14,
     iridescenceIOR:1.3,
-    clearcoatRoughness:.14,
-    clearcoat: 1,
+    clearcoatRoughness:.23,
+    clearcoat: .72,
   });
   const floorFog = floor.onBeforeCompile;
   floor.onBeforeCompile = (s) => {
@@ -187,10 +187,10 @@ export function* squishInteriorArtSteps() {
       s.fragmentShader.replace(
         "#include <color_fragment>",
         `#include <color_fragment>
- vec2 p=marbleUV*vec2(22.,18.);float bend=sin(p.y*.7+sin(p.x*.45)*1.6);float vein=pow(1.-abs(sin(p.x*.9+bend*1.8)),18.);float grain=fract(sin(dot(floor(p*280.),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb*=.99-vein*.075+grain*.018;`,
+ vec2 tileUV=marbleUV*vec2(72.,64.);vec2 tileEdge=min(fract(tileUV),1.-fract(tileUV));float pixelWidth=max(max(fwidth(tileUV.x),fwidth(tileUV.y))*.7,.008);float grout=1.-smoothstep(pixelWidth,pixelWidth*2.3,min(tileEdge.x,tileEdge.y));vec2 p=tileUV*.31;float bend=sin(p.y*.7+sin(p.x*.45)*1.6);float vein=pow(1.-abs(sin(p.x*.9+bend*1.8)),18.);float grain=fract(sin(dot(floor(tileUV*11.),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb*=mix(.76,.995,1.-grout)-vein*.10+grain*.012;`,
       );
   };
-  floor.customProgramCacheKey = () => "squish-owned-pearl-marble-v23-room-2";
+  floor.customProgramCacheKey = () => "squish-owned-pearl-marble-v25-room-2";
   batch(
     g(new T.PlaneGeometry(164, 155)),
     floor,
