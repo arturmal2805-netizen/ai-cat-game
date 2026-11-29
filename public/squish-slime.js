@@ -174,42 +174,56 @@ export function createSlimeFilaments({ root, solver, material }) {
     g.computeBoundingSphere();
   }
   function update(dt) {
+    if (!Number.isFinite(dt) || dt <= 0) return;
+    dt = Math.min(dt, 0.1);
     clock += dt;
     let grip = null;
     for (const [id, c] of solver.contacts)
       if (["stretch", "scoop", "twist"].includes(c.kind) && !c.torn) {
         const distance = Math.hypot(...c.displacement);
-        if (distance > 0.3) {
-          grip = { id, c };
-          break;
+        if (c.nativePawAttachment || distance > 0.3) {
+          if (!grip || c.nativePawAttachment) grip = { id, c };
+          if (c.nativePawAttachment) break;
+          // Native withdrawal takes priority over another held grip.
         }
       }
     const n = Math.max(1, Math.min(6, Math.ceil(dt * 60))),
       h = dt / n;
     for (let i = 0; i < pool.length; i++) {
       const f = pool[i];
-      if (grip) {
+      if (grip && (!f.active || f.id === grip.id)) {
         const c = grip.c;
         // A real surface patch has separated roots. Three coincident roots
         // hid all strands inside the skin even with a correct XPBD rope.
-        const span = (i - 1) * 0.38;
+        const native = c.nativePawAttachment,
+          span = (i - 1) * (native ? 0.045 : 0.38);
         solver.sample(c.point[0] + span, c.point[1], c.point[2], scratch);
         a.set(...scratch);
-        b.set(
+        if (native) {
+          // The visible tube root meets the CURRENT rendered triangle; its
+          // other endpoint is the original measured skinned paw in toy space.
+          a.set(c.point[0] + span, c.point[1], c.point[2]);
+          root.localToWorld(a);
+          const hit = root.userData.surfaceInfo?.(a.x, a.z);
+          if (hit) root.worldToLocal(a.copy(hit.point));
+          else a.fromArray(scratch);
+          b.copy(native.end);
+        } else b.set(
           c.point[0] + c.displacement[0],
           c.point[1] + c.displacement[1],
           c.point[2] + c.displacement[2],
         );
 
-        b.x += (i - 1) * 0.075;
+        if (!native) b.x += (i - 1) * 0.075;
         const distance = a.distanceTo(b);
         if (!f.active) {
           f.reset(a, b);
           f.id = grip.id;
+          f.attachment = native || null;
+          if (native) f.restLength = native.restLength;
         }
         if (
-          distance / f.restLength > solver.profile.tearResistance ||
-          distance > 2.5
+          !native && (distance / f.restLength > solver.profile.tearResistance || distance > 2.5)
         ) {
           c.torn = true;
           f.releasing = true;
@@ -222,6 +236,10 @@ export function createSlimeFilaments({ root, solver, material }) {
         a.copy(f.a);
         b.copy(f.b);
         f.releasing = true;
+        if (f.attachment?.detached && !f.tear) {
+          f.tear = true;
+          tears++;
+        }
       }
       if (f.active) {
         if (f.releasing) {
@@ -239,6 +257,27 @@ export function createSlimeFilaments({ root, solver, material }) {
   }
   return {
     update,
+    canAttachNative(id) {
+      return pool.every((f) => !f.active || (f.id === id && !!f.attachment && !f.releasing));
+    },
+    syncNativeEndpoints() {
+      for (let i = 0; i < pool.length; i++) {
+        const f = pool[i];
+        if (!f.active || f.releasing || !f.attachment || f.attachment.detached) continue;
+        f.b.copy(f.attachment.end);
+        f.radius = 0.06 * Math.sqrt(f.restLength / Math.max(f.restLength, f.a.distanceTo(f.b)));
+        if (f.a.distanceTo(f.b) / f.restLength > solver.dynamicProfile.strandBreakThreshold ||
+          f.attachment.force >= f.attachment.maximumForce) {
+          f.attachment.detached = true;
+          f.attachment.contact.torn = true;
+        }
+        const last = (f.n - 1) * 3;
+        f.position[last] = f.b.x;
+        f.position[last + 1] = f.b.y;
+        f.position[last + 2] = f.b.z;
+        render(i);
+      }
+    },
     get diagnostics() {
       return {
         active: pool.filter((f) => f.active).length,
@@ -250,6 +289,10 @@ export function createSlimeFilaments({ root, solver, material }) {
             radius: f.radius,
             restLength: f.restLength,
             finite: f.position.every(Number.isFinite),
+            endpoint: f.b.toArray(),
+            root: f.a.toArray(),
+            releasing: f.releasing,
+            nativePaw: !!f.attachment,
           })),
       };
     },

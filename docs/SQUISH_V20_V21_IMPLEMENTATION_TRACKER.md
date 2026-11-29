@@ -212,3 +212,47 @@ only first exit-frame landing Y is queried before caching the original ballistic
 arc. Same XZ/launch formula/9.81 gravity; no late upward floor correction.
 Actual geometry/trajectory second-difference regression and omitted-callback
 compatibility PASS. Final production phone run includes this follow-up.
+
+## Reference polish continuation — 29 November2026
+
+Published2828973 baseline retained. New work branchcodex/warehouse-reference-polish
+fromexactmain; no older worktree reset. PassA candidate adds one shared static
+256x128RGBA diffuse irradiance atlas from EXISTING10sector shelf strips/goldrims,
+plus vertical white panels in the SAME owned HDR. Composed per-material lighting
+keeps all global lights/environment/renderer untouched, no extra draw/RT and no
+per-frame texture upload. Pearl floor uses stronger low-roughness clearcoat.
+Actual GPU comparison pending; analytic localbounce is NOT raytracing/reflectedimage.
+14initial architecture/navigation/detail tests PASS. Native COM load transfer and
+actual Jelly shell/bubble optical ordering are independent parallel drafts.
+Full reference parity still OPEN. This checkpoint is WIP, not published.
+
+PassA actualnative3closeviews atcc2659e: shader/HTTP/actualcameraPASS, artistic
+CHANGES_REQUIRED. Jellyrealbubbles/translucency improved; floor showedbroadwhite
+HDRreflectionpatches; original giantbodyUVseamnormals visiblyfaceted. Exactsource
+PNG/JSON/bundle andexplicitreview remoteevidence dcf7ac4998abd8809e1de5743956d6d9e9152b05
+under docs/qa/2026-11-29/reference-polish/pass-a (evidencebranchonly).
+PassB corrects addedbounce toBRDF_Lambert(material.diffuseColor), respecting
+metalness; reducesfloorIBL/roughnessovershoot andbroadsoftboxenergy, raisesJelly
+absorptionboundedly.740crown/bow/starcharms joinexistingmaterialbatches; original
+2220body/smilevertices/indices/instanceposes/colours hash-identical to2828973.
+7preservation/optics/lighttestsPASS; initialstarindexbatchmismatchcaughtbytests
+andfixedBEFOREbrowserrun. True giantnormaltransport andnativeadhesiveexit drafts
+remainisolated; nofakeverifiedclaim untilactualnewimages/tests.
+
+PassC/D native close-up review (29 November): continuous enlarged torso removes
+the intersecting belly/head crescent, while the giant continues to cast its floor
+shadow without receiving hard roof-rib bands. Floor reflection intensity was
+reduced and a derivative-antialiased pearl tile/grout shader added. Jelly now has
+broader softbox highlights and stronger bounded absorption; actual shell and all
+32 inclusions remain unchanged/contained. Native visual comparison improves on
+PassA but remains CHANGES_REQUIRED: the room and plush/glass materials still lag
+the supplied high-detail reference. See local review artifacts
+/workspace/qa/squish-polish-pass-d and do not claim 1:1 parity.
+
+Focused post-edit unit coverage19/19 PASS (giant geometry/contact, jelly shell,
+room lights, COM support, real slime adhesion at the 16-contact cap). Real browser
+advanced scenario12/12 PASS across actual butter rest/press/crack/fracture/reset
+and slime rest/stretch/release/twist/merge/split; GL/HTTP errors0. Full native
+65-frame temporal evidence from the released profile is not a replacement for
+every updated visual/material/device path. Browser profile-panel UI revalidation
+and PR CI/Pages required before publishing.

@@ -1,5 +1,6 @@
 import {decorateSquishInterior} from "./squish-interior-decor.js";
 import {createSquishEnvironment} from "./squish-environment.js";
+import {squishRoomLightSteps,bindSquishRoomLighting} from "./squish-room-lighting.js";
 import * as T from "three";
 import { bindSquishVisualLOD } from "./squish-visual-lod.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
@@ -15,6 +16,8 @@ export function* squishInteriorArtSteps() {
     walkSurfaces = [];
   const env=createSquishEnvironment();
   textures.add(env);
+  const roomLight=yield* squishRoomLightSteps();
+  textures.add(roomLight);
   const mat = (options) => {
     const m = new T.MeshPhysicalMaterial({
       envMap: env,
@@ -32,6 +35,7 @@ export function* squishInteriorArtSteps() {
       );
     };
     m.customProgramCacheKey = () => "warehouse-owned-architecture-pbr-v20";
+    bindSquishRoomLighting(m,roomLight,root);
     materials.add(m);
     return m;
   };
@@ -160,13 +164,14 @@ export function* squishInteriorArtSteps() {
   }
   // The polished overlay stays 5mm below the existing safe foot plane.
   const floor = mat({
-    color: 0xf0e4f4,
-    metalness: 0.02,
-    roughness: 0.18,
+    color: 0xe9d5dd,
+    metalness: 0.035,
+    roughness: 0.27,
+    envMapIntensity:0.42,
     iridescence:.14,
     iridescenceIOR:1.3,
-    clearcoatRoughness:.22,
-    clearcoat: 1,
+    clearcoatRoughness:.23,
+    clearcoat: .72,
   });
   const floorFog = floor.onBeforeCompile;
   floor.onBeforeCompile = (s) => {
@@ -182,10 +187,10 @@ export function* squishInteriorArtSteps() {
       s.fragmentShader.replace(
         "#include <color_fragment>",
         `#include <color_fragment>
- vec2 p=marbleUV*vec2(22.,18.);float bend=sin(p.y*.7+sin(p.x*.45)*1.6);float vein=pow(1.-abs(sin(p.x*.9+bend*1.8)),18.);float grain=fract(sin(dot(floor(p*280.),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb*=.99-vein*.075+grain*.018;`,
+ vec2 tileUV=marbleUV*vec2(72.,64.);vec2 tileEdge=min(fract(tileUV),1.-fract(tileUV));float pixelWidth=max(max(fwidth(tileUV.x),fwidth(tileUV.y))*.7,.008);float grout=1.-smoothstep(pixelWidth,pixelWidth*2.3,min(tileEdge.x,tileEdge.y));vec2 p=tileUV*.31;float bend=sin(p.y*.7+sin(p.x*.45)*1.6);float vein=pow(1.-abs(sin(p.x*.9+bend*1.8)),18.);float grain=fract(sin(dot(floor(tileUV*11.),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb*=mix(.76,.995,1.-grout)-vein*.10+grain*.012;`,
       );
   };
-  floor.customProgramCacheKey = () => "squish-owned-pearl-marble-v20";
+  floor.customProgramCacheKey = () => "squish-owned-pearl-marble-v25-room-2";
   batch(
     g(new T.PlaneGeometry(164, 155)),
     floor,
@@ -377,6 +382,30 @@ export function* squishInteriorArtSteps() {
   faces.name = "Static collectables · smile instances";
   const visualLOD = bindSquishVisualLOD([toys, faces]);
   const palette = [0xffccdf, 0xffde9b, 0xb7b5ff, 0xabe8e3, 0xffa9d8, 0xffe3d1];
+  // Distinct small collectible editions retain every original body, smile,
+  // placement and instance. Their ornaments join the EXISTING material batches.
+  const ornament=(parts)=>{const geometry=g(mergeGeometries(parts));parts.forEach(p=>p.dispose());return geometry;};
+  const crownParts=[new T.TorusGeometry(.24,.042,5,14).rotateX(Math.PI/2)];
+  for(let k=0;k<5;k++){
+    const a=k*Math.PI*2/5;
+    crownParts.push(new T.ConeGeometry(.065,.2,5).translate(Math.cos(a)*.23,.11,Math.sin(a)*.23));
+  }
+  const crown=ornament(crownParts),bowParts=[];
+  for(const side of [-1,1]){
+    const petal=new T.SphereGeometry(1,8,5);petal.scale(.13,.09,.055);petal.rotateZ(side*.35);petal.translate(side*.11,0,0);bowParts.push(petal);
+  }
+  bowParts.push(new T.SphereGeometry(.055,8,5));
+  const bow=ornament(bowParts),starShape=new T.Shape();
+  for(let k=0;k<10;k++){
+    const a=k*Math.PI/5+Math.PI/2,r=k%2?.055:.12;
+    if(k)starShape.lineTo(Math.cos(a)*r,Math.sin(a)*r);else starShape.moveTo(Math.cos(a)*r,Math.sin(a)*r);
+  }
+  starShape.closePath();
+  const star=g(new T.ExtrudeGeometry(starShape,{depth:.025,bevelEnabled:false,steps:1}));
+  // ExtrudeGeometry is non-indexed; static material batches retain native
+  // indexed buffers, so give this small new ornament an equivalent index.
+  star.setIndex(Array.from({length:star.attributes.position.count},(_,i)=>i));
+  const accessoryCounts={crowns:0,bows:0,stars:0};
   for (let i = 0; i < placements.length; i++) {
     const [x, y, z, s] = placements[i];
     dummy.position.set(x, y, z);
@@ -386,6 +415,9 @@ export function* squishInteriorArtSteps() {
     toys.setMatrixAt(i, dummy.matrix);
     faces.setMatrixAt(i, dummy.matrix);
     toys.setColorAt(i, col.setHex(palette[i % palette.length]));
+    if(i%9===0){batch(crown,gold,[x,y+1.16*s,z],[s,s,s]);accessoryCounts.crowns++;}
+    if(i%9===3){batch(bow,pink,[x-.33*s,y+1.04*s,z+.1*s],[s,s,s],[0,dummy.rotation.y,0]);accessoryCounts.bows++;}
+    if(i%9===6){batch(star,gold,[x+.33*s,y+.48*s,z+.44*s],[s,s,s],[0,dummy.rotation.y,.12]);accessoryCounts.stars++;}
     if (i % 160 === 0) yield;
   }
   toys.castShadow = true;
@@ -455,9 +487,11 @@ export function* squishInteriorArtSteps() {
     walkSurfaces,
     sectors: SQUISH_SECTORS,
     collectables: placements.length,
+    accessoryCounts,
     visualVersion:20,
-    visualPass:2,
+    visualPass:3,
     environment: env,
+    roomLight,
     update(dt, eye) {
       visualLOD.update(dt, eye);
     },

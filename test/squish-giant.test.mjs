@@ -13,6 +13,8 @@ test("giant has body, head, four soft paws and tail with real surface support", 
   assert(paw > 1 && paw < 3);
   assert.equal(side, null);
   assert(Math.abs(centre - giantRestHeight([14, 9, 14], 0, 0)) < 0.04);
+  assert(d.meshes.every((mesh) => !mesh.receiveShadow),
+    "ceiling ribs must not stamp hard bands across the large matte plush body");
   assert(d.surface(-4.2, -4.76) > 1, "rear paw is a supported soft volume");
   d.dispose();
 });

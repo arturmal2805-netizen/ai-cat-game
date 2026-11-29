@@ -1,4 +1,4 @@
-import { giantCatGeometry, giantRestHeight } from "./squish-giant.js";
+import { giantCatGeometry, giantRestHeight, smoothGiantEarNormals } from "./squish-giant.js";
 import { FoamImprints } from "./squish-foam.js";
 import { bindGpuCage } from "./squish-gpu-cage.js";
 import { createSquishPhysicsLOD } from "./squish-physics-lod.js";
@@ -20,21 +20,22 @@ const colours = {
   mochi: 0xffcfdf,
   giant: 0xfff2ec,
 };
-export function squishSurfaceMaterial(type) {
+export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
   const matte = ["cloud", "foam", "giant"].includes(type),
     m = new T.MeshPhysicalMaterial({
-      color: colours[type] || colours.jelly,
+      color: type === "jelly" ? 0xff92cf : colours[type] || colours.jelly,
       roughness: matte
         ? 0.86
         : type === "butter"
           ? 0.33
           : type === "jelly"
-            ? 0.085
+            ? 0.1
             : 0.15,
       metalness: 0,
       clearcoat: matte ? 0 : 1,
       clearcoatRoughness: type === "jelly" ? 0.055 : 0.14,
       ior: type === "jelly" ? 1.38 : 1.5,
+      envMapIntensity: type === "jelly" ? 1.85 : 1,
       sheen: matte ? 0.8 : 0,
       sheenColor: new T.Color(0xffe0ee),
       emissive: colours[type] || colours.jelly,
@@ -42,12 +43,16 @@ export function squishSurfaceMaterial(type) {
       transparent: ["jelly", "slime", "crunchy"].includes(type),
       opacity:
         type === "jelly"
-          ? 0.88
+          ? 0.6
           : ["slime", "crunchy"].includes(type)
             ? 0.68
             : 1,
-      depthWrite: true,
+      depthWrite: type !== "jelly",
     });
+  // One front-surface colour pass. The original opaque shadow/picking geometry
+  // stays intact; depth writes here would hide every actual internal bubble.
+  const jellyPath = { value: opticalThickness };
+  if (type === "jelly") m.userData.squishJellyPath = jellyPath;
   m.onBeforeCompile = (s) => {
     if (type === "cloud" || type === "foam") {
       s.vertexShader =
@@ -68,16 +73,21 @@ export function squishSurfaceMaterial(type) {
       );
     }
     if (type === "jelly") {
-      // Convex-thickness absorption approximation uses the existing PBR probe.
-      // No screen transmission/refraction target, global lighting or renderer
-      // setting changes. Bubbles are actual volume-bound internal geometry.
+      // Convex chord / Beer-Lambert approximation, not screen refraction. The
+      // shell and its real inclusions share the same deformed original surface.
+      // Native PBR retains the owned environment and dielectric specular lobe.
+      s.uniforms.uSquishJellyPath = jellyPath;
+      s.fragmentShader = "uniform float uSquishJellyPath;\n" + s.fragmentShader;
       s.fragmentShader = s.fragmentShader.replace(
         "#include <normal_fragment_begin>",
         `#include <normal_fragment_begin>
         float jellyView=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
-        float jellyThickness=4.2*jellyView;
-        diffuseColor.rgb*=exp(-vec3(.02,.18,.07)*jellyThickness);
-        diffuseColor.a=mix(.58,.94,1.-exp(-jellyThickness*.65));`,
+        float jellyThickness=uSquishJellyPath*jellyView;
+        vec3 jellyTransmission=exp(-vec3(.035,.30,.12)*jellyThickness);
+        float jellyDensity=1.-exp(-.38*jellyThickness);
+        float jellyFresnel=.0255+.9745*pow(1.-jellyView,5.);
+        diffuseColor.rgb*=mix(vec3(1.),jellyTransmission,.45);
+        diffuseColor.a=clamp(jellyFresnel+(1.-jellyFresnel)*jellyDensity,.18,.94);`,
       );
     }
     s.fragmentShader = s.fragmentShader.replace(
@@ -88,7 +98,8 @@ export function squishSurfaceMaterial(type) {
       ),
     );
   };
-  m.customProgramCacheKey = () => "warehouse-local-squish-pbr-v3-" + type;
+  m.customProgramCacheKey = () =>
+    "warehouse-local-squish-pbr-" + (type === "jelly" ? "v6-" : "v3-") + type;
   return m;
 }
 // A new toy prop, never a replacement for an approved live cat mesh.
@@ -128,6 +139,10 @@ export function createSquishToy({
     const mesh = new T.Mesh(geometry, mat);
     mesh.name = name;
     mesh.castShadow = mesh.receiveShadow = true;
+    // Roof-rib shadows were cutting hard dark bands across the very large,
+    // matte plush surface. Keep its floor shadow (castShadow) but shade the
+    // body softly from its local bounce field rather than stamping the cage.
+    if (material === "giant") mesh.receiveShadow = false;
     root.add(mesh);
     meshes.push(mesh);
     sources.push(geometry.attributes.position.array.slice());
@@ -162,9 +177,10 @@ export function createSquishToy({
   }
   attach(
     body,
-    squishSurfaceMaterial(material),
+    squishSurfaceMaterial(material, { opticalThickness: size[2] * 0.98 }),
     "Soft cat body · volumetric cage skin",
   );
+  if (material === "jelly") meshes[0].renderOrder = 12;
   if (!pad) {
     const earGeos = [];
     for (const side of [-1, 1]) {
@@ -194,11 +210,13 @@ export function createSquishToy({
     }
     const ear = mergeGeometries(earGeos);
     earGeos.forEach((g) => g.dispose());
+    if (giant) smoothGiantEarNormals(ear);
     attach(
       ear,
-      squishSurfaceMaterial(material),
+      squishSurfaceMaterial(material, { opticalThickness: size[2] * 0.64 / 4.5 }),
       "Independent rounded triangular cat ears",
     );
+    if (material === "jelly") meshes[1].renderOrder = 11;
     const dark = new T.MeshStandardMaterial({
         color: 0x542c51,
         roughness: 0.4,
@@ -331,29 +349,36 @@ export function createSquishToy({
     for (let i = 0; i < 32; i++) {
       const angle = i * 2.399963,
         r = 0.15 + Math.sqrt((i % 11) / 11) * size[0] * 0.25,
-        y = 0.3 + ((i % 7) / 7) * size[1] * 0.55,
+        // Original inclusion21 grazed the lower wall while depth-hidden. Lift
+        // only that decorative centre 10cm at the original size; retain each
+        // sphere's shape/radius, all 32 inclusions and the original soft shell.
+        y = 0.3 + ((i % 7) / 7) * size[1] * 0.55 +
+          (material === "jelly" && i === 21 ? size[1] / 44 : 0),
         g = new T.SphereGeometry(0.035 + (i % 3) * 0.025, 8, 6);
       g.translate(Math.cos(angle) * r, y, Math.sin(angle) * r * 0.7);
       inclusions.push(g);
     }
     const g = mergeGeometries(inclusions);
     inclusions.forEach((g) => g.dispose());
-    attach(
+    const bubbles = attach(
       g,
       new T.MeshPhysicalMaterial({
-        color: 0xffe3f7,
+        color: material === "jelly" ? 0xffeffc : 0xffe3f7,
         roughness: 0.06,
         metalness: 0,
         clearcoat:1,
         clearcoatRoughness:.04,
         transparent:true,
-        opacity:.55,
+        opacity:material === "jelly" ? .68 : .55,
         depthWrite:false,
         emissive: 0xe4a2ff,
         emissiveIntensity: 0.04,
       }),
       "Floating jelly inclusions · same deformation",
     );
+    // Draw real volume geometry before the thin front shell, independently of
+    // camera-side object-centre ties. Neither layer punches holes in depth.
+    if (material === "jelly") bubbles.renderOrder = 10;
   }
   let butter = null,
     filaments = null,
@@ -414,7 +439,12 @@ export function createSquishToy({
   let lastFoam = -1;
   let lastTime = solver.time;
   let lastStep = -1;
-  const scratch = new Float64Array(3);
+  // Keep authored analytic sphere/tube normals, including duplicated UV seams.
+  // Giant ears retain their construction-only crease-aware soft bevel normals.
+  const normalSources = giant
+      ? meshes.slice(0, 2).map(m => m.geometry.attributes.normal.array.slice())
+      : [],
+    scratch = new Float64Array(6);
   const update = (dt) => {
     dt = Number.isFinite(dt) ? dt : Math.max(0, solver.time - lastTime);
     lastTime = solver.time;
@@ -426,9 +456,17 @@ export function createSquishToy({
         if (meshes[n].userData.squishGpuCage) continue;
         const g = meshes[n].geometry,
           a = g.attributes.position,
-          base = sources[n];
+          base = sources[n],
+          sourceNormal = normalSources[n],
+          normal = g.attributes.normal;
         for (let j = 0; j < base.length; j += 3) {
-          solver.sample(base[j], base[j + 1], base[j + 2], scratch);
+          if (sourceNormal) {
+            solver.sampleWithNormal(base[j], base[j + 1], base[j + 2],
+              sourceNormal[j], sourceNormal[j + 1], sourceNormal[j + 2], scratch);
+            normal.array[j] = scratch[3];
+            normal.array[j + 1] = scratch[4];
+            normal.array[j + 2] = scratch[5];
+          } else solver.sample(base[j], base[j + 1], base[j + 2], scratch);
           a.array[j] = scratch[0];
           const topBlend = pad
             ? T.MathUtils.smoothstep(base[j + 1], size[1] * 0.45, size[1] * 0.9)
@@ -443,7 +481,8 @@ export function createSquishToy({
           a.array[j + 2] = scratch[2];
         }
         a.needsUpdate = true;
-        g.computeVertexNormals();
+        if (sourceNormal) normal.needsUpdate = true;
+        else g.computeVertexNormals();
         g.computeBoundingSphere();
         g.computeBoundingBox();
       }

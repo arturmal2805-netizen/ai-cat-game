@@ -88,7 +88,8 @@ test("V22 temporal bench uses persistent native static paws and leaves loaded sh
     assert.equal(s.contacts.size, 4);
     const buffers =
       bench.actor.userData.body.geometry.attributes.position.array.slice();
-    assert.equal(s.diagnostics().staticLoad, 8.5 * 9.81);
+    assert(Math.abs(s.diagnostics().staticLoad - 8.5 * 9.81) < 1e-10,
+      "native unequal support shares conserve weight within floating-point accumulation");
     bench.advanceFixed(120);
     const early = bench.diagnostics.materials.find(
       (m) => m.material === "foam",

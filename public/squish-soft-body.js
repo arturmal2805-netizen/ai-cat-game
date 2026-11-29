@@ -124,6 +124,7 @@ export class SquishSoftBody {
     this.shapeLambda = new Float64Array(n * 3);
     this.grad = new Float64Array(12);
     this.sampleScratch = new Float64Array(3);
+    this.sampleNormalScratch = new Float64Array(6);
     this.bounds = {
       min: [-size[0] / 2, 0, -size[2] / 2],
       max: [size[0] / 2, size[1], size[2] / 2],
@@ -842,6 +843,64 @@ export class SquishSoftBody {
         }
     return out;
   }
+  // Same eight corners as sample(), with the analytic cage Jacobian fused into
+  // that traversal. Cofactor normal transport matches squishNormal(CAGE_GLSL),
+  // preserving authored UV-seam normals without another geometry/vertex pass.
+  sampleWithNormal(x, y, z, normalX, normalY, normalZ, out = this.sampleNormalScratch) {
+    const [nx, ny, nz] = this.resolution,
+      [sx, sy, sz] = this.size,
+      rawX = (x / sx + .5) * (nx - 1),
+      rawY = y / sy * (ny - 1),
+      rawZ = (z / sz + .5) * (nz - 1),
+      fx = clamp(rawX, 0, nx - 1 - 1e-8),
+      fy = clamp(rawY, 0, ny - 1 - 1e-8),
+      fz = clamp(rawZ, 0, nz - 1 - 1e-8),
+      ix = Math.floor(fx), iy = Math.floor(fy), iz = Math.floor(fz),
+      tx = fx - ix, ty = fy - iy, tz = fz - iz,
+      derivativeX = rawX >= 0 && rawX <= nx - 1 ? (nx - 1) / sx : 0,
+      derivativeY = rawY >= 0 && rawY <= ny - 1 ? (ny - 1) / sy : 0,
+      derivativeZ = rawZ >= 0 && rawZ <= nz - 1 ? (nz - 1) / sz : 0;
+    let j00 = 1, j10 = 0, j20 = 0,
+      j01 = 0, j11 = 1, j21 = 0,
+      j02 = 0, j12 = 0, j22 = 1;
+    out[0] = x; out[1] = y; out[2] = z;
+    for (let dy = 0; dy < 2; dy++)
+      for (let dz = 0; dz < 2; dz++)
+        for (let dx = 0; dx < 2; dx++) {
+          const i = (((iy + dy) * nz + iz + dz) * nx + ix + dx) * 3,
+            wx = dx ? tx : 1 - tx, wy = dy ? ty : 1 - ty, wz = dz ? tz : 1 - tz,
+            weight = wx * wy * wz,
+            gradX = (dx ? 1 : -1) * wy * wz * derivativeX,
+            gradY = (dy ? 1 : -1) * wx * wz * derivativeY,
+            gradZ = (dz ? 1 : -1) * wx * wy * derivativeZ,
+            vx = this.position[i] - this.original[i],
+            vy = this.position[i + 1] - this.original[i + 1],
+            vz = this.position[i + 2] - this.original[i + 2];
+          out[0] += vx * weight; out[1] += vy * weight; out[2] += vz * weight;
+          j00 += vx * gradX; j10 += vy * gradX; j20 += vz * gradX;
+          j01 += vx * gradY; j11 += vy * gradY; j21 += vz * gradY;
+          j02 += vx * gradZ; j12 += vy * gradZ; j22 += vz * gradZ;
+        }
+    if (j00 === 1 && j11 === 1 && j22 === 1 &&
+        j10 === 0 && j20 === 0 && j01 === 0 && j21 === 0 && j02 === 0 && j12 === 0) {
+      out[3] = normalX; out[4] = normalY; out[5] = normalZ;
+      return out;
+    }
+    const qx = (j11 * j22 - j21 * j12) * normalX +
+        (j12 * j20 - j22 * j10) * normalY + (j10 * j21 - j20 * j11) * normalZ,
+      qy = (j21 * j02 - j01 * j22) * normalX +
+        (j22 * j00 - j02 * j20) * normalY + (j20 * j01 - j00 * j21) * normalZ,
+      qz = (j01 * j12 - j11 * j02) * normalX +
+        (j02 * j10 - j12 * j00) * normalY + (j00 * j11 - j10 * j01) * normalZ,
+      lengthSquared = qx * qx + qy * qy + qz * qz;
+    if (lengthSquared > 1e-12) {
+      const inverseLength = 1 / Math.sqrt(lengthSquared);
+      out[3] = qx * inverseLength; out[4] = qy * inverseLength; out[5] = qz * inverseLength;
+    } else {
+      out[3] = normalX; out[4] = normalY; out[5] = normalZ;
+    }
+    return out;
+  }
   diagnostics() {
     let volume = 0,
       restVolume = 0,
@@ -876,7 +935,8 @@ export class SquishSoftBody {
       contacts: this.contacts.size,
       materialClass: this.dynamicProfile.materialClass,
       materialId: this.dynamicProfile.materialId,
-      staticLoad: [...this.contacts.values()].reduce((s, c) => s + c.force, 0),
+      staticLoad: [...this.contacts.values()].reduce((s, c) => s + (c.physicalLoad ? c.force : 0), 0),
+      adhesiveLoad: [...this.contacts.values()].reduce((s, c) => s + (c.nativePawAttachment && !c.torn ? c.force : 0), 0),
       impactEvents: this.impactEvents,
       totalImpactImpulse: this.totalImpactImpulse,
       accumulatedCreep: Math.max(...this.creep),
