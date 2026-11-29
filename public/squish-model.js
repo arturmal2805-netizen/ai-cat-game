@@ -1,4 +1,4 @@
-import { giantCatGeometry, giantRestHeight } from "./squish-giant.js";
+import { giantCatGeometry, giantRestHeight, smoothGiantEarNormals } from "./squish-giant.js";
 import { FoamImprints } from "./squish-foam.js";
 import { bindGpuCage } from "./squish-gpu-cage.js";
 import { createSquishPhysicsLOD } from "./squish-physics-lod.js";
@@ -205,6 +205,7 @@ export function createSquishToy({
     }
     const ear = mergeGeometries(earGeos);
     earGeos.forEach((g) => g.dispose());
+    if (giant) smoothGiantEarNormals(ear);
     attach(
       ear,
       squishSurfaceMaterial(material, { opticalThickness: size[2] * 0.64 / 4.5 }),
@@ -433,7 +434,12 @@ export function createSquishToy({
   let lastFoam = -1;
   let lastTime = solver.time;
   let lastStep = -1;
-  const scratch = new Float64Array(3);
+  // Keep authored analytic sphere/tube normals, including duplicated UV seams.
+  // Giant ears retain their construction-only crease-aware soft bevel normals.
+  const normalSources = giant
+      ? meshes.slice(0, 2).map(m => m.geometry.attributes.normal.array.slice())
+      : [],
+    scratch = new Float64Array(6);
   const update = (dt) => {
     dt = Number.isFinite(dt) ? dt : Math.max(0, solver.time - lastTime);
     lastTime = solver.time;
@@ -445,9 +451,17 @@ export function createSquishToy({
         if (meshes[n].userData.squishGpuCage) continue;
         const g = meshes[n].geometry,
           a = g.attributes.position,
-          base = sources[n];
+          base = sources[n],
+          sourceNormal = normalSources[n],
+          normal = g.attributes.normal;
         for (let j = 0; j < base.length; j += 3) {
-          solver.sample(base[j], base[j + 1], base[j + 2], scratch);
+          if (sourceNormal) {
+            solver.sampleWithNormal(base[j], base[j + 1], base[j + 2],
+              sourceNormal[j], sourceNormal[j + 1], sourceNormal[j + 2], scratch);
+            normal.array[j] = scratch[3];
+            normal.array[j + 1] = scratch[4];
+            normal.array[j + 2] = scratch[5];
+          } else solver.sample(base[j], base[j + 1], base[j + 2], scratch);
           a.array[j] = scratch[0];
           const topBlend = pad
             ? T.MathUtils.smoothstep(base[j + 1], size[1] * 0.45, size[1] * 0.9)
@@ -462,7 +476,8 @@ export function createSquishToy({
           a.array[j + 2] = scratch[2];
         }
         a.needsUpdate = true;
-        g.computeVertexNormals();
+        if (sourceNormal) normal.needsUpdate = true;
+        else g.computeVertexNormals();
         g.computeBoundingSphere();
         g.computeBoundingBox();
       }
