@@ -34,6 +34,12 @@ function pawMarkers(model) {
         point: new T.Vector3(),
         previous: new T.Vector3(),
         initialized: false,
+        adhesion: {
+          phase: "idle", anchor: new T.Vector3(), end: new T.Vector3(),
+          root: new T.Vector3(), previousEnd: new T.Vector3(),
+          sample: new Float64Array(3),
+          force: 0, shakeTime: 0, detached: false,
+        },
       });
   }
   const body = model.userData.body;
@@ -50,6 +56,7 @@ function pawMarkers(model) {
   }
   list.supportOffset = 0;
   list.supports = [];
+  list.withdrawal = list.find((p) => p.leg.position.z > 0 && p.leg.position.x < 0);
   markers.set(model, list);
   return list;
 }
@@ -96,6 +103,12 @@ export function createSquishCatContacts() {
       const front = p.leg.position.z > 0,
         left = p.leg.position.x < 0;
       let lift = 0;
+      const adhesive = p === paws.withdrawal && state === "SlimeStickyPaw" &&
+        !reduced && toy.userData.solver.dynamicProfile.surfaceAdhesion > 0;
+      if (!adhesive) {
+        p.adhesion.phase = "idle";
+        p.adhesion.force = 0;
+      }
       if (front && !reduced && !acting.bodyContact) {
         const phase =
           age * (state === "SoftKnead" ? 2.5 : 4.5) + (left ? 0 : Math.PI);
@@ -106,7 +119,7 @@ export function createSquishCatContacts() {
         else if (state === "DoublePawPress")
           lift = Math.max(0, Math.sin(age * 2.4)) * 0.12;
         else if (
-          ["SlimePull", "SlimeStretch", "SlimeStickyPaw", "PawShake"].includes(
+          ["SlimePull", "SlimeStretch", "PawShake"].includes(
             state,
           )
         ) {
@@ -131,6 +144,19 @@ export function createSquishCatContacts() {
       const adhesion = toy.userData.solver.dynamicProfile.surfaceAdhesion;
       p.stickyResistance = adhesion * immersed;
       p.swing = (lift * blend) / (1 + 4 * p.stickyResistance);
+      if (adhesive) {
+        // One native front paw withdraws; the other three retain the full
+        // compressive COM load. A detached paw shakes only after real tension.
+        const a = p.adhesion;
+        p.swing = Math.min(0.46, Math.max(0, age) * 0.65) /
+          (1 + 3 * p.stickyResistance + a.force / 10);
+        if (a.phase === "shake") {
+          const fade = Math.max(0, 1 - a.shakeTime / 0.55);
+          p.leg.rotation.x += Math.sin(a.shakeTime * 24) * 0.22 * fade;
+          p.swing += Math.sin(a.shakeTime * 24) * 0.018 * fade;
+        }
+      }
+      p.withdrawal = adhesive;
       p.leg.position.y += p.swing;
     }
     refresh(model);
@@ -255,9 +281,86 @@ export function createSquishCatContacts() {
           supports.push(p);
       }
       distributeSupportLoad(supports, nativeCatCenterOfMass(v.model));
+      let supportAlignment = 0;
+      for (const p of supports) supportAlignment += p.supportHit.y - p.point.y;
+      supportAlignment = T.MathUtils.clamp(supportAlignment / Math.max(1, supports.length), -0.16, 0.16);
       for (const p of v.paws) {
         const hit = p.supportHit;
         const target = hit?.y ?? null;
+        const a = p.adhesion, adhesionKey = v.id + ":adhesion:paw:" + p.index,
+          prior = solver.contacts.get(v.id + ":paw:" + p.index),
+          tether = solver.contacts.get(adhesionKey);
+        const poolAvailable = v.toy.userData.filaments?.canAttachNative(adhesionKey);
+        if (a.phase === "attached" && !poolAvailable && tether && !tether.torn && !a.detached) {
+          a.phase = "released";
+          a.force = 0;
+        }
+        if (a.phase === "attached" && (!tether || tether.torn || a.detached)) {
+          a.phase = "shake";
+          a.shakeTime = 0;
+          a.force = 0;
+        }
+        if (a.phase === "shake") {
+          a.shakeTime += Math.min(Math.max(0, dt), 1 / 15);
+          if (a.shakeTime >= 0.55) a.phase = "released";
+        }
+        let otherAttachment = false;
+        for (const [key, c] of solver.contacts)
+          if (key !== adhesionKey && c.nativePawAttachment && !c.torn) otherAttachment = true;
+        if (p.withdrawal && poolAvailable && !otherAttachment && a.phase === "idle" && p.swing > 0.04 && prior?.physicalLoad &&
+          prior.dynamic.equilibriumDepth + prior.dynamic.accumulatedCreep > 0.008) {
+          a.anchor.fromArray(prior.point);
+          a.phase = "attached";
+          a.detached = false;
+          a.restLength = 0.08;
+          a.force = 0;
+          v.toy.worldToLocal(a.previousEnd.copy(p.point));
+          // Free ONLY this actually lifted paw's former pressure slot before
+          // acquiring its tensile slot. Never displace another planted contact
+          // at the unchanged 16-contact cap.
+          solver.release(v.id + ":paw:" + p.index);
+        }
+        if (p.withdrawal && a.phase === "attached") {
+          // Predict only the existing support conformance performed below;
+          // resetting a carrier to its centre height must not become tensile
+          // velocity. The final endpoint is remeasured from skin after IK.
+          a.end.copy(p.point);
+          a.end.y += supportAlignment;
+          v.toy.worldToLocal(a.end);
+          v.toy.localToWorld(a.root.copy(a.anchor));
+          const anchorHit = v.toy.userData.surfaceInfo(a.root.x, a.root.z);
+          if (anchorHit) v.toy.worldToLocal(a.root.copy(anchorHit.point));
+          else {
+            solver.sample(a.anchor.x, a.anchor.y, a.anchor.z, a.sample);
+            a.root.fromArray(a.sample);
+          }
+          const length = a.root.distanceTo(a.end),
+            speed = a.end.distanceTo(a.previousEnd) / Math.max(1 / 120, Math.min(dt, 1 / 15)),
+            extension = Math.max(0, length - a.restLength),
+            tension = solver.dynamicProfile.surfaceAdhesion * (30 * extension + 0.15 * speed),
+            maximum = 8 * solver.dynamicProfile.surfaceAdhesion;
+          a.force = Math.min(maximum, tension);
+          a.maximumForce = maximum;
+          a.previousEnd.copy(a.end);
+          if (length > 0.025) {
+            const accepted = solver.setContact(adhesionKey, {
+              kind: "stretch", point: a.anchor.toArray(),
+              displacement: [a.end.x - a.anchor.x, a.end.y - a.anchor.y, a.end.z - a.anchor.z],
+              radius: 0.35, force: a.force, physicalLoad: false,
+              effectiveMass: 0, impactVelocity: 0, supportShare: 0,
+              catId: v.id, limbId: "paw:" + p.index, squishId: v.toy.uuid,
+            });
+            const c = solver.contacts.get(adhesionKey);
+            if (accepted && c) {
+              c.nativePawAttachment = a;
+              a.contact = c;
+              keys.push(adhesionKey);
+            } else {
+              a.phase = "released";
+              a.force = 0;
+            }
+          }
+        }
         if (p.swing > 0.04 || target === null || p.point.y - target > 0.13) {
           p.initialized = false;
           p.grip = null;
@@ -294,7 +397,7 @@ export function createSquishCatContacts() {
           )
           .normalize();
         solver.setContact(key, {
-          kind: ["SlimePull", "SlimeStretch", "SlimeStickyPaw"].includes(
+          kind: ["SlimePull", "SlimeStretch"].includes(
             v.acting.state,
           )
             ? "stretch"
@@ -415,7 +518,16 @@ export function createSquishCatContacts() {
           material: v.toy.userData.material,
         });
       }
+      // Carrier/other-paw conformance above can move the lifted toe too. Pin
+      // the existing rope's native endpoint to its final same-frame skin pose.
+      const withdrawal = v.paws.withdrawal;
+      if (withdrawal?.adhesion.phase === "attached") {
+        measure(withdrawal);
+        v.toy.worldToLocal(withdrawal.adhesion.end.copy(withdrawal.point));
+        withdrawal.adhesion.previousEnd.copy(withdrawal.adhesion.end);
+      }
     }
+    for (const toy of toys) toy.userData.filaments?.syncNativeEndpoints();
     pending.length = 0;
   }
   return {
