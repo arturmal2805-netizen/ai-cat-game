@@ -100,6 +100,12 @@ authorizedexacthashupdates. No playerworldwrites, no paidAI calls.
    cloudSave/protocol. Expected JS34ad57d48ea376ca..., CSS6009872ae8865f57...,
    HTMLdee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8.
    No paidinference orplayerworldwrites. Evidencefolder `/workspace/qa/squish-release-2828973a`.
+   ResumedCloudpolicy allowsPages/GitHub/CloudflareAPI but blocksWorkerhostname:
+   actualnormalcurlCONNECT403; NodefetchdirectDNSfailed. Helper now honors inherited
+   proxy viaurllib, recordsblockedWorker asUNVERIFIED, nevermarksitpassed. Actual
+   mainCI Verifyrelease/sharedsaves executes fullSHA/header/protocol/cloudSave over
+   HTTP fromGitHubrunner; preserveitsstepPASS/log+exactmain source as independent
+   serververification ratherthanrequesting unnecessary environmentaccess/bypassingpolicy.
 3. Archive livereceipt+helper/workflowreceipt to evidencebranch, updateCURRENT
    liveSHA and giveuseractualsiteURL. Do notendatWIP or claimallV22complete.
 
