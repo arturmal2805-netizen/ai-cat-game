@@ -1,7 +1,7 @@
-# Active queue — 27 November2026
+# Current queue — 29 November2026
 
-1. Warehouse V16 contact-driven material physics and interior, V17 repeated real reference validation. Ordered engineaudit → onecorrectsquish → materialvariants → nativepawcontacts/IK → damage/slime/twist → giant → tenzones → LOD → existingAI/originalaudio → fullnative/reference/save/CI/liveproof.
-2. Preserve published541293e entry/submarines, exterior/dimensions/coords, Mall/SPA/waterfront/nativecats/geography/economy/saves. Prior nointeriorrestriction superseded by V16/V17 only forWarehouseinterior.
-3. Checkpoint remote at meaningful stages, native screenshots/metadata and correctionloops, exactsource evidence. Do not claim artisticapproval or hardwareFPS fromCI/SwiftShader.
+Published interactive Warehouse V16–V22 baseline: main2828973a15de1c17dbcfb4376a822038a51b345b, source462b33b; actualPagesbytes andnormalmainActions test/deploy/pages verified. Exactreceipts/limitations inCURRENT. Publicationstep iscomplete.
 
-Published release and exact evidence: CURRENT.md. All older tasks/history remain preserved.
+Remainingqualitywork retains everyV19/V22 requirement: actualreference lighting/material/interiorgap; fullnativecalibratedfluidwrapping, COMweighttransfer, completeadhesiveexit, fullcycles/audioacceptance andphysicaldeviceperformance. No1:1/GTA6/physical60FPS claim. Useexistingactualscreenshots/curves andoriginalinline refs; do notrestartverifiedphysics/controller/transport work.
+
+Preserve originalapprovednativecats/exterior3600x720/height7.5, tenanchors, Mall/SPA/restaurant/trampoline/ocean/allislands/economy/saves. Exactsourcepins and userauthorizedSpace/portalchanges stay intact. Maintain remotecheckpoints andrealPC+phone/regression/liveproof fornewreleases; no mockup orreducingdetail/DPR.

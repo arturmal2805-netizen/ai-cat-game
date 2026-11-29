@@ -1,22 +1,32 @@
-# Current — Squish Warehouse merged, 29 November2026
+# Current — Squish Warehouse PUBLISHED, 29 November2026
 
-## Source and publication
+## Published and verified
 
-- Active `/workspace/chichi-squish-v16`, branch `codex/warehouse-squish-v16`.
-- Latest remote verified **462b33b2f6af46d804ae879b4dfa05dbacb83eb5**.
-- PR22 normally SQUASH MERGED, no admin/bypass: https://github.com/arturmal2805-netizen/ai-cat-game/pull/22 .
-- Main **2828973a15de1c17dbcfb4376a822038a51b345b**, same exact public tree as462b33b:
-  **4021f79556d501db0669803b73a5bc19e9d0dd0b**. Main publication workflow **46238432684** running.
-- Last verified LIVE release still **541293e6f5d9ba24e0f71485820e4e2547e01da8**.
-  No new publication claimed. User repeatedly authorized publication and parallel
-  work; finish it without repeated permission questions or ending at WIP.
-- Exact source462b33b full CI **46192566136** PASSED all3shards+test/build/dry-run. Prior49c5038 full3shards,
-  independentbuild andWranglerdry-run PASS (46189977512). PR deploy/pages skip
-  is expected and is not publication. Exact candidateCI and normal merge DONE;
-  wait main test/deploy/pages and actual HTTP+Worker fullSHA. No admin/bypass.
-- External obsolete `Workers Builds: chichi-cat-world` reportsFAIL also on stable
-  published541; normal GitHubActions deploy was successful. Do not call allchecks
-  green or reconfigure Cloudflare integration.
+- LIVE main **2828973a15de1c17dbcfb4376a822038a51b345b**.
+- [Game](https://arturmal2805-netizen.github.io/ai-cat-game/?v=2828973a).
+- Source **462b33b2f6af46d804ae879b4dfa05dbacb83eb5**. NormalPR22 squashmerge,
+  noadmin/bypass. Entire root tree **cf1963c7df7370359e7a0a148f3de84e0ed686a2**
+  is IDENTICAL for source andmain; publictree4021f79556d501db0669803b73a5bc19e9d0dd0b.
+- Exactsource PRfullCI46192566136 PASS. Mainworkflow **46238432684** ALLSIX
+  jobsSUCCESS:3testshards,independentbuild/Wranglerdryrun,deploy,pages.
+- ActualPagesHTTP200 HTML/JS/CSS are byte-identical to independentNode22 production
+  rebuild, checked29Nov07:48UTC. JS34ad57d48ea376ca93d71c6e039e361c8468b95a6cd7d1eeb648f779cd560a54;
+  CSS6009872ae8865f57fb8d358ee2e71be2eac6ad5bdac240cba496a6664983b2d3;
+  HTMLdee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8.
+- Exactmain serverfullrelease/header/protocol/configured/cloudSave and isolated
+  cloudpurchases/readback/retry verified by SUCCESS normalGitHubActions step.
+  ResumedCloud policy blocksWorkerhost andrawActionsloghost: failedlocalCONNECT403
+  retainedasUNVERIFIED, no rawbody/unseenloglines/counts invented. AllowedGitHub
+  APIfullrun/stepmetadata+exactexecutionsource archived. No policybypass/AIspend.
+- Finalremote evidence **232fe5aa90becb3aa06264b3ef555b6424475138**, branch
+  `codex/squish-final-native-evidence`: [live receipt](https://github.com/arturmal2805-netizen/ai-cat-game/tree/codex/squish-final-native-evidence/docs/qa/2026-11-29/squish-published),
+  actualPNG/source/phone65/productionmanual andfailedattempts preserved.
+- Parent source `/workspace/chichi-squish-v16`, codex/warehouse-squish-v16 remains
+  frozen at462b33b (onlyuntrackedpycache); do notreset oldworktrees. Evidence
+  worktree `/workspace/chichi-squish-final-native-evidence` clean232fe5a.
+- Lastpreviousstable541293e remainsimmutablehistory, notcurrentlive. External
+  obsoleteWorkersBuild checkFAIL alsoexistedthere; actualActionsallSUCCESS and
+  observedPagebytes establishthisrelease. No all-external-checks-green claim.
 
 ## Current native verification
 
@@ -52,10 +62,9 @@ Luna actualSPA -164.988→MallNikefloor2 -156.32→net.7018878. Camera2.4575→m
 across120m transfer; originalcat/carrierIDs retained.
 
 Separate remoteevidence branch `codex/squish-final-native-evidence` at
-**5239adb05058c185f48f9f384d2b34d2ca1fbe5b** (remoteverified): phone65, finalproductionportals/camera,
+**232fe5aa90becb3aa06264b3ef555b6424475138** (remoteverified): phone65, finalproductionportals/camera,
 corrected actualsame-camera BEFORE3views, phoneUI, BOTHproductionmanualPC+phone,
-16/25CPUlogs underdocs/qa/2026-11-28/squish-v22/production-manual. Agentfailed
-usageLimit beforearchive; parentfinished it. Actual evidenceworktree
+16/25CPUlogs underdocs/qa/2026-11-28/squish-v22/production-manual. Parentfinished allarchives afteragentusageLimit, includingbothrejectedattempts andpublishedreceipt. Actual evidenceworktree
 /workspace/chichi-squish-final-native-evidence. Do notpush evidenceHEAD toPRsource.
 
 ## Latest real bug fixes
@@ -91,23 +100,18 @@ priority. Main walking/camera/obstacle sections hashes protected. Existing400+
 model/exterior/economy/savepins preserved; onlyexplicitSpace/V21transport files
 authorizedexacthashupdates. No playerworldwrites, no paidAI calls.
 
-## Next concrete steps
+## Completion and remaining scope
 
-1. Wait main workflow46238432684 alltest/deploy/pagesSUCCESS (started07:32UTC29Nov).
-2. Run prepared read-only `/workspace/qa/verify-squish-release.mjs` with fullmainSHA
-   usingNode22 fromparent. It independentlybundles exactidenticalpublictree with
-   productionoptions andcomparesactualliveHTML/JS/CSShashes plusWorkerstatus/header/
-   cloudSave/protocol. Expected JS34ad57d48ea376ca..., CSS6009872ae8865f57...,
-   HTMLdee547552a2026dd461ca56147f17c3bd8cf4021db9df390c97b0128623c63a8.
-   No paidinference orplayerworldwrites. Evidencefolder `/workspace/qa/squish-release-2828973a`.
-   ResumedCloudpolicy allowsPages/GitHub/CloudflareAPI but blocksWorkerhostname:
-   actualnormalcurlCONNECT403; NodefetchdirectDNSfailed. Helper now honors inherited
-   proxy viaurllib, recordsblockedWorker asUNVERIFIED, nevermarksitpassed. Actual
-   mainCI Verifyrelease/sharedsaves executes fullSHA/header/protocol/cloudSave over
-   HTTP fromGitHubrunner; preserveitsstepPASS/log+exactmain source as independent
-   serververification ratherthanrequesting unnecessary environmentaccess/bypassingpolicy.
-3. Archive livereceipt+helper/workflowreceipt to evidencebranch, updateCURRENT
-   liveSHA and giveuseractualsiteURL. Do notendatWIP or claimallV22complete.
+Publication is COMPLETE; giveuser the verified gameURL and controls: enable
+«Управлять Чичи», Spacejump; Warehouse localinteractive materials +safe portals
+andcamera. NativePC/phone productionmanual passed. Do notkeepwaiting for already
+successfulCI ordeclaredeploymentpending. NoGPUprocess orlongtoolsessionactive.
+
+This is the published WORKING BASELINE, not finalV19–V22/fullfluid/photorealreference
+acceptance. Alladvancedopenrequirements remain inbothmandatorytrackers. Future
+work should startfrommain2828973 preservingexistingbranches/evidence; prioritize
+actualreference/light/materialgap, calibratedwrapping/COM/adhesiveexit/fullcycles.
+Useralreadyapprovedautonomy/parallelwork/publication; no repeatedpermission flow.
 
 Node22 PATH `/home/agent/.npm/_npx/52027bd8fc0022aa/node_modules/.bin`.
 OneGPU only; privateSQLite; no secrets/liveworlds inGit. Neverstagepycache.
