@@ -1,4 +1,4 @@
-# Current — Squish Warehouse PUBLISHED, 29 November2026
+# Current — Warehouse reference polish ACTIVE, 29 November2026
 
 ## Published and verified
 
@@ -100,18 +100,61 @@ priority. Main walking/camera/obstacle sections hashes protected. Existing400+
 model/exterior/economy/savepins preserved; onlyexplicitSpace/V21transport files
 authorizedexacthashupdates. No playerworldwrites, no paidAI calls.
 
-## Completion and remaining scope
+## Active continuation after publication
 
-Publication is COMPLETE; giveuser the verified gameURL and controls: enable
-«Управлять Чичи», Spacejump; Warehouse localinteractive materials +safe portals
-andcamera. NativePC/phone productionmanual passed. Do notkeepwaiting for already
-successfulCI ordeclaredeploymentpending. NoGPUprocess orlongtoolsessionactive.
+User explicitly requested DO the unfinished visual/complexphysics reference polish.
+Do notrepeat publicationcomplete as ifnewtaskwerefinished. Previouspublish2828973
+remainsLIVE. Newfreshparent /workspace/chichi-squish-polish, branch
+`codex/warehouse-reference-polish`, remoteVERIFIED **cc2659e5145cbee6e67521d78a973a42da78a5dd**.
+Alloldworktrees/pycache/userdata preserved. Cone sparsepublic/src/scripts/test/
+docsprojectmemory/specifications; reapplyremovesonlyNEWtreeexcludedQA (disk3GBfree).
+Node_modules symlinkoriginal. Node22build completed97f10c5; newerfrontendQA compiles
+currentexactmodules itself. NoWorkerfunctionalitychange; generatedindexrestored.
 
-This is the published WORKING BASELINE, not finalV19–V22/fullfluid/photorealreference
-acceptance. Alladvancedopenrequirements remain inbothmandatorytrackers. Future
-work should startfrommain2828973 preservingexistingbranches/evidence; prioritize
-actualreference/light/materialgap, calibratedwrapping/COM/adhesiveexit/fullcycles.
-Useralreadyapprovedautonomy/parallelwork/publication; no repeatedpermission flow.
+ImplementedWIP:97f10c5 one256x128 shared roomirradianceatlas from EXISTING10sector
+shelfstrips/goldrims; scopedPBRbouncediffuse/pearlfloor/verticalsoftboxes inSAME
+ownedHDR; no globallights/environment/exposure/geometry/draw/RT changes. cc2659e
+atlasHalfFloat filterablecoreWebGL2/256KiB, immutabledeterministic/noframeuploads.
+Two meaningfulfield/resource/hookcompositiontestsPASS. Analyticirradiance NOT
+raytracing or fake reflectedimage. Actualgameappearance mustjudge next.
+
+Agentoptics5f751080→parentd9047f7: actualexistingJellybody/ears frontsurface pass
+withoutdepthwrites, physicalthickness/Fresnelabsorption, bubbles→ears→body sort;
+noextraresources/RT/passes. Existingbubble21 protruded; narrowauthorized+0.10mY
+centerfixpreserves32spherecount/radii; all2016vertices withinACTUALbodytriangles
+before/under42N.4testsPASS; nativevisualpending. Body/ear/faceindices/restvertices
+unchanged. Exactnote docs/project-memory/warehouse-jelly-optics-2026-11-29.md.
+
+AgentCOM32a4df8e→parent25d5454: cachednativegeometryvolume/boneanatomyCOM estimate
+(64%torso/25%head/10%limbs/1%tail), nonnegative1–4pawconvexsupportshares, mg83.385N
+andone-shotimpactmassconserved; actualcurrenttoe pressurepoints. Fixedrevealed
+nativetiltedleg/world-Y correction usingactualtriangleplane/legaxis. Existing
+<.06mgeometryassertions kept.2,000layoutsmaxresultant error9.375e-13m. Parent
+combined30testsPASS, /workspace/qa/squish-polish-integrated-tests.log. Bodymass
+fractionsestimated; outsidesupporthull nearestfeasiblepoint, nofallingtippingclaim.
+
+**ONE GPU RUNNING** parentexec41239: PassA native3same-closeviews
+/workspace/qa/squish-polish-pass-a(.log). Actualsourcecc2659e clean snapshot/bundle.
+No parent source/harness/build changes untilfinishes. ExistingvalidBEFORE14frames
+/workspace/qa/squish-v20-decor-final useoriginalsamecamera; sourcegraphicsdiff
+throughquery-onlycapsmustdocument, notinventbyteidentity. InspectPNG/GL/noHTTP,
+compareinlineuserreferencesagain, correctandrepeatall10sectors/phone/materials.
+
+Agent physics_reference_polish currentlyisolated next adhesive-gap task at
+/workspace/chichi-squish-support-load (COMbranch32a4df8) WITHOUTGPU/build. Confirmed
+liftedpaw skipdropscontact andoldfilamentend followsdownwardpressure notnativepaw.
+Approved boundedrealpawadhesive→existing3filamentpool→tensiontear/retract lifecycle,
+otherplantedpaws carrymg viaCOM, no extra physicalweight/impact, no manual lock,
+no secondarypressurefield/newmodel. Narrowdiagnosticsapproved: staticLoadphysical
+only andseparateexplicitadhesiveLoad. Need meaningfulnativeendpoint/positivevolume/
+conservation/canceltests, checkpointandparentreview/nativebeforeintegration.
+Agent jelly_optics_polish completed5f751; noadditionalGPU.
+
+Next: finishPassA→inspectcompare/refine→integrateverifiedadhesion ifready→actual
+allsector/nativePC+phone/temporal+manual/reference loops→remotecheckpoints/fullCI
+normalPR/mainpublishingandactualliveproof. User's earlierpublish/parallelautonomy
+persists, no repeatpermission. Keepall41V19/38V22requirements andhonestadvanced
+fluidwrapping/buoyancy/fullreference/physicalFPS gaps; no1:1claim.
 
 Node22 PATH `/home/agent/.npm/_npx/52027bd8fc0022aa/node_modules/.bin`.
 OneGPU only; privateSQLite; no secrets/liveworlds inGit. Neverstagepycache.
