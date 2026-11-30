@@ -98,11 +98,11 @@ These percentages compare two actual game captures, not similarity to the JPG.
 - **CURRENT GAME APPEARANCE:** the cat is lowered with the top surface by almost 0.9 m, but the head silhouette and surface still look more like smooth foam than fluffy cloud.
 - **DIFFERENCES:** fiber volume and a distinct wide cavity remain visually weaker than the reference.
 - **PHYSICS DIAGNOSIS:** the cage compresses deeply; the existing fleece shader gives fine texture but little macro silhouette breakup.
-- **CHANGES MADE:** 0.9 m physical contact radius and vertical pressure reach; no changes to shared cat geometry.
+- **CHANGES MADE:** 0.9 m physical contact radius and vertical pressure reach. A bounded scallop now shapes the lower Cloud body and its groom source together, leaving the face and paw crown smooth. This changes no shared cat geometry or draw-call count. A first, unmasked version hid an eye in the browser and was rejected.
 - **MEASURED RESULT:** 0.883 m contact depth at 10 s; 1.114 m maximum mesh displacement; 0.892 rendered volume ratio; zero faults.
-- **SCREENSHOT EVIDENCE:** [rest](qa/2026-11-30/v23-six-material-native/cloud-rest-front.png), [pressure](qa/2026-11-30/v23-six-material-native/cloud-pressure-front.png), [hold](qa/2026-11-30/v23-six-material-native/cloud-hold-front.png), [release](qa/2026-11-30/v23-six-material-native/cloud-release-front.png), [top](qa/2026-11-30/v23-six-material-native/cloud-hold-top.png), [debug](qa/2026-11-30/v23-six-material-native/cloud-hold-debug.png), [deep sit](qa/2026-11-30/v23-six-material-native/cloud-action-2.png).
-- **STATUS:** static compression browser checked; reference appearance not accepted.
-- **NEXT IMPROVEMENT:** improve the local plush silhouette and validate sit/lie poses at the fixed full-body camera.
+- **SCREENSHOT EVIDENCE:** [prior rest](qa/2026-11-30/v23-cloud-silhouette/prior-rest-front.png), [new rest](qa/2026-11-30/v23-cloud-silhouette/temporal-cloud-load-0s-front.png), [new hold](qa/2026-11-30/v23-cloud-silhouette/temporal-cloud-load-10s-front.png), [new release](qa/2026-11-30/v23-cloud-silhouette/temporal-cloud-release-2s-front.png), [wide compression](qa/2026-11-30/v23-cloud-silhouette/bench-cloud-2.png), [rejected eye occlusion](qa/2026-11-30/v23-cloud-silhouette/rejected-face-occlusion-front.png).
+- **STATUS:** static and four-state action browser checks passed; the original-rig measurements remained unchanged. The lower contour changes only 0.96–1.10% of the toy crop above a 12-level RGB threshold. This is a small visual gain, and reference appearance is not accepted.
+- **NEXT IMPROVEMENT:** increase the visible fluffy volume without covering the face, then validate actual player sit/lie poses at the fixed full-body camera.
 
 ## Crunchy
 

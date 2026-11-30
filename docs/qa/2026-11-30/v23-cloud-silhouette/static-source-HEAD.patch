@@ -1,0 +1,73 @@
+diff --git a/public/index.html b/public/index.html
+index 3b7147e..f9487e0 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -713,6 +713,6 @@
+       </div>
+     </dialog>
+     <div id="toast" role="status" aria-live="polite" hidden></div>
+-    <script type="module" src="./dist/app.js?v=5e28a921b44ba7a9"></script>
++    <script type="module" src="./dist/app.js?v=eb871ba99ec78c45"></script>
+   </body>
+ </html>
+diff --git a/public/squish-cloud-geometry.js b/public/squish-cloud-geometry.js
+index 81d3331..eb4ef8b 100644
+--- a/public/squish-cloud-geometry.js
++++ b/public/squish-cloud-geometry.js
+@@ -1,11 +1,35 @@
+ import * as T from "three";
+ import { groomFur } from "./chichi-sculpt.js";
++// Shape the load-bearing rest surface and its groom source identically. The
++// facial overlay occupies the upper hemisphere, so only the lower skirt is
++// scalloped; native paws still land on the original smooth crown.
++export function shapeCloudRestGeometry(geometry, size) {
++  const a = geometry.attributes.position;
++  for (let i = 0; i < a.count; i++) {
++    const x = a.getX(i), y = a.getY(i), z = a.getZ(i),
++      nx = x / (size[0] * 0.49),
++      ny = (y - size[1] * 0.38) / (size[1] * 0.37),
++      nz = z / (size[2] * 0.49),
++      theta = Math.atan2(nz, nx),
++      phi = Math.acos(T.MathUtils.clamp(ny, -1, 1)),
++      side = Math.sin(phi) ** 1.5,
++      lower = T.MathUtils.smoothstep(-ny, 0.08, 0.72),
++      lobe = side * lower * (
++        0.13 * Math.sin(8 * theta + 1.3 * Math.cos(3 * phi)) +
++        0.055 * Math.sin(13 * theta - 2 * phi)
++      );
++    a.setXYZ(i, x + nx * lobe, y + ny * lobe, z + nz * lobe);
++  }
++  geometry.computeVertexNormals();
++  return geometry;
++}
+ // Reuse the original game's continuous groom authoring for a NEW toy prop.
+ // This returns its own clone; no approved cat geometry/anatomy is modified.
+ export function cloudFleeceGeometry(size, count = 8000) {
+   const surface = new T.SphereGeometry(1, 48, 32);
+   surface.scale(size[0] * 0.49, size[1] * 0.37, size[2] * 0.49);
+   surface.translate(0, size[1] * 0.38, 0);
++  shapeCloudRestGeometry(surface, size);
+   const g = groomFur(surface, count, {
+     seed: 4419,
+     length: 0.12,
+diff --git a/public/squish-model.js b/public/squish-model.js
+index 5389394..0c536e5 100644
+--- a/public/squish-model.js
++++ b/public/squish-model.js
+@@ -7,7 +7,7 @@ import { createCrunchyFiller } from "./squish-crunchy.js";
+ import { createButterShell } from "./squish-butter.js";
+ import { createSlimeFilaments } from "./squish-slime.js";
+ import { createSlimeCoalescence } from "./squish-slime-merge.js";
+-import { cloudFleeceGeometry } from "./squish-cloud-geometry.js";
++import { cloudFleeceGeometry, shapeCloudRestGeometry } from "./squish-cloud-geometry.js";
+ import * as T from "three";
+ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+ import { SquishSoftBody } from "./squish-soft-body.js";
+@@ -175,6 +175,7 @@ export function createSquishToy({
+   } else if (!giant) {
+     body.scale(size[0] * 0.49, size[1] * 0.37, size[2] * 0.49);
+     body.translate(0, size[1] * 0.38, 0);
++    if (material === "cloud") shapeCloudRestGeometry(body, size);
+   }
+   attach(
+     body,
