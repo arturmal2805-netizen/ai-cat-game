@@ -1,5 +1,6 @@
 import { giantCatGeometry, giantRestHeight, smoothGiantEarNormals } from "./squish-giant.js";
 import { FoamImprints } from "./squish-foam.js";
+import { JellyImpactWaves } from "./squish-jelly-waves.js";
 import { bindGpuCage } from "./squish-gpu-cage.js";
 import { createSquishPhysicsLOD } from "./squish-physics-lod.js";
 import { createCrunchyFiller } from "./squish-crunchy.js";
@@ -442,12 +443,15 @@ export function createSquishToy({
   // relief as the flat pads; the volumetric cage alone blurs four paws into
   // one broad dent. A smaller bounded field matches the cat head mesh density.
   const foam = material === "foam" ? new FoamImprints(size, pad ? 65 : 49) : null,
+    jellyWaves = material === "jelly" ? new JellyImpactWaves() : null,
     crunchy =
       material === "crunchy" ? createCrunchyFiller({ root, solver }) : null;
   if (crunchy) effects.push(crunchy);
   let lastFoam = -1;
   let lastTime = solver.time;
   let lastStep = -1;
+  let lastWaveTime = -1;
+  let lastWaveActive = false;
   // Keep authored analytic sphere/tube normals, including duplicated UV seams.
   // Giant ears retain their construction-only crease-aware soft bevel normals.
   const normalSources = giant
@@ -458,11 +462,18 @@ export function createSquishToy({
     dt = Number.isFinite(dt) ? dt : Math.max(0, solver.time - lastTime);
     lastTime = solver.time;
     foam?.step(dt, solver.contacts);
-    if (lastStep !== solver.revision || (foam && lastFoam !== foam.revision)) {
+    const waveActive = jellyWaves?.sync(solver) || false;
+    const waveDirty = jellyWaves && solver.time !== lastWaveTime &&
+      (waveActive || lastWaveActive);
+    lastWaveTime = solver.time;
+    lastWaveActive = waveActive;
+    const cageDirty = lastStep !== solver.revision;
+    if (cageDirty || (foam && lastFoam !== foam.revision) || waveDirty) {
       lastFoam = foam?.revision ?? -1;
       lastStep = solver.revision;
       for (let n = 0; n < meshes.length; n++) {
         if (meshes[n].userData.squishGpuCage) continue;
+        if (!cageDirty && waveDirty && n > 0 && !foam) continue;
         const g = meshes[n].geometry,
           a = g.attributes.position,
           base = sources[n],
@@ -497,9 +508,13 @@ export function createSquishToy({
           // actual rendered/picked triangle. The coarse cage controls its
           // overall volume; this 0.27 m bounded field resolves the small paw
           // texture that the seven-node cage cannot represent.
+          const wave = jellyWaves && n === 0
+            ? jellyWaves.sample(base[j], base[j + 2], solver.time) *
+              T.MathUtils.smoothstep(base[j + 1], size[1] * 0.34, size[1] * 0.7)
+            : 0;
           a.array[j + 1] = foam && !pad
             ? Math.max(0.01, scratch[1] - fineDepth)
-            : scratch[1] - Math.max(0, fineDepth - coarseDepth);
+            : scratch[1] - Math.max(0, fineDepth - coarseDepth) + wave;
           a.array[j + 2] = scratch[2];
         }
         a.needsUpdate = true;
@@ -590,10 +605,12 @@ export function createSquishToy({
     filaments,
     coalescence,
     foam,
+    jellyWaves,
     crunchy,
     reset() {
       solver.reset();
       foam?.reset();
+      jellyWaves?.reset();
       for (const e of effects) e.reset?.();
       update(0);
     },

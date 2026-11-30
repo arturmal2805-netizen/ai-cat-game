@@ -93,6 +93,10 @@ export async function auditSquishBench({
     await writeFile(join(review, name + ".json"), JSON.stringify(r, null, 2));
     assert(r.solver.minTetRatio > 0, material + " positive tetrahedra");
     assert.equal(r.solver.faults, 0);
+    // A visually stronger ring must not bounce the scripted native actor clear
+    // of the physical four-paw loading window during its first landing.
+    if (material === "jelly" && number === 1)
+      assert.equal(r.solver.contacts, 4, "Jelly landing retains all four cage contacts");
     return { name, state, ...r };
   };
   const times = {
