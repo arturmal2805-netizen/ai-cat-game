@@ -1,4 +1,5 @@
 import * as T from "three";
+const FILAMENT_BASE_RADIUS = 0.12;
 // Local XPBD viscous filaments. Endpoints are the actual deforming cage skin and
 // the held grip, not independent looping animations. All buffers/pools are fixed.
 export class SlimeFilament {
@@ -9,7 +10,7 @@ export class SlimeFilament {
     this.velocity = new Float64Array(n * 3);
     this.lambda = new Float64Array(n - 1);
     this.restLength = 0.4;
-    this.radius = 0.06;
+    this.radius = FILAMENT_BASE_RADIUS;
     this.active = false;
     this.age = 0;
     this.releasing = false;
@@ -87,7 +88,7 @@ export class SlimeFilament {
         }
       }
     this.radius =
-      0.06 * Math.sqrt(this.restLength / Math.max(this.restLength, length));
+      FILAMENT_BASE_RADIUS * Math.sqrt(this.restLength / Math.max(this.restLength, length));
     this.age += dt;
   }
 }
@@ -265,7 +266,7 @@ export function createSlimeFilaments({ root, solver, material }) {
         const f = pool[i];
         if (!f.active || f.releasing || !f.attachment || f.attachment.detached) continue;
         f.b.copy(f.attachment.end);
-        f.radius = 0.06 * Math.sqrt(f.restLength / Math.max(f.restLength, f.a.distanceTo(f.b)));
+        f.radius = FILAMENT_BASE_RADIUS * Math.sqrt(f.restLength / Math.max(f.restLength, f.a.distanceTo(f.b)));
         if (f.a.distanceTo(f.b) / f.restLength > solver.dynamicProfile.strandBreakThreshold ||
           f.attachment.force >= f.attachment.maximumForce) {
           f.attachment.detached = true;

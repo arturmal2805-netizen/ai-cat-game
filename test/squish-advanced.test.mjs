@@ -62,7 +62,7 @@ test("XPBD filament sags under gravity, thins by volume and pins both physical e
     b.x = 0.4 + (i / 120) * 1.4;
     f.step(1 / 60, a, b);
   }
-  assert(f.radius < 0.045);
+  assert(f.radius < 0.09);
   assert(Math.abs(f.radius ** 2 * a.distanceTo(b) - initialVolume) < 1e-7);
   assert(f.position[13] < 0.25, "middle sags below the straight segment");
   assert.deepEqual(Array.from(f.position.slice(0, 3)), a.toArray());

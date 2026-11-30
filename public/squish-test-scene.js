@@ -316,8 +316,10 @@ export function createSquishTestScene({
         angle = Math.max(0, time - 3) * 0.65;
       s.setContact("test-grip", {
         kind: twist ? "twist" : "stretch",
-        point: [0.8, 3.1, 0.4],
-        displacement: [0.6, Math.min(1.5, (time - 1) * 0.75), 0.3],
+        // Withdraw from the camera-facing skin so the fixed front QA view
+        // can actually inspect the physical strands.
+        point: [0.8, 3.1, 1.0],
+        displacement: [0.6, Math.min(1.5, (time - 1) * 0.75), 1.35],
         twist: twist ? angle : 0,
         force: 100,
         radius: 1.1,

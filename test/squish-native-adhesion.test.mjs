@@ -64,8 +64,8 @@ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, s
           near(new T.Vector3(...strand.endpoint).distanceTo(toe), 0, 1e-7);
           const root = f.toy.localToWorld(new T.Vector3(...strand.root));
           near(root.y, f.toy.userData.surface(root.x, root.z), 1e-6);
-          if (strand.length > strand.restLength) near(strand.radius ** 2 * strand.length, 0.06 ** 2 * strand.restLength, 1e-8);
-          thinned ||= strand.radius < 0.045;
+          if (strand.length > strand.restLength) near(strand.radius ** 2 * strand.length, 0.12 ** 2 * strand.restLength, 1e-8);
+          thinned ||= strand.radius < 0.09;
         }
       }
       if (attachment?.phase === "shake") shook ||= Math.abs(f.leg.rotation.x) > 0.01;
