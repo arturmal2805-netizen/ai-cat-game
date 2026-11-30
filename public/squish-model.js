@@ -7,7 +7,7 @@ import { createCrunchyFiller } from "./squish-crunchy.js";
 import { createButterShell } from "./squish-butter.js";
 import { createSlimeFilaments } from "./squish-slime.js";
 import { createSlimeCoalescence } from "./squish-slime-merge.js";
-import { cloudFleeceGeometry } from "./squish-cloud-geometry.js";
+import { cloudFleeceGeometry, shapeCloudRestGeometry } from "./squish-cloud-geometry.js";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { SquishSoftBody } from "./squish-soft-body.js";
@@ -175,6 +175,7 @@ export function createSquishToy({
   } else if (!giant) {
     body.scale(size[0] * 0.49, size[1] * 0.37, size[2] * 0.49);
     body.translate(0, size[1] * 0.38, 0);
+    if (material === "cloud") shapeCloudRestGeometry(body, size);
   }
   attach(
     body,
