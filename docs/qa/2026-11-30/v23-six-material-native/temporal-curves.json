@@ -1,0 +1,656 @@
+[
+  {
+    "material": "jelly",
+    "points": [
+      {
+        "phase": "load",
+        "time": 0,
+        "depth": 0.0005418104630132703,
+        "meshDisplacement": 0,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.2,
+        "depth": 0.43725559021641747,
+        "meshDisplacement": 0.4900623242341445,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.5,
+        "depth": 0.5252643955564702,
+        "meshDisplacement": 0.5927189249734945,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 1,
+        "depth": 0.5324507725338288,
+        "meshDisplacement": 0.6015697425124777,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 2,
+        "depth": 0.5325810921148753,
+        "meshDisplacement": 0.6017196379484254,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 4,
+        "depth": 0.5325809522098632,
+        "meshDisplacement": 0.6017196399315453,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 6,
+        "depth": 0.5325809522098632,
+        "meshDisplacement": 0.6017196399742215,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 10,
+        "depth": 0.5325809522098632,
+        "meshDisplacement": 0.6017196399742215,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "release",
+        "time": 0.2,
+        "depth": 0,
+        "meshDisplacement": 0.11561084906026899,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 0.5,
+        "depth": 0,
+        "meshDisplacement": 0.02850191354376286,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 2,
+        "depth": 0,
+        "meshDisplacement": 0.0004787827266403732,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 6,
+        "depth": 0,
+        "meshDisplacement": 0,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 10,
+        "depth": 0,
+        "meshDisplacement": 0,
+        "force": 0,
+        "contacts": 0
+      }
+    ]
+  },
+  {
+    "material": "foam",
+    "points": [
+      {
+        "phase": "load",
+        "time": 0,
+        "depth": 0.0005418104630345866,
+        "meshDisplacement": 0,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.2,
+        "depth": 0.1542612226733029,
+        "meshDisplacement": 0.1717821406675918,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.5,
+        "depth": 0.31510728182654635,
+        "meshDisplacement": 0.34405169473931907,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 1,
+        "depth": 0.3948621914222388,
+        "meshDisplacement": 0.42901890362065487,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 2,
+        "depth": 0.4741855145915972,
+        "meshDisplacement": 0.49231589674903065,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 4,
+        "depth": 0.5589409172198154,
+        "meshDisplacement": 0.5818682308400941,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 6,
+        "depth": 0.6230203861036623,
+        "meshDisplacement": 0.6483586220683157,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 10,
+        "depth": 0.7024409687141153,
+        "meshDisplacement": 0.7320848243733991,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "release",
+        "time": 0.2,
+        "depth": 0,
+        "meshDisplacement": 0.5167234754455966,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 0.5,
+        "depth": 0,
+        "meshDisplacement": 0.501667499764337,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 2,
+        "depth": 0,
+        "meshDisplacement": 0.43326616687630704,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 6,
+        "depth": 0,
+        "meshDisplacement": 0.21216964973576036,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 10,
+        "depth": 0,
+        "meshDisplacement": 0.10296273379317901,
+        "force": 0,
+        "contacts": 0
+      }
+    ]
+  },
+  {
+    "material": "slime",
+    "points": [
+      {
+        "phase": "load",
+        "time": 0,
+        "depth": 0.0005418104630106058,
+        "meshDisplacement": 0,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.2,
+        "depth": 0.06489022446851855,
+        "meshDisplacement": 0.08900170178729348,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.5,
+        "depth": 0.1321062350519977,
+        "meshDisplacement": 0.18272229264747694,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 1,
+        "depth": 0.18278932635548095,
+        "meshDisplacement": 0.25834372113952464,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 2,
+        "depth": 0.26345974591033006,
+        "meshDisplacement": 0.3807282263590413,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 4,
+        "depth": 0.40790360380811386,
+        "meshDisplacement": 0.5976446241514578,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 6,
+        "depth": 0.5357219661723942,
+        "meshDisplacement": 0.7872109274061716,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 10,
+        "depth": 0.6907928113105921,
+        "meshDisplacement": 0.9164335536462395,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "release",
+        "time": 0.2,
+        "depth": 0,
+        "meshDisplacement": 0.6776232379714382,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 0.5,
+        "depth": 0,
+        "meshDisplacement": 0.644619964132873,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 2,
+        "depth": 0,
+        "meshDisplacement": 0.510869084296756,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 6,
+        "depth": 0,
+        "meshDisplacement": 0.30811866125581694,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 10,
+        "depth": 0,
+        "meshDisplacement": 0.2066277936119392,
+        "force": 0,
+        "contacts": 0
+      }
+    ]
+  },
+  {
+    "material": "butter",
+    "points": [
+      {
+        "phase": "load",
+        "time": 0,
+        "depth": 0.0017461377628631425,
+        "meshDisplacement": 0,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.2,
+        "depth": 0.04876361906715765,
+        "meshDisplacement": 0.06223101310236708,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.5,
+        "depth": 0.06955806090851802,
+        "meshDisplacement": 0.09228440279470516,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 1,
+        "depth": 0.09104800720839812,
+        "meshDisplacement": 0.12558598544047797,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 2,
+        "depth": 0.13218738933406193,
+        "meshDisplacement": 0.18938972862031372,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 4,
+        "depth": 0.21314982810227256,
+        "meshDisplacement": 0.3135510849236816,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 6,
+        "depth": 0.29292874502365684,
+        "meshDisplacement": 0.4341051367098295,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 10,
+        "depth": 0.41759452591847257,
+        "meshDisplacement": 0.5744371187294429,
+        "force": 83.385,
+        "contacts": 4
+      },
+      {
+        "phase": "release",
+        "time": 0.2,
+        "depth": 0,
+        "meshDisplacement": 0.45840950236050493,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 0.5,
+        "depth": 0,
+        "meshDisplacement": 0.44982185204570957,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 2,
+        "depth": 0,
+        "meshDisplacement": 0.4240156265265029,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 6,
+        "depth": 0,
+        "meshDisplacement": 0.39894272021640204,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 10,
+        "depth": 0,
+        "meshDisplacement": 0.3938788096702542,
+        "force": 0,
+        "contacts": 0
+      }
+    ]
+  },
+  {
+    "material": "cloud",
+    "points": [
+      {
+        "phase": "load",
+        "time": 0,
+        "depth": 0.0017461377628444907,
+        "meshDisplacement": 0,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.2,
+        "depth": 0.07396190824699378,
+        "meshDisplacement": 0.09289175617470598,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.5,
+        "depth": 0.20286597955857477,
+        "meshDisplacement": 0.2524051183585313,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 1,
+        "depth": 0.3446197880387638,
+        "meshDisplacement": 0.42976591909910317,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 2,
+        "depth": 0.4946676671020862,
+        "meshDisplacement": 0.623048833704206,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 4,
+        "depth": 0.668123770748033,
+        "meshDisplacement": 0.8468201448341757,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 6,
+        "depth": 0.7811177905504758,
+        "meshDisplacement": 0.9878109820415386,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 10,
+        "depth": 0.8832688167036702,
+        "meshDisplacement": 1.114499419800333,
+        "force": 83.38500000000002,
+        "contacts": 4
+      },
+      {
+        "phase": "release",
+        "time": 0.2,
+        "depth": 0,
+        "meshDisplacement": 0.686338428749388,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 0.5,
+        "depth": 0,
+        "meshDisplacement": 0.5586672552155408,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 2,
+        "depth": 0,
+        "meshDisplacement": 0.19540436459880553,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 6,
+        "depth": 0,
+        "meshDisplacement": 0.011878789391803842,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 10,
+        "depth": 0,
+        "meshDisplacement": 0.0007224119639494858,
+        "force": 0,
+        "contacts": 0
+      }
+    ]
+  },
+  {
+    "material": "crunchy",
+    "points": [
+      {
+        "phase": "load",
+        "time": 0,
+        "depth": 0.0017461377628444907,
+        "meshDisplacement": 0,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.2,
+        "depth": 0.09408674509741921,
+        "meshDisplacement": 0.11256285827868005,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 0.5,
+        "depth": 0.12124965444419011,
+        "meshDisplacement": 0.1484185201562584,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 1,
+        "depth": 0.1378423054529856,
+        "meshDisplacement": 0.1725090979445152,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 2,
+        "depth": 0.16662345842957738,
+        "meshDisplacement": 0.21343093154828252,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 4,
+        "depth": 0.2164950619273407,
+        "meshDisplacement": 0.2831188653543165,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 6,
+        "depth": 0.25757087205273255,
+        "meshDisplacement": 0.3392368702984481,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "load",
+        "time": 10,
+        "depth": 0.3190111222294343,
+        "meshDisplacement": 0.42065324284620204,
+        "force": 83.38499999999999,
+        "contacts": 4
+      },
+      {
+        "phase": "release",
+        "time": 0.2,
+        "depth": 0,
+        "meshDisplacement": 0.22910894990392877,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 0.5,
+        "depth": 0,
+        "meshDisplacement": 0.1937114873233363,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 2,
+        "depth": 0,
+        "meshDisplacement": 0.08537532290020183,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 6,
+        "depth": 0,
+        "meshDisplacement": 0.009502956946476987,
+        "force": 0,
+        "contacts": 0
+      },
+      {
+        "phase": "release",
+        "time": 10,
+        "depth": 0,
+        "meshDisplacement": 0.0010534721314441008,
+        "force": 0,
+        "contacts": 0
+      }
+    ]
+  }
+]

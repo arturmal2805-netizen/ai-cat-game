@@ -1,0 +1,8 @@
+{
+  "sha256": "ac619adffc1cefe5aac6482e4da74a96ae97fca60637cebbe161cc3704d25401",
+  "baseline": null,
+  "node": "v24.22.1",
+  "head": "0d1a5f5a06ce2b5c043d72cdb58b9611cfac2870",
+  "dirty": " M docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md\n M public/index.html\n M public/mosasaur-reef-manifest.js\n M public/squish-cat-contacts.js\n M public/squish-crunchy.js\n M public/squish-dynamic-material.js\n M public/squish-foam.js\n M public/squish-materials.js\n M public/squish-model.js\n M public/squish-soft-body.js\n M public/squish-test-scene.js\n M public/zoo-model-manifest.js\n M scripts/audit-squish-bench.mjs\n M scripts/audit-squish-temporal.mjs\n M test/squish-detail.test.mjs\n M test/squish-dynamic-material.test.mjs\n M test/squish-test-scene.test.mjs\n?? docs/CHICHI_V23_REFERENCE_COMPARISON.md\n?? docs/qa/v23/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}
