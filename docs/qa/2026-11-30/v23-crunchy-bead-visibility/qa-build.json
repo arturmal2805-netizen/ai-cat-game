@@ -1,0 +1,8 @@
+{
+  "sha256": "393b6a290500001fc9a005aafa5a8780fab8f6c56f754c3c152b188527653bbd",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "7ae66a36605472dad2d653cb78537f4150ba5d95",
+  "dirty": " M public/squish-crunchy.js\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

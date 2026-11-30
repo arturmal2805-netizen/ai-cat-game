@@ -107,13 +107,13 @@ These percentages compare two actual game captures, not similarity to the JPG.
 ## Crunchy
 
 - **REFERENCE APPEARANCE:** visible colorful filler beads move away from each paw; shell compresses, then beads and silhouette refill gradually.
-- **CURRENT GAME APPEARANCE:** the new browser frame shows colored beads through the shell and a visible compressed crown. The released frame shows a partly restored silhouette.
+- **CURRENT GAME APPEARANCE:** the new browser frame shows larger colored beads through the shell and a visible compressed crown. The released frame shows a partly restored silhouette.
 - **DIFFERENCES:** bead motion still reads as sparse clusters rather than a full bed of filler, and a held image cannot prove satisfying live refill.
 - **PHYSICS DIAGNOSIS:** twelve simulated filler clusters with 96 instanced beads existed, but bead scale/color contrast and 1.6/s recovery hid the material-specific motion.
-- **CHANGES MADE:** 1.15 m cage load radius, greater load compliance, 0.55/s recovery, larger colored physical bead instances and a clearer shell. No extra draw call was added.
+- **CHANGES MADE:** 1.15 m cage load radius, greater load compliance, 0.55/s recovery, larger colored physical bead instances and a clearer shell. The existing 96 beads were enlarged again from 0.085+offset m to 0.13+offset m; 12 physical clusters and one instanced draw remain.
 - **MEASURED RESULT:** 0.319 m contact depth, 0.421 m mesh displacement, 0.787 minimum tet ratio at 10 s. Filler moves as much as 0.911 m at 2 s, 0.807 m at 10 s and remains 0.145 m from rest 2 s after release.
-- **SCREENSHOT EVIDENCE:** [rest](qa/2026-11-30/v23-six-material-native/crunchy-rest-front.png), [pressure](qa/2026-11-30/v23-six-material-native/crunchy-pressure-front.png), [hold](qa/2026-11-30/v23-six-material-native/crunchy-hold-front.png), [release](qa/2026-11-30/v23-six-material-native/crunchy-release-front.png), [top](qa/2026-11-30/v23-six-material-native/crunchy-hold-top.png), [debug](qa/2026-11-30/v23-six-material-native/crunchy-hold-debug.png), [bead action](qa/2026-11-30/v23-six-material-native/crunchy-action-2.png).
-- **STATUS:** revised, regression tested and static browser recapture complete; visual material parity not accepted.
+- **SCREENSHOT EVIDENCE:** [prior bead state](qa/2026-11-30/v23-crunchy-bead-visibility/prior-action-1.png), [new pressure](qa/2026-11-30/v23-crunchy-bead-visibility/bench-crunchy-1.png), [bead shift](qa/2026-11-30/v23-crunchy-bead-visibility/bench-crunchy-2.png), [refill](qa/2026-11-30/v23-crunchy-bead-visibility/bench-crunchy-3.png), [prior top](qa/2026-11-30/v23-six-material-native/crunchy-hold-top.png).
+- **STATUS:** four action states passed in the original-cat browser bench; min tetrahedral ratio 0.866 at bead shift, zero solver faults. At an identical camera and frame, 19.806% of the bead crop changed by >12 RGB levels, with 0% background crop change. The render used 142 calls and 4,669,177 triangles at pressure. Groups remain too sparse for the reference, and material parity is not accepted. [Exact QA manifest](qa/2026-11-30/v23-crunchy-bead-visibility/manifest.json).
 - **NEXT IMPROVEMENT:** inspect a native high impact and improve the readable filler response without raising the per-frame cost excessively.
 
 ## Release gate
