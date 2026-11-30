@@ -1,0 +1,111 @@
+{
+  "stage": "V23.1 physical Slime strand visibility with front-view withdrawal and rejected sheet trial",
+  "sourceCommit": "80420db8c08c673d8a2bfc9f2cd27a88595d6107",
+  "sourceNotes": "Final browser run began dirty on c76bbd9 and functional source matches commit 80420db. A QA-only comment was corrected after capture; compiled behaviour and exact browser bundle are preserved. Baseline is the same front-camera, same physics state with old 0.06 m threads and the rejected film hidden during readback.",
+  "qaBundleSha256": "13c55202c183135eeabbaca884c1814e243f6a7b07db9aa51e7b0d97d5f0af0a",
+  "baselineBundleSha256": "c6e73acf13fbb5bcf8afda1bde9277770731374524b999b872edef9a1b117207",
+  "node": "v22.23.5",
+  "browser": "headless Chromium 156.0.8078.79 on Linux; physical device FPS unmeasured",
+  "viewport": {
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "results": {
+    "action": "Four Slime scripted states PASS; three strands visible during front withdrawal and absent after release; state 2 min tet 0.545, zero solver faults",
+    "visual": "At state 2, comparing the old thin no-film frame to new thicker strands at same camera and motion, >12 RGB channel change covers 12.43% of strand crop x=620..769,y=150..299 and 0.44% of full frame. This is a comparison between game versions, not against JPG reference.",
+    "render": "Final action state 2: 155 calls, 4,699,961 triangles, matching original draw count; the rejected film trial had 157 calls, 4,700,025 triangles, and changed just 0.013% of the toy crop when toggled off.",
+    "rejected": "Extra three-strand film added two transparent draws and was nearly invisible; it was reverted."
+  },
+  "skipped": [
+    "Original reference JPG bytes absent; no pixel-aligned reference comparison",
+    "Physical device FPS and player-controlled/native-paw browser withdrawal not measured"
+  ],
+  "files": [
+    {
+      "name": "bench-slime-0.json",
+      "bytes": 13123,
+      "sha256": "bccf350e6c8644b566d94ffde5efc17a87a058293a0a00a95f90574f7ec97183"
+    },
+    {
+      "name": "bench-slime-0.png",
+      "bytes": 245609,
+      "sha256": "9665513f2c806850cd2e61adf31623f0bad9bb8fedafd6464fe60850de61082d"
+    },
+    {
+      "name": "bench-slime-1.json",
+      "bytes": 26450,
+      "sha256": "4faf5ddb668ee88f3e9d9cba0b7bbc7d34ad1636080ba7512e56e95b10a2a6c5"
+    },
+    {
+      "name": "bench-slime-1.png",
+      "bytes": 287101,
+      "sha256": "37944f5403386a5902376a3a0aced8c1583d364f7e252ff415cce52acd14272b"
+    },
+    {
+      "name": "bench-slime-2.json",
+      "bytes": 30217,
+      "sha256": "8f4632a25a149cd412ea686c0b5f4f0a4a118cb0fa0e23e69aa3e6d51f76ce1f"
+    },
+    {
+      "name": "bench-slime-2.png",
+      "bytes": 287992,
+      "sha256": "371e05b98537aed1164f8290f1a28c6f7a32d4efd0c33f4250c23c3378c68bc5"
+    },
+    {
+      "name": "bench-slime-3.json",
+      "bytes": 13476,
+      "sha256": "2cb1b2cdd786ad37f7adfc29144a4ddd9cacf0dd9c2df4d0a71e786f2bc5e6a9"
+    },
+    {
+      "name": "bench-slime-3.png",
+      "bytes": 243541,
+      "sha256": "35f43f078017c90284414234f5418c6791a95c850a27d6d88ca54731a84aef03"
+    },
+    {
+      "name": "bench-states-result.json",
+      "bytes": 94200,
+      "sha256": "05ae0f2f4f3e8e8e06e2903ab59a8004799900bb9ba49d2ea5319f5464547b75"
+    },
+    {
+      "name": "film-trial-qa-app.js.gz",
+      "bytes": 1350920,
+      "sha256": "0083997f0fd381e26c054397d4bede82a4d724095f95bcbf97a981690c602df9"
+    },
+    {
+      "name": "film-trial-qa-build.json",
+      "bytes": 361,
+      "sha256": "16c0a8199a3a5869bf332161da0c2c7dd997ed3b226214d365e1a544c742911f"
+    },
+    {
+      "name": "film-trial-source-HEAD.patch",
+      "bytes": 7105,
+      "sha256": "444627a1848b52b9e542294dd72995421afab1ad9fb2f91ab93116ea17310175"
+    },
+    {
+      "name": "new-qa-build.json",
+      "bytes": 367,
+      "sha256": "86b0cb52211c8bdd0a50a9b92efc4ebe36a84d26f65a8b428d294c8932732884"
+    },
+    {
+      "name": "new-source-HEAD.patch",
+      "bytes": 4069,
+      "sha256": "884a9372f41ad7b2db25731a3b1619ec10651b402840254d9c2c856e3416824b"
+    },
+    {
+      "name": "prior-thin-no-film.png",
+      "bytes": 288067,
+      "sha256": "f167dc98f089485dcf33754587c29a06f4a130bab854462fb7180211a22df9ba"
+    },
+    {
+      "name": "qa-app.js.gz",
+      "bytes": 1350575,
+      "sha256": "5f6dd1517d43a22cabb4afc35b45b880533795c1c951bc2cbcccfa582dc115d5"
+    },
+    {
+      "name": "rejected-film-on.png",
+      "bytes": 288163,
+      "sha256": "283268ae350d542eaacb2510f64a56800d18b5a3bb29da8d58ccf460156906ad"
+    }
+  ]
+}

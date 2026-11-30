@@ -1,0 +1,173 @@
+diff --git a/public/squish-slime.js b/public/squish-slime.js
+index 3281d2a..57ac567 100644
+--- a/public/squish-slime.js
++++ b/public/squish-slime.js
+@@ -134,6 +134,51 @@ export function createSlimeFilaments({ root, solver, material }) {
+     root.add(m);
+     meshes.push(m);
+   }
++  // The three physical strands define a thin continuous film. Its vertices
++  // are their actual XPBD positions, so it stretches, sags, tears and retracts
++  // with the same endpoints rather than playing a separate visual animation.
++  const filmGeometry = new T.BufferGeometry(),
++    filmIndex = [];
++  for (let j = 0; j < rings - 1; j++)
++    for (let k = 0; k < pool.length - 1; k++) {
++      const q = j * pool.length + k;
++      filmIndex.push(q, q + pool.length, q + 1,
++        q + 1, q + pool.length, q + pool.length + 1);
++    }
++  filmGeometry.setAttribute("position", new T.BufferAttribute(
++    new Float32Array(rings * pool.length * 3), 3).setUsage(T.DynamicDrawUsage));
++  filmGeometry.setAttribute("normal", new T.BufferAttribute(
++    new Float32Array(rings * pool.length * 3), 3).setUsage(T.DynamicDrawUsage));
++  filmGeometry.setIndex(filmIndex);
++  const filmMaterial = material.clone();
++  filmMaterial.opacity = 0.43;
++  filmMaterial.side = T.DoubleSide;
++  filmMaterial.depthWrite = false;
++  filmMaterial.onBeforeCompile = material.onBeforeCompile;
++  filmMaterial.customProgramCacheKey = material.customProgramCacheKey;
++  const film = new T.Mesh(filmGeometry, filmMaterial);
++  film.name = "Slime physical three-strand film";
++  film.visible = false;
++  film.renderOrder = -1;
++  root.add(film);
++  function renderFilm() {
++    film.visible = pool.every((f) => f.active) &&
++      pool.some((f) => f.a.distanceToSquared(f.b) > 0.16);
++    if (!film.visible) return;
++    const p = filmGeometry.attributes.position.array;
++    for (let j = 0; j < rings; j++)
++      for (let k = 0; k < pool.length; k++) {
++        const from = j * 3,
++          to = (j * pool.length + k) * 3,
++          strand = pool[k].position;
++        p[to] = strand[from];
++        p[to + 1] = strand[from + 1];
++        p[to + 2] = strand[from + 2];
++      }
++    filmGeometry.attributes.position.needsUpdate = true;
++    filmGeometry.computeVertexNormals();
++    filmGeometry.computeBoundingSphere();
++  }
+   function render(i) {
+     const f = pool[i],
+       m = meshes[i];
+@@ -254,6 +299,7 @@ export function createSlimeFilaments({ root, solver, material }) {
+         render(i);
+       }
+     }
++    renderFilm();
+   }
+   return {
+     update,
+@@ -277,10 +323,12 @@ export function createSlimeFilaments({ root, solver, material }) {
+         f.position[last + 2] = f.b.z;
+         render(i);
+       }
++      renderFilm();
+     },
+     get diagnostics() {
+       return {
+         active: pool.filter((f) => f.active).length,
++        filmVisible: film.visible,
+         tears,
+         filaments: pool
+           .filter((f) => f.active)
+@@ -301,6 +349,7 @@ export function createSlimeFilaments({ root, solver, material }) {
+         pool[i].active = false;
+         meshes[i].visible = false;
+       }
++      film.visible = false;
+       tears = 0;
+     },
+     dispose() {
+@@ -308,6 +357,9 @@ export function createSlimeFilaments({ root, solver, material }) {
+         m.geometry.dispose();
+         m.removeFromParent();
+       }
++      filmGeometry.dispose();
++      filmMaterial.dispose();
++      film.removeFromParent();
+     },
+   };
+ }
+diff --git a/public/squish-test-scene.js b/public/squish-test-scene.js
+index 797a71d..654b3dd 100644
+--- a/public/squish-test-scene.js
++++ b/public/squish-test-scene.js
+@@ -316,8 +316,10 @@ export function createSquishTestScene({
+         angle = Math.max(0, time - 3) * 0.65;
+       s.setContact("test-grip", {
+         kind: twist ? "twist" : "stretch",
+-        point: [0.8, 3.1, 0.4],
+-        displacement: [0.6, Math.min(1.5, (time - 1) * 0.75), 0.3],
++        // Withdraw from the camera-facing skin so the fixed front QA view
++        // can actually inspect the physical strands and their shared film.
++        point: [0.8, 3.1, 1.0],
++        displacement: [0.6, Math.min(1.5, (time - 1) * 0.75), 1.35],
+         twist: twist ? angle : 0,
+         force: 100,
+         radius: 1.1,
+diff --git a/scripts/audit-squish-bench.mjs b/scripts/audit-squish-bench.mjs
+index 898a9f5..03f26ec 100644
+--- a/scripts/audit-squish-bench.mjs
++++ b/scripts/audit-squish-bench.mjs
+@@ -88,6 +88,27 @@ export async function auditSquishBench({
+     });
+     const name = `bench-${material}-${number}`;
+     await writeFile(join(review, name + ".png"), Buffer.from(r.raw, "base64"));
++    if (material === "slime" && number === 2) {
++      // Same physics frame, camera and GPU state with only the physical film
++      // hidden. This measures its visible contribution without a new action.
++      const filmOff = await page.evaluate(() => {
++        const q = __lagoonQA,
++          toy = q.warehouse().testScene.toys.find(
++            (t) => t.userData.material === "slime",
++          ),
++          film = toy.children.find((m) => m.name === "Slime physical three-strand film");
++        if (!film) return null;
++        const wasVisible = film.visible;
++        film.visible = false;
++        q.drawFrame();
++        q.renderer.getContext().finish();
++        const raw = q.renderer.domElement.toDataURL("image/png").split(",")[1];
++        film.visible = wasVisible;
++        return raw;
++      });
++      if (filmOff)
++        await writeFile(join(review, name + "-film-off.png"), Buffer.from(filmOff, "base64"));
++    }
+     delete r.raw;
+     r.state = state;
+     await writeFile(join(review, name + ".json"), JSON.stringify(r, null, 2));
+diff --git a/test/squish-advanced.test.mjs b/test/squish-advanced.test.mjs
+index b330061..bb8ef45 100644
+--- a/test/squish-advanced.test.mjs
++++ b/test/squish-advanced.test.mjs
+@@ -80,6 +80,16 @@ test("real slime grip produces pooled strands and tears instead of permanently a
+   });
+   tick(toy, 20);
+   assert(toy.userData.filaments.diagnostics.active > 0);
++  const film = toy.children.find((m) => m.name === "Slime physical three-strand film");
++  assert(film?.visible, "all three physical strands support one visible film");
++  const vertices = film.geometry.attributes.position;
++  assert.equal(vertices.count, 27);
++  for (const [i, strand] of toy.userData.filaments.diagnostics.filaments.entries()) {
++    assert(Math.abs(vertices.getX(i) - strand.root[0]) < 1e-5);
++    assert(Math.abs(vertices.getY(i) - strand.root[1]) < 1e-5);
++    assert(Math.abs(vertices.getX(24 + i) - strand.endpoint[0]) < 1e-5);
++  }
++  assert(vertices.array.every(Number.isFinite));
+   s.setContact("hand", {
+     kind: "stretch",
+     point: [0, 2.8, 1],
+@@ -93,6 +103,7 @@ test("real slime grip produces pooled strands and tears instead of permanently a
+   s.release("hand");
+   tick(toy, 120);
+   assert.equal(toy.userData.filaments.diagnostics.active, 0);
++  assert.equal(film.visible, false);
+   toy.userData.dispose();
+ });
+ test("two actual implicit slime surfaces coalesce and separate with approximately conserved occupied volume", () => {

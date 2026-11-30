@@ -71,14 +71,14 @@ These percentages compare two actual game captures, not similarity to the JPG.
 ## Slime
 
 - **REFERENCE APPEARANCE:** sticky, glossy mass with deep immersion, stretched threads on withdrawal and gradual merging.
-- **CURRENT GAME APPEARANCE:** the head sinks visibly under sustained native paws; the static-load protocol does not exercise the existing filament/merge code.
-- **DIFFERENCES:** the reference's long, readable strands are not proven in the captured sequence.
+- **CURRENT GAME APPEARANCE:** the head sinks visibly under sustained native paws. In the new front-facing withdrawal capture, three thicker, glossy physical strands are readable above the right ear, then disappear after release.
+- **DIFFERENCES:** the reference's broad stretchy sheet is still much more prominent; the browser action uses a developer hand grip, while native paw withdrawal is covered by Node tests only.
 - **PHYSICS DIAGNOSIS:** static contact measures viscosity and creep, while filaments require an actual withdrawal path.
-- **CHANGES MADE:** widened the physical contact to 0.8 m for the soft profile; preserved separate soft, gooey and ultra material laws and the existing filament pool.
+- **CHANGES MADE:** widened the physical contact to 0.8 m for the soft profile; preserved separate soft, gooey and ultra material laws. Increased the same three XPBD strand radii from 0.06 to 0.12 m, retaining volume-preserving thinning. Moved only the developer bench grip to the front-facing skin for valid fixed-camera inspection. A fourth transparent film was tested and rejected because it added two draws while changing almost no pixels.
 - **MEASURED RESULT:** 0.691 m contact depth at 10 s; 0.916 m maximum mesh displacement; 0.511 m residual displacement at 2 s, 0.207 m at 10 s; zero faults.
-- **SCREENSHOT EVIDENCE:** [rest](qa/2026-11-30/v23-six-material-native/slime-rest-front.png), [pressure](qa/2026-11-30/v23-six-material-native/slime-pressure-front.png), [hold](qa/2026-11-30/v23-six-material-native/slime-hold-front.png), [release](qa/2026-11-30/v23-six-material-native/slime-release-front.png), [top](qa/2026-11-30/v23-six-material-native/slime-hold-top.png), [debug](qa/2026-11-30/v23-six-material-native/slime-hold-debug.png), [stretch/twist](qa/2026-11-30/v23-six-material-native/slime-action-2.png).
-- **STATUS:** static physical behavior browser checked; pull and merge not visually verified.
-- **NEXT IMPROVEMENT:** film an actual paw exit and tune strand length, adhesion and merging against the reference.
+- **SCREENSHOT EVIDENCE:** [prior thin strands](qa/2026-11-30/v23-slime-strand-visibility/prior-thin-no-film.png), [new stretch](qa/2026-11-30/v23-slime-strand-visibility/bench-slime-1.png), [new twist](qa/2026-11-30/v23-slime-strand-visibility/bench-slime-2.png), [released](qa/2026-11-30/v23-slime-strand-visibility/bench-slime-3.png), [rejected film](qa/2026-11-30/v23-slime-strand-visibility/rejected-film-on.png).
+- **STATUS:** static and four-state hand-grip action browser checked; 12.43% of the fixed 150×150 strand crop changed above 12 RGB levels with unchanged 155 draw calls. Native paw withdrawal still needs a real browser capture, and reference appearance is not accepted.
+- **NEXT IMPROVEMENT:** capture an actual paw exit in the browser, then tune strand length, adhesion and merging against the reference.
 
 ## Butter
 
