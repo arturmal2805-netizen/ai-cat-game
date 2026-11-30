@@ -148,7 +148,7 @@ export function createSquishCatContacts() {
         // One native front paw withdraws; the other three retain the full
         // compressive COM load. A detached paw shakes only after real tension.
         const a = p.adhesion;
-        p.swing = Math.min(0.46, Math.max(0, age) * 0.65) /
+        p.swing = Math.min(0.75, Math.max(0, age) * 0.85) /
           (1 + 3 * p.stickyResistance + a.force / 10);
         if (a.phase === "shake") {
           const fade = Math.max(0, 1 - a.shakeTime / 0.55);
@@ -338,7 +338,7 @@ export function createSquishCatContacts() {
           const length = a.root.distanceTo(a.end),
             speed = a.end.distanceTo(a.previousEnd) / Math.max(1 / 120, Math.min(dt, 1 / 15)),
             extension = Math.max(0, length - a.restLength),
-            tension = solver.dynamicProfile.surfaceAdhesion * (30 * extension + 0.15 * speed),
+            tension = solver.dynamicProfile.surfaceAdhesion * (20 * extension + 0.12 * speed),
             maximum = 8 * solver.dynamicProfile.surfaceAdhesion;
           a.force = Math.min(maximum, tension);
           a.maximumForce = maximum;

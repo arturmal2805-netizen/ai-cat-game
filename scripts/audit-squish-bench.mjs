@@ -9,6 +9,10 @@ export async function auditSquishBench({
   httpErrors,
   desktop,
 }) {
+  if (process.env.CHICHI_SQUISH_NATIVE_SLIME) {
+    const { auditSquishNativeSlime } = await import("./audit-squish-native-slime.mjs");
+    return auditSquishNativeSlime({ page, review, errors, httpErrors, desktop });
+  }
   if (process.env.CHICHI_SQUISH_TEMPORAL) {
     const { auditSquishTemporal } = await import("./audit-squish-temporal.mjs");
     return auditSquishTemporal({ page, review, errors, httpErrors, desktop });

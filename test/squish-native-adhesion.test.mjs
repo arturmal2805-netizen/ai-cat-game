@@ -47,10 +47,10 @@ function fixture() {
 
 test("loaded original paw withdraws into the existing XPBD pool, thins, tears, shakes and recovers", () => {
   const f = fixture(), solver = f.toy.userData.solver;
-  let attachedFrames = 0, positivePull = false, thinned = false, attachment, shook = false, releasing = false;
+  let attachedFrames = 0, positivePull = false, thinned = false, attachment, shook = false, releasing = false, peakLength = 0;
   try {
     assert([...solver.contacts.values()].some((c) => c.dynamic.accumulatedCreep > 0.001), "actual preceding immersion");
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < 160; i++) {
       const c = f.frame("SlimeStickyPaw", i / 60), d = f.toy.userData.filaments.diagnostics;
       assert(d.active <= 3); assert(d.filaments.every((v) => v.finite));
       if (c && !c.torn) {
@@ -61,6 +61,7 @@ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, s
         assert.equal(measured.activePaws, 3);
         const toe = f.toe(); near(toe.distanceTo(attachment.end), 0, 1e-7);
         for (const strand of d.filaments.filter((s) => s.nativePaw && !s.releasing)) {
+          peakLength = Math.max(peakLength, strand.length);
           near(new T.Vector3(...strand.endpoint).distanceTo(toe), 0, 1e-7);
           const root = f.toy.localToWorld(new T.Vector3(...strand.root));
           near(root.y, f.toy.userData.surface(root.x, root.z), 1e-6);
@@ -72,7 +73,8 @@ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, s
       releasing ||= d.filaments.some((s) => s.nativePaw && s.releasing);
     }
     assert(attachedFrames >= 4, "sustained actual attachment, frames=" + attachedFrames);
-    assert(positivePull && thinned && attachment?.detached && shook && releasing);
+    assert(positivePull && thinned && attachment?.detached && shook && releasing,
+      JSON.stringify({ positivePull, thinned, detached: attachment?.detached, shook, releasing, peakLength }));
     assert(f.toy.userData.filaments.diagnostics.tears > 0);
     near(solver.diagnostics().adhesiveLoad, 0); assert.equal(solver.impactEvents, 0);
     assert.equal(f.toy.userData.filaments.diagnostics.active, 0);

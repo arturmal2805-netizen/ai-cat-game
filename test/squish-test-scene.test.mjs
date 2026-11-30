@@ -89,6 +89,29 @@ test("developer bench keeps six real cat-head materials, deterministic states, o
   assert.equal(parent.children.length, 0);
 });
 
+test("developer native Slime sequence shows original paw adhesion, thinning and release", () => {
+  const parent = new T.Group();
+  parent.position.set(3000, -450, 1200);
+  const bench = createSquishTestScene({
+    parent, container: { ownerDocument: doc, append() {} },
+    environment: null, onCamera() {},
+  });
+  try {
+    assert(bench.startNativeSlimePull());
+    bench.advanceFixed(60);
+    bench.advanceFixed(100);
+    const d = bench.diagnostics.nativeSlime;
+    assert(d.attachedFrames >= 4, `original paw attached for ${d.attachedFrames} frames`);
+    assert(d.peakLength > 0.42, JSON.stringify(d));
+    assert(d.tears > 0, JSON.stringify(d));
+    bench.advanceFixed(90);
+    const toy = bench.toys.find((t) => t.userData.material === "slime");
+    assert.equal(toy.userData.filaments.diagnostics.active, 0);
+    assert.equal(toy.userData.solver.diagnostics().faults, 0);
+    assert(toy.userData.solver.diagnostics().minTetRatio > 0);
+  } finally { bench.dispose(); }
+});
+
 test("V22 temporal bench uses persistent native static paws and leaves loaded shape independent of age scripts", () => {
   const parent = new T.Group();
   parent.position.set(3000, -450, 1200);

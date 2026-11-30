@@ -197,7 +197,7 @@ export function createSlimeFilaments({ root, solver, material }) {
         // A real surface patch has separated roots. Three coincident roots
         // hid all strands inside the skin even with a correct XPBD rope.
         const native = c.nativePawAttachment,
-          span = (i - 1) * (native ? 0.045 : 0.38);
+          span = (i - 1) * (native ? 0.15 : 0.38);
         solver.sample(c.point[0] + span, c.point[1], c.point[2], scratch);
         a.set(...scratch);
         if (native) {

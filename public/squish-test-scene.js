@@ -108,7 +108,8 @@ export function createSquishTestScene({
     accumulator = 0,
     playing = false,
     steps = 0,
-    temporal = null;
+    temporal = null,
+    nativeSlime = null;
   let cameraView = null;
   function updateDebug() {
     debugNodes.count = debugContacts.count = 0;
@@ -187,6 +188,7 @@ export function createSquishTestScene({
   }
   function reset() {
     temporal = null;
+    nativeSlime = null;
     contacts.clear();
     for (const toy of toys) toy.userData.reset();
     time = 0;
@@ -275,6 +277,10 @@ export function createSquishTestScene({
   function fixed() {
     if (temporal) {
       fixedTemporal();
+      return;
+    }
+    if (nativeSlime) {
+      fixedNativeSlime();
       return;
     }
     const toy = selectedToy(),
@@ -373,6 +379,38 @@ export function createSquishTestScene({
     contacts.flush(1 / 60, toys);
     updateDebug();
   }
+  function startNativeSlimePull() {
+    select("slime");
+    nativeSlime = { frames: 0, attachedFrames: 0, peakLength: 0, tears: 0 };
+    actor.visible = true;
+    return true;
+  }
+  function fixedNativeSlime() {
+    const toy = selectedToy(), u = toy.userData,
+      frame = nativeSlime.frames++;
+    time = frame / 60;
+    steps++;
+    contacts.restoreFrame();
+    animateCat(actor, 0, false, false);
+    carrier.rotation.y = 0;
+    const centre = root.localToWorld(new T.Vector3(toy.position.x, 0, 0)),
+      surface = u.surface(centre.x, centre.z),
+      local = root.worldToLocal(new T.Vector3(centre.x, surface ?? centre.y, centre.z));
+    carrier.position.set(toy.position.x, local.y + 0.012, 0);
+    refreshNativeWorld();
+    const state = frame < 60 ? "Stand" : frame < 160 ? "SlimeStickyPaw" : "ManualWalk";
+    contacts.collect("v23-native-slime", actor, carrier, toy,
+      Math.max(0, (frame - 60) / 60), false, { state, blend: 1 });
+    contacts.flush(1 / 60, toys);
+    const strand = u.filaments.diagnostics;
+    if (strand.filaments.some((f) => f.nativePaw && !f.releasing))
+      nativeSlime.attachedFrames++;
+    nativeSlime.peakLength = Math.max(nativeSlime.peakLength,
+      ...strand.filaments.map((f) => f.length));
+    nativeSlime.tears = strand.tears;
+    status.textContent = `slime native paw: ${state} · ${time.toFixed(2)}s`;
+    updateDebug();
+  }
   reset();
   return {
     root,
@@ -388,6 +426,7 @@ export function createSquishTestScene({
     },
     startTemporal,
     releaseTemporal,
+    startNativeSlimePull,
     setPlaying(value) {
       playing = !!value;
     },
@@ -421,6 +460,7 @@ export function createSquishTestScene({
         temporal: temporal
           ? { ...temporal, actorPosition: carrier.position.toArray() }
           : null,
+        nativeSlime: nativeSlime ? { ...nativeSlime } : null,
         nativePaws: contacts.diagnostics,
         nativeActor:
           "original createCat factory; isolated temporary test actor, not player replacement",
