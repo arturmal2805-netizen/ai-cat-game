@@ -16,10 +16,11 @@ export const SQUISH_TEST_STATES = Object.freeze({
   slime: ["REST", "STRETCH", "TWIST / STRANDS", "MERGE / RELAX"],
   butter: ["INTACT", "STRONG COMPRESSION", "CRACKS", "LOCAL FRACTURE"],
   cloud: ["FLUFFY REST", "SOFT SINK", "WIDE COMPRESSION", "SLOW RECOVERY"],
+  crunchy: ["FILLED REST", "PAW PRESS", "BEAD SHIFT", "GRADUAL REFILL"],
 });
 // Developer-only diagnostic bench, explicitly requested by V19. It never
 // replaces a live toy/native actor, never mutates game saves or zone anchors.
-// Five real solver models and ONE original-factory native rig, fixed seed/step.
+// Six real solver models and ONE original-factory native rig, fixed seed/step.
 export function createSquishTestScene({
   parent,
   container,
@@ -44,7 +45,7 @@ export function createSquishTestScene({
     return toy;
   });
   // Developer-only supports terminate at each actual rendered rest bottom.
-  // These five instances never attach to production toys or sector anchors.
+  // These six instances never attach to production toys or sector anchors.
   const plinthGeometry = new T.CylinderGeometry(3.4, 3.55, 1, 48),
     plinthMaterial = new T.MeshStandardMaterial({
       color: 0xf6eadc,
@@ -53,7 +54,7 @@ export function createSquishTestScene({
     }),
     plinths = new T.InstancedMesh(plinthGeometry, plinthMaterial, toys.length),
     plinthMatrix = new T.Matrix4();
-  plinths.name = "Developer bench · five floor-supported plinths";
+  plinths.name = "Developer bench · six floor-supported plinths";
   plinths.castShadow = plinths.receiveShadow = true;
   for (let i = 0; i < toys.length; i++) {
     const toy = toys[i],
@@ -72,6 +73,16 @@ export function createSquishTestScene({
   }
   plinths.instanceMatrix.needsUpdate = true;
   root.add(plinths);
+  const debugGeometry = new T.SphereGeometry(0.045, 6, 4),
+    debugNodeMaterial = new T.MeshBasicMaterial({ color: 0x36eaf5, depthTest: false }),
+    debugContactMaterial = new T.MeshBasicMaterial({ color: 0xffc239, depthTest: false }),
+    debugNodes = new T.InstancedMesh(debugGeometry, debugNodeMaterial, 1000),
+    debugContacts = new T.InstancedMesh(debugGeometry, debugContactMaterial, 16),
+    debugDummy = new T.Object3D();
+  debugNodes.count = debugContacts.count = 0;
+  debugNodes.frustumCulled = debugContacts.frustumCulled = false;
+  debugNodes.renderOrder = debugContacts.renderOrder = 100;
+  root.add(debugNodes, debugContacts);
   function refreshNativeWorld() {
     // updateWorldMatrix alone skips SkinnedMesh.updateMatrixWorld's attached
     // bindMatrixInverse refresh. CPU picking must match the next native draw.
@@ -92,11 +103,37 @@ export function createSquishTestScene({
   label.textContent = "V19 · тест фізики (тимчасовий стенд)";
   panel.append(label);
   let selected = "foam",
+    cameraPreset = "full",
     time = 0,
     accumulator = 0,
     playing = false,
     steps = 0,
     temporal = null;
+  let cameraView = null;
+  function updateDebug() {
+    debugNodes.count = debugContacts.count = 0;
+    if (cameraPreset !== "debug") return;
+    const toy = selectedToy(),
+      solver = toy.userData.solver,
+      x = toy.position.x;
+    for (let i = 0; i < solver.count; i++) {
+      debugDummy.position.set(x + solver.position[i * 3],
+        solver.position[i * 3 + 1], solver.position[i * 3 + 2]);
+      debugDummy.scale.setScalar(1);
+      debugDummy.updateMatrix();
+      debugNodes.setMatrixAt(i, debugDummy.matrix);
+    }
+    debugNodes.count = solver.count;
+    debugNodes.instanceMatrix.needsUpdate = true;
+    for (const contact of solver.contacts.values()) {
+      if (debugContacts.count >= 16) break;
+      debugDummy.position.set(x + contact.point[0], contact.point[1], contact.point[2]);
+      debugDummy.scale.setScalar(2.5);
+      debugDummy.updateMatrix();
+      debugContacts.setMatrixAt(debugContacts.count++, debugDummy.matrix);
+    }
+    debugContacts.instanceMatrix.needsUpdate = true;
+  }
   const button = (text, action, key) => {
     const b = document.createElement("button");
     b.textContent = text;
@@ -107,6 +144,8 @@ export function createSquishTestScene({
   };
   for (const id of Object.keys(SQUISH_TEST_STATES))
     button(id, () => select(id), id);
+  for (const name of ["front", "side", "top", "close", "full", "debug"])
+    button(name, () => setCameraPreset(name), "camera-" + name);
   button("▶ / Ⅱ", () => (playing = !playing), "play");
   button("↺", () => reset(), "reset");
   const status = document.createElement("span");
@@ -115,14 +154,36 @@ export function createSquishTestScene({
   function selectedToy() {
     return toys.find((t) => t.userData.material === selected);
   }
+  function isolateSelectedToy() {
+    const index = toys.findIndex((t) => t.userData.material === selected);
+    toys.forEach((toy, i) => { toy.visible = i === index; });
+  }
   function focus() {
+    isolateSelectedToy();
     const p = selectedToy().getWorldPosition(new T.Vector3());
-    onCamera({
-      eye: [p.x + 6, p.y + 5.8, p.z + 9],
-      target: [p.x, p.y + 2.4, p.z],
-      fov: 48,
+    const position = [p.x, p.y, p.z];
+    const view = {
+      front: { eye: [0, 6.2, 10], target: [0, 2.4, 0], fov: 42 },
+      side: { eye: [10, 5.2, 0], target: [0, 2.4, 0], fov: 42 },
+      top: { eye: [0, 15, 0.01], target: [0, 2.4, 0], fov: 43 },
+      close: { eye: [3.3, 5.8, 5.4], target: [0, 3.1, 0], fov: 39 },
+      full: { eye: [6, 5.8, 9], target: [0, 2.4, 0], fov: 48 },
+      debug: { eye: [7, 7.5, 9], target: [0, 2.4, 0], fov: 48 },
+    }[cameraPreset];
+    cameraView = {
+      eye: view.eye.map((v, i) => v + position[i]),
+      target: view.target.map((v, i) => v + position[i]),
+      fov: view.fov,
       far: 20000,
-    });
+    };
+    onCamera(cameraView);
+  }
+  function setCameraPreset(name) {
+    if (!["front", "side", "top", "close", "full", "debug"].includes(name)) return false;
+    cameraPreset = name;
+    focus();
+    updateDebug();
+    return true;
   }
   function reset() {
     temporal = null;
@@ -139,6 +200,7 @@ export function createSquishTestScene({
     reset();
     selected = material;
     focus();
+    updateDebug();
     return true;
   }
   // Optional deterministic V22 audit mode: a static original-factory native
@@ -189,6 +251,7 @@ export function createSquishTestScene({
     steps++;
     temporalPose();
     contacts.flush(1 / 60, toys);
+    updateDebug();
     status.textContent = `${selected}: V22 ${temporal.loading ? "STATIC NATIVE LOAD" : "RELEASE / RECOVERY"} · ${time.toFixed(2)}s`;
   }
   function startTemporal(material) {
@@ -198,6 +261,7 @@ export function createSquishTestScene({
     // Register actual original skinned paw contacts at t=0, without advancing
     // a fixed step. The first captured frame is the true undeformed cage.
     contacts.flush(0, toys);
+    updateDebug();
     return true;
   }
   function releaseTemporal() {
@@ -305,6 +369,7 @@ export function createSquishTestScene({
         acting,
       );
     contacts.flush(1 / 60, toys);
+    updateDebug();
   }
   reset();
   return {
@@ -315,6 +380,10 @@ export function createSquishTestScene({
     select,
     reset,
     focus,
+    setCameraPreset,
+    get cameraView() {
+      return cameraView && { eye: [...cameraView.eye], target: [...cameraView.target], fov: cameraView.fov };
+    },
     startTemporal,
     releaseTemporal,
     setPlaying(value) {
@@ -362,6 +431,9 @@ export function createSquishTestScene({
       for (const toy of toys) toy.userData.dispose();
       plinthGeometry.dispose();
       plinthMaterial.dispose();
+      debugGeometry.dispose();
+      debugNodeMaterial.dispose();
+      debugContactMaterial.dispose();
       root.removeFromParent();
       panel.remove();
     },

@@ -30,6 +30,7 @@ export const SQUISH_MATERIALS = Object.freeze({
   jelly: material("jelly", {
     elasticity: 5,
     compliance: 0.02,
+    maximumDeformation: 1.8,
     damping: 1.5,
     recoverySpeed: 5,
     restitution: 0.68,

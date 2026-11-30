@@ -67,7 +67,8 @@ export async function auditSquishTemporal({
     "cloud",
   ];
   const times = [0, 0.2, 0.5, 1, 2, 4, 6, 10],
-    all = [];
+    all = [],
+    cameraSet = process.env.CHICHI_SQUISH_CAMERA_SET?.split(",").filter(Boolean) || [];
   const advance = async (frames) => {
     // Bounded actual fixed steps. Rendering pauses do not fabricate physics time.
     while (frames > 0) {
@@ -124,10 +125,25 @@ export async function auditSquishTemporal({
         after.push(code);
       }
       const point = toy.getWorldPosition(new T.Vector3());
+      const filler = toy.userData.crunchy;
+      let fillerMaxDisplacement = 0;
+      if (filler) for (let i = 0; i < filler.positions.length; i += 3)
+        fillerMaxDisplacement = Math.max(fillerMaxDisplacement, Math.hypot(
+          filler.positions[i] - filler.rest[i],
+          filler.positions[i + 1] - filler.rest[i + 1],
+          filler.positions[i + 2] - filler.rest[i + 2],
+        ));
       return {
         raw,
         bench: b.diagnostics,
         measure,
+        effects: {
+          foam: toy.userData.foam?.diagnostics || null,
+          butter: toy.userData.butter?.diagnostics || null,
+          slime: toy.userData.filaments?.diagnostics || null,
+          crunchy: toy.userData.crunchy?.diagnostics || null,
+          fillerMaxDisplacement,
+        },
         nativeSignature: q.v22NativeSignature(),
         nativeBounds: {
           min: catMin.toArray(),
@@ -167,6 +183,38 @@ export async function auditSquishTemporal({
       JSON.stringify(frame, null, 2),
     );
     all.push(frame);
+    if (cameraSet.length && ((phase === "load" && [0, 2, 10].includes(time)) ||
+        (phase === "release" && time === 2))) {
+      const beforeSteps = frame.bench.steps;
+      for (const preset of cameraSet) {
+        const shot = await page.evaluate((camera) => {
+          const q = __lagoonQA, b = q.warehouse().testScene;
+          if (!b.setCameraPreset(camera)) throw Error("unknown fixed camera " + camera);
+          const view = b.cameraView;
+          q.look.fromArray(view.target);
+          q.camera.position.fromArray(view.eye);
+          q.camera.fov = view.fov;
+          q.camera.updateProjectionMatrix();
+          q.camera.lookAt(q.look);
+          q.camera.updateMatrixWorld();
+          q.drawFrame();
+          return { raw: q.renderer.domElement.toDataURL("image/png").split(",")[1],
+            steps: b.diagnostics.steps, eye: q.camera.position.toArray(),
+            target: q.look.toArray(), camera };
+        }, preset);
+        assert.equal(shot.steps, beforeSteps, "camera review never advances physical time");
+        const shotName = `${name}-${preset}`;
+        await writeFile(join(review, shotName + ".png"), Buffer.from(shot.raw, "base64"));
+        delete shot.raw;
+        await writeFile(join(review, shotName + ".json"), JSON.stringify(shot, null, 2));
+      }
+      await page.evaluate(() => {
+        const q = __lagoonQA;
+        q.warehouse().testScene.setCameraPreset("full");
+        q.manualStepping = true;
+        try { q.step((q.testNow += 100)); } finally { q.manualStepping = false; }
+      });
+    }
     assert.equal(frame.contextLost, false, material + " context remains live");
     assert.deepEqual(
       frame.glErrors,

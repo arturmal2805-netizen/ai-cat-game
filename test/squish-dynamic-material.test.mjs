@@ -69,6 +69,8 @@ test("all six materials have measured ten-second local load and release laws", (
     Math.abs(curves.jelly.at(-1).depth - curves.jelly[4].depth) < 0.005,
     "jelly reaches static equilibrium",
   );
+  assert(curves.jelly[0].depth < 0.15,
+    "a planted native paw does not collapse Jelly in the first fixed step");
   for (const material of ["foam", "cloud", "butter", "slime"])
     assert(
       curves[material].at(-1).depth - curves[material][4].depth > 0.15,

@@ -39,11 +39,15 @@ const profile = (id, values) =>
 export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
   jelly: profile("jelly", {
     materialClass: "elastic-solid",
-    effectiveStiffness: 60,
+    effectiveStiffness: 25,
+    contactRadius: 0.9,
+    maximumCompression: 0.45,
+    maximumImmersion: 0.45,
     reboundStrength: 0.68,
     shapeRecoverySpeed: 5,
   }),
   foam: profile("foam", {
+    contactRadius: 0.9,
     compliance: 0.008,
     damping: 24,
     materialClass: "retarded-compressible-solid",
@@ -59,6 +63,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     volumePreservation: 0.55,
   }),
   cloud: profile("cloud", {
+    contactRadius: 0.9,
     compliance: 0.006,
     damping: 24,
     materialClass: "retarded-compressible-solid",
@@ -74,6 +79,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     volumePreservation: 0.55,
   }),
   butter: profile("butter", {
+    contactRadius: 0.9,
     compliance: 0.0018,
     damping: 12,
     materialClass: "elastoplastic-solid",
@@ -92,6 +98,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     volumePreservation: 0.94,
   }),
   crunchy: profile("crunchy", {
+    contactRadius: 1.15,
     compliance: 0.0004,
     damping: 10,
     materialClass: "granular-filled-solid",
@@ -105,10 +112,12 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     viscosity: 2400,
     maximumCompression: 0.28,
     maximumImmersion: 0.28,
-    shapeRecoverySpeed: 1.6,
+    // The granular fill settles back over seconds after pressure is removed.
+    shapeRecoverySpeed: 0.55,
     volumePreservation: 0.94,
   }),
   "slime-soft": profile("slime-soft", {
+    contactRadius: 0.8,
     compliance: 0.004,
     damping: 15,
     materialClass: "viscoplastic-solid",
@@ -126,6 +135,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     reboundStrength: 0.02,
   }),
   "slime-gooey": profile("slime-gooey", {
+    contactRadius: 0.9,
     compliance: 0.004,
     damping: 15,
     materialClass: "viscoplastic-solid",
@@ -143,6 +153,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     reboundStrength: 0.01,
   }),
   "slime-ultra": profile("slime-ultra", {
+    contactRadius: 1,
     compliance: 0.004,
     damping: 15,
     materialClass: "viscous-immersion",

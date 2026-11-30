@@ -90,3 +90,33 @@ test("foam imprint changes actual CPU picked mesh and reset restores it", () => 
   assert.deepEqual(pos.array, toy.userData.sources[0]);
   toy.userData.dispose();
 });
+test("cat-shaped Memory Foam leaves a picked paw depression after the cat steps away", () => {
+  const toy = createSquishToy({ material: "foam", shape: "cat" }),
+    solver = toy.userData.solver,
+    rest = toy.userData.surface(0, 0);
+  solver.setContact("native:paw", {
+    kind: "paw", point: [0, rest, 0], normal: [0, 1, 0],
+    radius: 0.9, force: 21, physicalLoad: true,
+    contactArea: 0.035, effectiveMass: 2.125,
+  });
+  for (let i = 0; i < 600; i++) {
+    solver.step(1 / 60);
+    toy.userData.update(1 / 60);
+  }
+  solver.release("native:paw");
+  for (let i = 0; i < 120; i++) {
+    solver.step(1 / 60);
+    toy.userData.update(1 / 60);
+  }
+  const picked = toy.userData.surface(0, 0),
+    cage = solver.sample(0, rest, 0)[1],
+    imprintColor = toy.userData.meshes[0].geometry.attributes.color;
+  assert(rest - picked > 0.2, "the released head visibly retains the print");
+  assert(cage - picked > 0.08, "fine paw relief survives beyond coarse cage motion");
+  assert(imprintColor.array.some((value) => value < 0.95),
+    "depressed triangles have readable material shading");
+  toy.userData.reset();
+  assert(imprintColor.array.every((value) => value === 1),
+    "the appearance recovers with the underlying physical imprint");
+  toy.userData.dispose();
+});

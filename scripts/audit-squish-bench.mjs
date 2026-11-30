@@ -46,6 +46,14 @@ export async function auditSquishBench({
           (t) => t.userData.material === bench.diagnostics.selected,
         ),
         u = toy.userData;
+      bench.setCameraPreset("front");
+      const view = bench.cameraView;
+      q.look.fromArray(view.target);
+      q.camera.position.fromArray(view.eye);
+      q.camera.fov = view.fov;
+      q.camera.updateProjectionMatrix();
+      q.camera.lookAt(q.look);
+      q.camera.updateMatrixWorld();
       const start = performance.now();
       q.drawFrame();
       q.renderer.getContext().finish();
@@ -93,6 +101,7 @@ export async function auditSquishBench({
     slime: [0, 2.7, 4.7, 9],
     butter: [0, 2, 3.5, 4.9],
     cloud: [0, 2.7, 4.7, 9],
+    crunchy: [0, 2, 4.8, 9],
   };
   const labels = {
     foam: ["NORMAL", "PAW PRESS", "DEEP COMPRESSION", "SLOW RECOVERY"],
@@ -100,6 +109,7 @@ export async function auditSquishBench({
     slime: ["REST", "STRETCH", "TWIST / STRANDS", "MERGE / RELAX"],
     butter: ["INTACT", "STRONG COMPRESSION", "CRACKS", "LOCAL FRACTURE"],
     cloud: ["FLUFFY REST", "SOFT SINK", "WIDE COMPRESSION", "SLOW RECOVERY"],
+    crunchy: ["FILLED REST", "PAW PRESS", "BEAD SHIFT", "GRADUAL REFILL"],
   };
   const frames = [];
   for (const material of process.env.CHICHI_SQUISH_MATERIALS?.split(",") ||

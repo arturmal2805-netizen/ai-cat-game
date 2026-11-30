@@ -11,7 +11,25 @@ const doc = {
     return { style: {}, dataset: {}, append() {}, remove() {} };
   },
 };
-test("developer bench keeps five real cat-head materials, deterministic states, original native rig and exact reset", () => {
+test("developer-only fixed cameras preserve their framing and show physical nodes only in debug", () => {
+  const parent = new T.Group(), views = [];
+  const bench = createSquishTestScene({ parent,
+    container: { ownerDocument: doc, append() {} }, environment: null,
+    onCamera(view) { views.push(view); } });
+  try {
+    assert(bench.select("crunchy"));
+    for (const name of ["front", "side", "top", "close", "full", "debug"])
+      assert(bench.setCameraPreset(name));
+    assert.equal(bench.setCameraPreset("invalid"), false);
+    assert.equal(new Set(views.slice(-6).map(v => JSON.stringify(v.eye))).size, 6);
+    const nodes = bench.root.children.find(o => o.isInstancedMesh && o.material.color.getHex() === 0x36eaf5);
+    assert.equal(nodes.count, bench.toys.find(t => t.userData.material === "crunchy").userData.solver.count);
+    assert(bench.setCameraPreset("full"));
+    assert.equal(nodes.count, 0);
+  } finally { bench.dispose(); }
+  assert.equal(parent.children.length, 0);
+});
+test("developer bench keeps six real cat-head materials, deterministic states, original native rig and exact reset", () => {
   const parent = new T.Group();
   parent.position.set(3000, -450, 1200);
   const bench = createSquishTestScene({
@@ -20,7 +38,7 @@ test("developer bench keeps five real cat-head materials, deterministic states, 
     environment: null,
     onCamera() {},
   });
-  assert.equal(bench.toys.length, 5);
+  assert.equal(bench.toys.length, 6);
   const source =
     bench.actor.userData.body.geometry.attributes.position.array.slice();
   try {
@@ -180,14 +198,14 @@ test("temporal release refreshes native attached skin bindings before CPU querie
       "actual feet reach authored Warehouse floor",
     );
     const plinth = bench.root.children.find(
-      (o) => o.name === "Developer bench · five floor-supported plinths",
+      (o) => o.name === "Developer bench · six floor-supported plinths",
     );
     assert(plinth?.isInstancedMesh);
-    assert.equal(plinth.count, 5);
+    assert.equal(plinth.count, 6);
     const matrix = new T.Matrix4(),
       centre = new T.Vector3(),
       scale = new T.Vector3();
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       plinth.getMatrixAt(i, matrix);
       centre.setFromMatrixPosition(matrix);
       scale.setFromMatrixScale(matrix);
