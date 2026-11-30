@@ -1,0 +1,95 @@
+{
+  "stage": "V23.1 Slime original-paw withdrawal, browser front camera, five real physics phases",
+  "sourceCommit": "fb398b12a3154ef3a682d8aca959938c44db611c",
+  "sourceNotes": "Browser run started dirty on 93920ab9; the exact source-HEAD.patch and qa-app.js.gz are saved. Functional source matches fb398b12.",
+  "qaBundleSha256": "9aad35ac28cc8eede47572195546df5d40fe9b429e133a576e2bccdde652268c",
+  "node": "v22.23.5",
+  "browser": "headless Linux Chromium software WebGL; player-device FPS unmeasured",
+  "viewport": {
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "results": {
+    "node": "17/17 native adhesion, scene, dynamic material tests pass",
+    "native": "Actual original skinned cat paw attached for 35 frames; three strands reached 0.427 m, tore, and were gone on recovery; solver faults and GL errors zero; minimum tetrahedral volume ratio remained positive.",
+    "render": "128 draw calls and 4,577,477 triangles at stretch, equal to narrow-root browser trial; rooted skin fan widened from 0.09 m to 0.30 m total.",
+    "visual": "Original paw-to-skin connection visible in fixed front view. Still a small local fan, far below broad glossy pulled sheet in supplied reference."
+  },
+  "skipped": [
+    "No pixel-aligned JPG comparison because reference image bytes are not mounted",
+    "No manual player-controlled paw-withdrawal flow or hardware FPS capture"
+  ],
+  "files": [
+    {
+      "name": "native-slime-loaded.png",
+      "bytes": 242626,
+      "sha256": "b8f4ae73bd52860f377790e3aa997a579eb8d13ea56fc42c5ada64b4b529f458"
+    },
+    {
+      "name": "native-slime-loaded.json",
+      "bytes": 6002,
+      "sha256": "85132df71c3c7d1a8ce25888e68d18d1aacf9ac239d13ff3574c75c4951e911c"
+    },
+    {
+      "name": "native-slime-first-paw.png",
+      "bytes": 243743,
+      "sha256": "bb85beb6365cf54af9205ae051b97ee2a5bd0752f79c6ece91711977c43ccfd5"
+    },
+    {
+      "name": "native-slime-first-paw.json",
+      "bytes": 6228,
+      "sha256": "917d6d4d649611946df31bd204d3a9e06a628684adb04904a8602a6dbbec0e79"
+    },
+    {
+      "name": "native-slime-stretched.png",
+      "bytes": 244198,
+      "sha256": "134a7ec4173cdffcee8090436dc4cc315a347ce2b2a1ba3b21c89497ea5769d3"
+    },
+    {
+      "name": "native-slime-stretched.json",
+      "bytes": 6178,
+      "sha256": "cb52a7544959746389cdf6339cfe6e341c920d70c124b9b1b657dd60b8260e11"
+    },
+    {
+      "name": "native-slime-tear.png",
+      "bytes": 243997,
+      "sha256": "12552229647101f90d57a601a339dd44153f8965cfe76f767ab9f4851f00c93e"
+    },
+    {
+      "name": "native-slime-tear.json",
+      "bytes": 6215,
+      "sha256": "5db03663c43cd59a897d24d8925d9a12c9b5fbee0f6fba6e0daa653366dc667a"
+    },
+    {
+      "name": "native-slime-recovered.png",
+      "bytes": 245077,
+      "sha256": "51b2ab4b9df9edc26ea97edf79a3185488ca7afb1c818e393143054df1df1f86"
+    },
+    {
+      "name": "native-slime-recovered.json",
+      "bytes": 6020,
+      "sha256": "7e608758146bdb6a9784a6beb6c6c89a049f8ce9d2d443b8c9cb2a7532681dd6"
+    },
+    {
+      "name": "native-slime-result.json",
+      "bytes": 1323,
+      "sha256": "e05f866a2868bc0b25448fd2bf5d4fdf2cead0bdf4f53800ed2d59bbd23fb618"
+    },
+    {
+      "name": "qa-build.json",
+      "bytes": 518,
+      "sha256": "ac2c8ed218300a598598e8ccdae9be362ce84e7b4cd2f39a05e20da607cfba40"
+    },
+    {
+      "name": "source-HEAD.patch",
+      "bytes": 10827,
+      "sha256": "2c5f2b29e62dc16870d4f55554ad9ef6c69090edcff3e6ed29d7c7c35d958b5b"
+    },
+    {
+      "name": "qa-app.js.gz",
+      "bytes": 1355273,
+      "sha256": "eeddafa6e72b05fd7a8be791bf589ce54c9ed4257737de3e5fab025272cdade5"
+    }
+  ]
+}
