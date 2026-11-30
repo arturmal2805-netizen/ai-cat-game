@@ -52,7 +52,7 @@ export function createCrunchyFiller({ root, solver }) {
           p[i * 3 + 1] + ((b % 3) - 1) * 0.11,
           p[i * 3 + 2] + Math.sin(a) * r,
         );
-        dummy.scale.setScalar(0.085 + (b % 3) * 0.022);
+        dummy.scale.setScalar(0.13 + (b % 3) * 0.022);
         dummy.updateMatrix();
         mesh.setMatrixAt(i * 8 + b, dummy.matrix);
       }
