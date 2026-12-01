@@ -16,6 +16,8 @@ export function createSquishManual({
     clock = 0,
     airborne = false,
     vy = 0,
+    launchToy = null,
+    supportToy = null,
     impact = 0,
     releasing = false,
     releaseVelocity = null,
@@ -91,11 +93,15 @@ export function createSquishManual({
         z: (to.z - state.z) / time,
       };
       airborne = true;
+      launchToy = null;
+      supportToy = null;
       vy = launch;
     }
     if (!airborne && pendingJump && !releasing) {
       vy = 9.4;
       airborne = true;
+      launchToy = ground?.toy || null;
+      supportToy = null;
       pendingJump = false;
     }
     const old = { ...state },
@@ -133,25 +139,33 @@ export function createSquishManual({
         ground &&
         vy <= 0 &&
         state.y <= ground.y &&
-        prior >= ground.y - 0.05
+        (prior >= ground.y - 0.05 || (launchToy && launchToy === ground.toy))
       ) {
         impact = -vy;
         state.y = ground.y;
         vy = 0;
         airborne = false;
         releaseVelocity = null;
+        supportToy = ground.toy;
+        launchToy = null;
       }
     } else if (ground) {
-      if (state.y - ground.y > 0.65) {
+      if (state.y - ground.y > 0.65 && (!supportToy || supportToy !== ground.toy)) {
         airborne = true;
+        supportToy = null;
         vy = 0;
-      } else state.y = ground.y;
+      } else {
+        state.y = ground.y;
+        supportToy = ground.toy;
+      }
     }
     if (!Number.isFinite(state.y) || state.y < floor - 3) {
       state = { ...old, y: ground?.y ?? floor };
       airborne = false;
       vy = 0;
       releaseVelocity = null;
+      launchToy = null;
+      supportToy = ground?.toy || null;
     }
     const moved = Math.hypot(state.x - old.x, state.z - old.z);
     if (moved > 0.00001) {
@@ -170,6 +184,8 @@ export function createSquishManual({
         releasing = false;
         releaseVelocity = null;
         airborne = false;
+        launchToy = null;
+        supportToy = null;
         accumulator = 0;
         return;
       }
@@ -213,6 +229,8 @@ export function createSquishManual({
       state = null;
       frame = null;
       airborne = false;
+      launchToy = null;
+      supportToy = null;
       vy = 0;
       impact = 0;
       accumulator = 0;

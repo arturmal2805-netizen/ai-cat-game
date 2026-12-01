@@ -73,6 +73,51 @@ test("stationary Warehouse jump samples its deforming surface once per physics s
   assert(manual.airborne);
   toy.userData.dispose();
 });
+test("three jumps stay on a rebounding squish instead of passing through its moving skin", () => {
+  const toy = { userData: { material: "jelly" } };
+  let surface = 1;
+  const actor = { position: new T.Vector3(0, surface, 0), yaw: 0 };
+  const nav = {
+    ground: () => ({ y: surface, toy }),
+    support: () => ({ y: surface, toy }),
+  };
+  const manual = createSquishManual({
+    getActor: () => actor,
+    getNavigation: () => nav,
+    isActive: () => true,
+    getRadius: () => 0.3,
+    floor: 0,
+  });
+  const still = { forward: 0, side: 0, heading: 0 };
+  for (let jump = 0; jump < 3; jump++) {
+    manual.transport({ ...still, jump: true });
+    let peaked = false, rose = false, landed = false;
+    for (let frame = 0; frame < 160; frame++) {
+      manual.update(1 / 60);
+      const pose = manual.frame;
+      actor.position.copy(pose.position);
+      if (frame === 0) manual.transport({ ...still, jump: false });
+      if (pose.position.y > surface + 2) peaked = true;
+      if (peaked && !rose && pose.position.y < surface + 0.35) {
+        // The springing jelly rises faster than one collision step. A landing
+        // must still recognize the same support that launched the cat.
+        surface += 0.7;
+        rose = true;
+      }
+      if (rose && !manual.airborne) {
+        landed = true;
+        assert(Math.abs(pose.position.y - surface) < 1e-6);
+        break;
+      }
+    }
+    assert(peaked && rose && landed, `jump ${jump + 1} landed on moving jelly`);
+    surface -= 0.8;
+    manual.update(1 / 60);
+    actor.position.copy(manual.frame.position);
+    assert.equal(manual.airborne, false, "planted paws follow deep compression");
+    assert(Math.abs(actor.position.y - surface) < 1e-6);
+  }
+});
 test("raw jump height avoids edge samples while collision support still checks edges", () => {
   const interior = new T.Group();
   const toy = new T.Group();
