@@ -215,6 +215,11 @@ export async function auditRelease({
           const s = q.manualSurface(q.chichiCarrier.position, q.catRadius());
           return s ? { y: s.y, biome: s.biome } : null;
         })(),
+        toySurface: (() => {
+          const toy = w.interior?.userData.toys.find(t => t.userData.material === q.squishReviewMaterial);
+          const p = q.chichiCarrier.position;
+          return toy?.userData.surface(p.x, p.z) ?? null;
+        })(),
         phase: v?.phase,
         squish: v?.frame?.squish?.state,
         paws: w.pawDiagnostics,
@@ -503,8 +508,8 @@ export async function auditRelease({
         let apex = -Infinity, minimumClearance = Infinity, supported = false;
         for (let i = 0; i < 18; i++) {
           const state = await advance(10);
-          if (state.ground) {
-            const clearance = state.position[1] - state.ground.y;
+          if (state.toySurface !== null) {
+            const clearance = state.position[1] - state.toySurface;
             apex = Math.max(apex, clearance);
             minimumClearance = Math.min(minimumClearance, clearance);
           }
@@ -512,9 +517,10 @@ export async function auditRelease({
         }
         const state = await advance(25);
         const result = { jump: jump + 2, apex, minimumClearance,
-          supported, finalClearance: state.position[1] - state.ground.y,
+          supported, finalClearance: state.position[1] - state.toySurface,
           pawContacts: state.paws.filter((p) => p.contact).length };
         repeated.push(result);
+        await writeFile(join(review, "manual-repeated-jumps.json"), JSON.stringify(repeated, null, 2));
         assert(apex > 1, "repeated jump clears the same soft surface");
         assert(minimumClearance > -0.3, "repeated jump never tunnels through the toy");
         assert(result.pawContacts > 0, "repeated jump finishes supported");
