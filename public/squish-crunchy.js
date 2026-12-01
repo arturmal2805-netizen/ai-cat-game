@@ -1,9 +1,9 @@
 import * as T from "three";
-// Eighteen inertial filler clusters carry 216 visible beads. No per-bead
+// Eighteen inertial filler clusters carry 288 visible beads. No per-bead
 // rigid body, per-frame allocation or scene reconstruction; one instanced draw.
 export function createCrunchyFiller({ root, solver }) {
   const count = 18,
-    beadsPerCluster = 12,
+    beadsPerCluster = 16,
     p = new Float64Array(count * 3),
     v = new Float64Array(count * 3),
     rest = new Float64Array(count * 3),
@@ -20,7 +20,7 @@ export function createCrunchyFiller({ root, solver }) {
     }),
     mesh = new T.InstancedMesh(geometry, material, count * beadsPerCluster),
     dummy = new T.Object3D();
-  mesh.name = "Crunchy filler · 18 physical clusters / 216 beads";
+  mesh.name = "Crunchy filler · 18 physical clusters / 288 beads";
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   mesh.castShadow = true;
   const beadColors = [0xb64dff, 0xee7dd6, 0x9777ff, 0x82d7f6, 0xe9a7ff];
@@ -47,13 +47,13 @@ export function createCrunchyFiller({ root, solver }) {
     for (let i = 0; i < count; i++)
       for (let b = 0; b < beadsPerCluster; b++) {
         const a = b * 2.399963,
-          r = 0.13 + ((b % 3) / 3) * 0.1;
+          r = 0.18 + ((b % 4) / 3) * 0.28;
         dummy.position.set(
           p[i * 3] + Math.cos(a) * r,
-          p[i * 3 + 1] + ((b % 3) - 1) * 0.11,
+          p[i * 3 + 1] + ((b % 5) - 2) * 0.12,
           p[i * 3 + 2] + Math.sin(a) * r,
         );
-        dummy.scale.setScalar(0.13 + (b % 3) * 0.022);
+        dummy.scale.setScalar(0.12 + (b % 4) * 0.015);
         dummy.updateMatrix();
         mesh.setMatrixAt(i * beadsPerCluster + b, dummy.matrix);
       }

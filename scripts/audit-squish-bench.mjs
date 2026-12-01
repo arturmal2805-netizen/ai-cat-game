@@ -156,6 +156,8 @@ export async function auditSquishBench({
     }
     console.log("SQUISH_BENCH_FOUR_STATES", material);
   }
+  if (errors.length || httpErrors.length)
+    console.error("SQUISH_BENCH_RESOURCE_ERRORS", JSON.stringify({ errors, httpErrors }));
   assert.deepEqual(errors, []);
   assert.deepEqual(httpErrors, []);
   await writeFile(

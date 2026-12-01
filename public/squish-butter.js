@@ -127,7 +127,7 @@ export function createButterShell({ root, solver, body, attach }) {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <color_fragment>",
       `#include <color_fragment>
- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(1.8,1.3)).rg;float crack=cell.x*smoothstep(.16,.42,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.49,.26,.075),crack*.76);
+ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.10,.34,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.19,.045),crack*.9);
  `,
     );
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -143,7 +143,7 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v3-broad-plates";
+    "warehouse-strain-butter-shell-v4-readable-plates";
   const shell = attach(
     g,
     material,
@@ -165,6 +165,7 @@ export function createButterShell({ root, solver, body, attach }) {
       bevelSegments: 1,
     }),
     fm = new T.MeshStandardMaterial({ color: 0xffda92, roughness: 0.4 });
+  fg.scale(2, 2, 1.5);
   const fragments = new T.InstancedMesh(fg, fm, 24);
   fragments.name = "Butter physical rind fragment pool";
   fragments.castShadow = fragments.receiveShadow = true;
@@ -203,7 +204,7 @@ export function createButterShell({ root, solver, body, attach }) {
           x - patchPoints[k * 3],
           y - patchPoints[k * 3 + 1],
           z - patchPoints[k * 3 + 2],
-        ) < 0.18
+        ) < 0.32
       )
         return false;
     const f = pool.find((f) => !f.active);

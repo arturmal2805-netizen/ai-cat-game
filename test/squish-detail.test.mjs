@@ -63,7 +63,7 @@ test("crunchy fillers shift under local load, sleep without uploads and reset ex
   }
   assert(f.positions.some((v, i) => Math.abs(v - initial[i]) > 0.02));
   assert(f.diagnostics.finite);
-  assert.equal(f.mesh.count, 216);
+  assert.equal(f.mesh.count, 288);
   toy.userData.reset();
   assert.deepEqual(f.positions, initial);
   toy.userData.dispose();
