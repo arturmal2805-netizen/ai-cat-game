@@ -564,6 +564,8 @@ export function createWarehouseWorld({
         if(!visible){materialAudio.update(dt,[],false);audioSampleAge=audioStepAge=0;audioWasAirborne=false;}
         else {
           const manual=runtime.manual==='chichi',airborne=manual&&manualPhysics.airborne;
+          if(!audioWasAirborne&&airborne)
+            materialAudio.playCue('warehouse-jump',0.8);
           if(audioWasAirborne&&!airborne&&!manualPhysics.frame?.squish?.toy)
             materialAudio.playCue('warehouse-land',0.9);
           audioWasAirborne=airborne;
@@ -573,7 +575,7 @@ export function createWarehouseWorld({
           if(walking){
             audioStepAge+=dt;
             if(audioStepAge>=.34){
-              materialAudio.playCue('warehouse-step',manualPhysics.frame?.squish?.toy?.userData.material==='jelly'?0.65:1);
+              materialAudio.playCue(manualPhysics.frame?.squish?.toy?'warehouse-soft-step':'warehouse-step',1);
               audioStepAge=0;
             }
           }else audioStepAge=.18;

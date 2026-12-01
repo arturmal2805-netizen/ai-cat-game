@@ -98,6 +98,14 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     source: "noise", duration: 0.13, attack: 0.004, gain: 0.033,
     filter: "bandpass", hz: 670, endHz: 330,
   }),
+  "warehouse-soft-step": Object.freeze({
+    source: "sine", duration: 0.17, attack: 0.008, gain: 0.024,
+    hz: 190, endHz: 78,
+  }),
+  "warehouse-jump": Object.freeze({
+    source: "triangle", duration: 0.24, attack: 0.009, gain: 0.024,
+    hz: 190, endHz: 315,
+  }),
   "warehouse-land": Object.freeze({
     source: "sine", duration: 0.32, attack: 0.005, gain: 0.065,
     hz: 158, endHz: 48,
@@ -396,6 +404,8 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
     noise = null,
     ambientSource = null,
     ambientGain = null,
+    ambientHarmony = null,
+    ambientHarmonyGain = null,
     enabled = false,
     disposed = false,
     lastGesture = -Infinity;
@@ -430,7 +440,11 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
     try { ambientSource.stop(); } catch {}
     ambientSource.disconnect();
     ambientGain?.disconnect();
+    try { ambientHarmony?.stop(); } catch {}
+    ambientHarmony?.disconnect();
+    ambientHarmonyGain?.disconnect();
     ambientSource = ambientGain = null;
+    ambientHarmony = ambientHarmonyGain = null;
   }
   function startAmbient() {
     if (!ambient || ambientSource || context?.state !== "running") return;
@@ -443,6 +457,14 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
       ambientSource.connect(ambientGain);
       ambientGain.connect(context.destination);
       ambientSource.start();
+      ambientHarmony = context.createOscillator();
+      ambientHarmonyGain = context.createGain();
+      ambientHarmony.type = "sine";
+      ambientHarmony.frequency.setValueAtTime(132, context.currentTime);
+      ambientHarmonyGain.gain.setValueAtTime(0.0035, context.currentTime);
+      ambientHarmony.connect(ambientHarmonyGain);
+      ambientHarmonyGain.connect(context.destination);
+      ambientHarmony.start();
     } catch { stopAmbient(); }
   }
   function unlock() {

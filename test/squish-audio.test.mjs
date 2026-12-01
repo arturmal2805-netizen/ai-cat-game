@@ -400,9 +400,11 @@ test("Warehouse gesture starts ambient room sound and footsteps; hiding stops bo
   audio.update(0.1, [], true);
   assert.equal(audio.diagnostics.ambient, true);
   assert.equal(audio.playCue("warehouse-step", 0.7), true);
+  assert.equal(audio.playCue("warehouse-soft-step", 0.7), true);
+  assert.equal(audio.playCue("warehouse-jump", 0.7), true);
   assert.equal(audio.playCue("warehouse-land", 1), true);
-  assert.equal(audio.playCue("warehouse-entry", 0.8), true);
-  assert.equal(f.stats.started, 4);
+  assert.equal(audio.playCue("warehouse-entry", 0.8), false, "four effect voices stay bounded");
+  assert.equal(f.stats.started, 6);
   audio.update(0.1, [], false);
   assert.equal(audio.diagnostics.ambient, false);
   assert.equal(audio.diagnostics.activeVoices, 0);

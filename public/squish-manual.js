@@ -98,9 +98,10 @@ export function createSquishManual({
       vy = launch;
     }
     if (!airborne && pendingJump && !releasing) {
-      vy = 9.4;
+      const assist = !ground?.toy ? nav.jumpAssist?.(state) : null;
+      vy = assist?.velocity ?? 9.4;
       airborne = true;
-      launchToy = ground?.toy || null;
+      launchToy = ground?.toy || assist?.toy || null;
       supportToy = null;
       pendingJump = false;
     }
@@ -114,7 +115,7 @@ export function createSquishManual({
           ...state,
           [key]: state[key] + travel,
         },
-        hit = nav.ground(candidate, radius);
+        hit = airborne ? nav.airGround?.(candidate, radius) ?? nav.ground(candidate, radius) : nav.ground(candidate, radius);
       if (!hit) continue;
       if (airborne) {
         if (hit.y <= state.y + 0.08 || hit.toy === ground?.toy)
@@ -130,7 +131,7 @@ export function createSquishManual({
     // A vertical jump or an obstructed step stays at the same exact X/Z.
     // Reuse the already sampled deformed skin instead of raycasting it again.
     if (state.x !== old.x || state.z !== old.z)
-      ground = nav.ground(state, radius);
+      ground = airborne ? nav.airGround?.(state, radius) ?? nav.ground(state, radius) : nav.ground(state, radius);
     if (airborne) {
       const prior = state.y;
       state.y += vy * h - 0.5 * 9.81 * h * h;

@@ -118,6 +118,33 @@ test("three jumps stay on a rebounding squish instead of passing through its mov
     assert(Math.abs(actor.position.y - surface) < 1e-6);
   }
 });
+test("Chichi can jump from the Warehouse floor onto Giant and load its actual skin", () => {
+  const interior = new T.Group(), toy = createSquishToy({ material: "giant" });
+  interior.add(toy);
+  interior.userData = { toys: [toy] };
+  const actor = { position: new T.Vector3(0, 0, 8.5), yaw: Math.PI };
+  const nav = createSquishNavigation({ getInterior: () => interior, floor: 0, inside: () => true });
+  const manual = createSquishManual({ getActor: () => actor, getNavigation: () => nav,
+    isActive: () => true, getRadius: () => 0.6, floor: 0 });
+  try {
+    manual.transport({ forward: 1, side: 0, heading: Math.PI, jump: true });
+    let peak = 0, landed = false;
+    for (let i = 0; i < 180; i++) {
+      if (i === 55) manual.transport({ forward: 0, side: 0, heading: Math.PI, jump: false });
+      manual.update(1 / 60);
+      const pose = manual.frame;
+      actor.position.copy(pose.position);
+      peak = Math.max(peak, actor.position.y);
+      if (i > 55 && !manual.airborne && pose.squish?.toy === toy) {
+        landed = true;
+        assert(Math.abs(actor.position.y - toy.userData.surface(actor.position.x, actor.position.z)) < 0.03);
+        break;
+      }
+    }
+    assert(peak > 6, "jump clears Giant's side");
+    assert(landed, "Chichi settles on Giant rather than falling through it");
+  } finally { toy.userData.dispose(); }
+});
 test("repeated jumps land on the actual deforming Jelly, Butter, Crunchy and Giant meshes", () => {
   for (const material of ["jelly", "butter", "crunchy", "giant"]) {
     const interior = new T.Group(), toy = createSquishToy({ material });
