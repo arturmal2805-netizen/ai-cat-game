@@ -18,7 +18,10 @@ const nav=createSquishNavigation({getInterior:()=>interior,floor,inside:p=>Math.
 test('the twenty low platform query meshes reuse original rendered cylinder geometry, material and exact transforms',()=>{
   const surfaces=art.userData.walkSurfaces;assert.equal(surfaces.length,20);
   assert.equal(new Set(surfaces.map(s=>s.geometry)).size,1,'all queries reuse the one original cylinder buffer');
-  const rendered=[];art.traverse(o=>{if(o.isMesh)rendered.push(o);});assert(rendered.length<35);
+  const rendered=[];art.traverse(o=>{if(o.isMesh)rendered.push(o);});
+  const collection=rendered.filter(o=>o.name.startsWith('Static collectables ·'));
+  assert.equal(collection.length,40,'twenty spatial collection batches use two original shared meshes each');
+  assert(rendered.length-collection.length<33,'platform queries never add a render submission');
   for(const surface of surfaces){
     assert.equal(surface.parent,null);assert(!rendered.includes(surface),'a physical query does not add a render submission');
     const draw=rendered.find(m=>m.material===surface.material);assert(draw,'query retains the actual rendered material');
