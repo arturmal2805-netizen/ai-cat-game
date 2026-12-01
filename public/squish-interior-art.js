@@ -353,8 +353,9 @@ export function* squishInteriorArtSteps() {
   eyes.forEach((g) => g.dispose());
   const toyMat = mat({ color: 0xffffff, roughness: 0.29, clearcoat: 1 }),
     faceMat = mat({ color: 0x572743, roughness: 0.4 });
-  const placements = [];
-  for (const s of SQUISH_SECTORS)
+  const placements = [], collectionRanges = [];
+  for (const s of SQUISH_SECTORS) {
+    const start = placements.length;
     for (let tier = 0; tier < 3; tier++)
       for (let row = 0; row < 2; row++)
         for (let j = 0; j < 17; j++)
@@ -364,8 +365,11 @@ export function* squishInteriorArtSteps() {
             s.z - 7.25 - row * 1.08,
             0.58 + (j % 3) * 0.06,
           ]);
+    collectionRanges.push({ name: s.id, start, count: placements.length - start });
+  }
   for (const side of [-1, 1])
-    for (let section = 0; section < 5; section++)
+    for (let section = 0; section < 5; section++) {
+      const start = placements.length;
       for (let tier = 0; tier < 5; tier++)
         for (let j = 0; j < 24; j++)
           placements.push([
@@ -374,13 +378,22 @@ export function* squishInteriorArtSteps() {
             -62.9,
             0.85,
           ]);
-  const toys = new T.InstancedMesh(toyGeo, toyMat, placements.length),
-    faces = new T.InstancedMesh(faceGeo, faceMat, placements.length),
-    dummy = new T.Object3D(),
+      collectionRanges.push({ name: `wall-${side}-${section}`, start, count: placements.length - start });
+    }
+  // One immutable draw pair per room/shelf section lets the native colour and
+  // shadow frusta reject distant collectables without moving or simplifying any.
+  const collectionBatches = collectionRanges.map(({ name, count }) => {
+    const toys = new T.InstancedMesh(toyGeo, toyMat, count),
+      faces = new T.InstancedMesh(faceGeo, faceMat, count);
+    toys.name = `Static collectables · shared immutable body instances · ${name}`;
+    faces.name = `Static collectables · smile instances · ${name}`;
+    toys.castShadow = toys.receiveShadow = true;
+    faces.castShadow = true;
+    return { toys, faces };
+  });
+  const dummy = new T.Object3D(),
     col = new T.Color();
-  toys.name = "Static collectables · shared immutable body instances";
-  faces.name = "Static collectables · smile instances";
-  const visualLOD = bindSquishVisualLOD([toys, faces]);
+  const visualLOD = bindSquishVisualLOD(collectionBatches.flatMap(({ toys, faces }) => [toys, faces]));
   const palette = [0xffccdf, 0xffde9b, 0xb7b5ff, 0xabe8e3, 0xffa9d8, 0xffe3d1];
   // Distinct small collectible editions retain every original body, smile,
   // placement and instance. Their ornaments join the EXISTING material batches.
@@ -406,24 +419,30 @@ export function* squishInteriorArtSteps() {
   // indexed buffers, so give this small new ornament an equivalent index.
   star.setIndex(Array.from({length:star.attributes.position.count},(_,i)=>i));
   const accessoryCounts={crowns:0,bows:0,stars:0};
+  let collectionIndex = 0;
   for (let i = 0; i < placements.length; i++) {
     const [x, y, z, s] = placements[i];
+    while (i >= collectionRanges[collectionIndex].start + collectionRanges[collectionIndex].count)
+      collectionIndex++;
+    const { toys, faces } = collectionBatches[collectionIndex],
+      local = i - collectionRanges[collectionIndex].start;
     dummy.position.set(x, y, z);
     dummy.scale.setScalar(s);
     dummy.rotation.y = Math.sin(i * 3.7) * 0.16;
     dummy.updateMatrix();
-    toys.setMatrixAt(i, dummy.matrix);
-    faces.setMatrixAt(i, dummy.matrix);
-    toys.setColorAt(i, col.setHex(palette[i % palette.length]));
+    toys.setMatrixAt(local, dummy.matrix);
+    faces.setMatrixAt(local, dummy.matrix);
+    toys.setColorAt(local, col.setHex(palette[i % palette.length]));
     if(i%9===0){batch(crown,gold,[x,y+1.16*s,z],[s,s,s]);accessoryCounts.crowns++;}
     if(i%9===3){batch(bow,pink,[x-.33*s,y+1.04*s,z+.1*s],[s,s,s],[0,dummy.rotation.y,0]);accessoryCounts.bows++;}
     if(i%9===6){batch(star,gold,[x+.33*s,y+.48*s,z+.44*s],[s,s,s],[0,dummy.rotation.y,.12]);accessoryCounts.stars++;}
     if (i % 160 === 0) yield;
   }
-  toys.castShadow = true;
-  toys.receiveShadow = true;
-  faces.castShadow = true;
-  root.add(toys, faces);
+  for (const { toys, faces } of collectionBatches) {
+    toys.computeBoundingSphere();
+    faces.computeBoundingSphere();
+    root.add(toys, faces);
+  }
   // Hanging jewel/jelly lanterns and cat-shaped plush balloons.
   for (let i = 0; i < 18; i++) {
     const x = ((i % 6) - 2.5) * 23,
