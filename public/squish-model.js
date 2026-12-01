@@ -276,6 +276,11 @@ export function createSquishToy({
       );
     const f = mergeGeometries(face);
     face.forEach((g) => g.dispose());
+    const giantFront = (x, y) =>
+      -size[2] * 0.01 + size[2] * 0.43 *
+      Math.sqrt(Math.max(0.01,
+        1 - (x / (size[0] * 0.43)) ** 2 -
+        ((y - size[1] * 0.35) / (size[1] * 0.37)) ** 2));
     const fp = f.attributes.position;
     for (let i = 0; i < fp.count; i++) {
       const x = fp.getX(i),
@@ -291,20 +296,8 @@ export function createSquishToy({
                 ((y - size[1] * 0.38) / (size[1] * 0.37)) ** 2,
             ),
           );
-      const front = giant
-        ? size[2] * 0.15 +
-          size[2] *
-            0.24 *
-            Math.sqrt(
-              Math.max(
-                0.01,
-                1 -
-                  (x / (size[0] * 0.33)) ** 2 -
-                  ((y - size[1] * 0.43) / (size[1] * 0.29)) ** 2,
-              ),
-            )
-        : surface;
-      fp.setZ(i, front + 0.025 + (fp.getZ(i) - z) * 0.65);
+      const front = giant ? giantFront(x, y) : surface;
+      fp.setZ(i, front + (giant ? 0.1 : 0.025) + (fp.getZ(i) - z) * 0.65);
     }
     f.computeVertexNormals();
     attach(f, dark, "Smile eyes and nose · surface bound");
@@ -328,18 +321,7 @@ export function createSquishToy({
       for (let i = 0; i < a.count; i++)
         a.setZ(
           i,
-          size[2] * 0.15 +
-            size[2] *
-              0.24 *
-              Math.sqrt(
-                Math.max(
-                  0.01,
-                  1 -
-                    (a.getX(i) / (size[0] * 0.33)) ** 2 -
-                    ((a.getY(i) - size[1] * 0.43) / (size[1] * 0.29)) ** 2,
-                ),
-              ) +
-            0.04,
+          giantFront(a.getX(i), a.getY(i)) + 0.04,
         );
       cg.computeVertexNormals();
     }

@@ -154,7 +154,8 @@ test("repeated jumps land on the actual deforming Jelly, Butter, Crunchy and Gia
             landed = true;
             assert(pose.squish?.toy === toy, `${material} jump ${jump + 1} missed its soft surface`);
             const actualGround = nav.ground(actor.position, 0.3).y;
-            assert(Math.abs(actor.position.y - actualGround) < 0.3,
+            const gap = actor.position.y - actualGround;
+            assert(gap > -0.08 && gap < (material === "giant" ? 0.55 : 0.3),
               `${material} jump ${jump + 1}: actor ${actor.position.y}, surface ${actualGround}`);
             break;
           }

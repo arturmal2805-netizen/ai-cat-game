@@ -60,8 +60,11 @@ export function createWarehouseWorld({
         getPaws: () => pawContacts.diagnostics,
       })
     : null;
-  const materialAudio=createSquishAudio(container,container.ownerDocument.defaultView);
-  let audioSampleAge=0;
+  const materialAudio=createSquishAudio(container,container.ownerDocument.defaultView,{ambient:true});
+  // Context creation still waits for a trusted gesture; Warehouse is audible
+  // by default once the player opens it, with an explicit mute control.
+  materialAudio.setEnabled(true);
+  let audioSampleAge=0, audioStepAge=0, audioWasAirborne=false;
   let selectedMaterial = "jelly",
     interior = null,
     interiorPending = null,
@@ -137,12 +140,12 @@ export function createWarehouseWorld({
   panel.append(status);
   button("Закрити", () => exit());
   container.append(panel);
-  const soundToggle=button('🔇 Звук сквишів',()=>{
+  const soundToggle=button('🔊 Звук Warehouse',()=>{
     materialAudio.setEnabled(!materialAudio.enabled);
-    soundToggle.textContent=materialAudio.enabled?'🔊 Звук сквишів':'🔇 Звук сквишів';
+    soundToggle.textContent=materialAudio.enabled?'🔊 Звук Warehouse':'🔇 Звук Warehouse';
     soundToggle.setAttribute('aria-pressed',String(materialAudio.enabled));
   },'squishSound');
-  soundToggle.setAttribute('aria-pressed','false');
+  soundToggle.setAttribute('aria-pressed','true');
   soundToggle.style.cssText='min-height:32px;font-size:12px';
   const slimeMode=document.createElement('select');slimeMode.dataset.squishSlimeMode='';
   slimeMode.setAttribute('aria-label','Режим слайму');
@@ -289,6 +292,7 @@ export function createWarehouseWorld({
   async function openInterior(material = selectedMaterial) {
     selectedMaterial = material;
     if (!(await ensureInterior())) return false;
+    materialAudio.playCue('warehouse-entry',0.8);
     slimeMode.hidden=material!=='slime';
     slimeMode.value=interior.userData.toys.find(t=>t.userData.material==='slime')?.userData.solver.dynamicProfile.materialId||'slime-soft';
     squishPlayer.show(true);
@@ -422,6 +426,7 @@ export function createWarehouseWorld({
     if (!reserve(id)) return false;
     const transfer = teleportVisit(id);
     const ok=transfer?true:false;
+    if(ok)materialAudio.playCue('warehouse-submarine',0.8);
     if (ok)
       onError(
         "✨ Портал до субмарини. Далі — коротка поїздка до Warehouse.",
@@ -556,8 +561,24 @@ export function createWarehouseWorld({
       if(materialAudio.enabled){
         const visible=!!interior?.visible&&!container.ownerDocument.hidden;
         audioSampleAge+=dt;
-        if(!visible){materialAudio.update(dt,[],false);audioSampleAge=0;}
-        else if(audioSampleAge>=.1){
+        if(!visible){materialAudio.update(dt,[],false);audioSampleAge=audioStepAge=0;audioWasAirborne=false;}
+        else {
+          const manual=runtime.manual==='chichi',airborne=manual&&manualPhysics.airborne;
+          if(audioWasAirborne&&!airborne&&!manualPhysics.frame?.squish?.toy)
+            materialAudio.playCue('warehouse-land',0.9);
+          audioWasAirborne=airborne;
+          let walking=manual&&!!manualPhysics.frame?.walking;
+          if(!walking)for(const id of runtime.visits.keys())
+            if(runtime.frame(id)?.walking){walking=true;break;}
+          if(walking){
+            audioStepAge+=dt;
+            if(audioStepAge>=.34){
+              materialAudio.playCue('warehouse-step',manualPhysics.frame?.squish?.toy?.userData.material==='jelly'?0.65:1);
+              audioStepAge=0;
+            }
+          }else audioStepAge=.18;
+        }
+        if(visible&&audioSampleAge>=.1){
           const samples=interior.userData.toys.map(toy=>{
             const s=toy.userData.solver,contacts=[...s.contacts.values()].map(c=>({id:c.contactId,accumulatedCreep:c.dynamic.accumulatedCreep}));
             let creep=0,depth=0;for(let i=0;i<s.count;i++){creep=Math.max(creep,s.creep[i]);depth=Math.max(depth,s.original[i*3+1]-s.position[i*3+1]);}

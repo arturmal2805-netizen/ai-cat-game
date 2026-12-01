@@ -116,6 +116,16 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     shapeRecoverySpeed: 0.55,
     volumePreservation: 0.94,
   }),
+  giant: profile("giant", {
+    // Four native paws share the cat's weight. Jelly fallback gave the 14 m
+    // hero only a shallow ~0.65 m centre dent, almost invisible in play.
+    effectiveStiffness: 9,
+    contactRadius: 1.8,
+    maximumCompression: 0.52,
+    maximumImmersion: 0.52,
+    reboundStrength: 0.42,
+    shapeRecoverySpeed: 2.5,
+  }),
   "slime-soft": profile("slime-soft", {
     contactRadius: 0.8,
     compliance: 0.004,

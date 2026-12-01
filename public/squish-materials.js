@@ -113,7 +113,7 @@ export const SQUISH_MATERIALS = Object.freeze({
     elasticity: 6,
     compliance: 0.008,
     damping: 2,
-    interactionRadius: 1.3,
+    interactionRadius: 1.8,
     maximumDeformation: 2.3,
     recoverySpeed: 2.5,
     restitution: 0.3,

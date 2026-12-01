@@ -391,3 +391,21 @@ test("hidden and re-enabled audio stops voices and baselines stale events withou
   assert.equal(audio.update(0.1, [m]), false);
   audio.dispose();
 });
+test("Warehouse gesture starts ambient room sound and footsteps; hiding stops both", () => {
+  const f = fakeAudio(),
+    audio = createSquishAudio(f.element, f.audioWindow, { ambient: true });
+  audio.setEnabled(true);
+  assert.equal(f.stats.contexts, 0, "no autoplay context before a gesture");
+  f.element.emit("pointerdown");
+  audio.update(0.1, [], true);
+  assert.equal(audio.diagnostics.ambient, true);
+  assert.equal(audio.playCue("warehouse-step", 0.7), true);
+  assert.equal(audio.playCue("warehouse-land", 1), true);
+  assert.equal(audio.playCue("warehouse-entry", 0.8), true);
+  assert.equal(f.stats.started, 4);
+  audio.update(0.1, [], false);
+  assert.equal(audio.diagnostics.ambient, false);
+  assert.equal(audio.diagnostics.activeVoices, 0);
+  audio.dispose();
+  assert.equal(f.stats.closed, 1);
+});
