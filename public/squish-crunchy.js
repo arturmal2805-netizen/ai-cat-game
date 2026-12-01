@@ -1,8 +1,9 @@
 import * as T from "three";
-// Twelve inertial filler clusters carry ninety-six visible beads. No per-bead
+// Eighteen inertial filler clusters carry 216 visible beads. No per-bead
 // rigid body, per-frame allocation or scene reconstruction; one instanced draw.
 export function createCrunchyFiller({ root, solver }) {
-  const count = 12,
+  const count = 18,
+    beadsPerCluster = 12,
     p = new Float64Array(count * 3),
     v = new Float64Array(count * 3),
     rest = new Float64Array(count * 3),
@@ -17,24 +18,24 @@ export function createCrunchyFiller({ root, solver }) {
       emissive: 0x642d8b,
       emissiveIntensity: 0.12,
     }),
-    mesh = new T.InstancedMesh(geometry, material, count * 8),
+    mesh = new T.InstancedMesh(geometry, material, count * beadsPerCluster),
     dummy = new T.Object3D();
-  mesh.name = "Crunchy filler · 12 physical clusters / 96 beads";
+  mesh.name = "Crunchy filler · 18 physical clusters / 216 beads";
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   mesh.castShadow = true;
   const beadColors = [0xb64dff, 0xee7dd6, 0x9777ff, 0x82d7f6, 0xe9a7ff];
-  for (let i = 0; i < count * 8; i++)
-    mesh.setColorAt(i, new T.Color(beadColors[(i * 7 + Math.floor(i / 8)) % beadColors.length]));
+  for (let i = 0; i < count * beadsPerCluster; i++)
+    mesh.setColorAt(i, new T.Color(beadColors[(i * 7 + Math.floor(i / beadsPerCluster)) % beadColors.length]));
   root.add(mesh);
   const [sx, sy, sz] = solver.size;
   for (let i = 0; i < count; i++) {
     const angle = i * 2.399963,
-      radius = 0.42 + Math.sqrt((i % 5) / 5) * sx * 0.24;
+      radius = 0.25 + Math.sqrt((i % 9) / 8) * sx * 0.36;
     rest[i * 3] = Math.cos(angle) * radius;
     // Fill the upper crown too: beads kept below half height cannot show
     // displacement around a paw standing on the actual ~3.3 m surface.
-    rest[i * 3 + 1] = 0.85 + ((i % 3) / 2) * sy * 0.35;
-    rest[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
+    rest[i * 3 + 1] = 0.85 + (Math.floor(i / 6) / 2) * sy * 0.43;
+    rest[i * 3 + 2] = Math.sin(angle) * radius * 0.8;
   }
   let revision = -1,
     accumulator = 0,
@@ -44,7 +45,7 @@ export function createCrunchyFiller({ root, solver }) {
     uploads = 0;
   function draw() {
     for (let i = 0; i < count; i++)
-      for (let b = 0; b < 8; b++) {
+      for (let b = 0; b < beadsPerCluster; b++) {
         const a = b * 2.399963,
           r = 0.13 + ((b % 3) / 3) * 0.1;
         dummy.position.set(
@@ -54,7 +55,7 @@ export function createCrunchyFiller({ root, solver }) {
         );
         dummy.scale.setScalar(0.13 + (b % 3) * 0.022);
         dummy.updateMatrix();
-        mesh.setMatrixAt(i * 8 + b, dummy.matrix);
+        mesh.setMatrixAt(i * beadsPerCluster + b, dummy.matrix);
       }
     mesh.instanceMatrix.needsUpdate = true;
     mesh.computeBoundingSphere();
@@ -133,7 +134,7 @@ export function createCrunchyFiller({ root, solver }) {
     get diagnostics() {
       return {
         clusters: count,
-        beads: count * 8,
+        beads: count * beadsPerCluster,
         energy,
         collisions,
         uploads,

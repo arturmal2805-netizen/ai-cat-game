@@ -209,7 +209,9 @@ export function createSquishToy({
         bevelSegments: 4,
         curveSegments: 16,
       });
-      g.scale(size[0] / 5, size[1] / 4.4, size[2] / 4.5);
+      // On the 14 m plush hero the generic ear became a hard triangular
+      // tower. Keep the same rounded ear, scaled to its softer silhouette.
+      g.scale(size[0] / 5 * (giant ? 0.72 : 1), size[1] / 4.4 * (giant ? 0.72 : 1), size[2] / 4.5);
       g.translate(
         side * size[0] * (giant ? 0.2 : 0.29),
         size[1] * 0.65,
@@ -243,33 +245,34 @@ export function createSquishToy({
       const c = new T.CatmullRomCurve3(points.map((p) => new T.Vector3(...p)));
       face.push(new T.TubeGeometry(c, 16, r, 6, false));
     };
-    const y = size[1] * 0.47,
+    const faceDetail = giant ? 1.7 : 1,
+      y = size[1] * 0.47,
       z = size[2] * 0.463;
     for (const side of [-1, 1]) {
       const x = side * size[0] * 0.19;
       curve(
         [
-          [x - 0.22, y - 0.01, z],
-          [x - 0.13, y + 0.1, z + 0.025],
-          [x, y + 0.15, z + 0.04],
-          [x + 0.13, y + 0.1, z + 0.025],
-          [x + 0.22, y - 0.01, z],
+          [x - 0.22 * faceDetail, y - 0.01, z],
+          [x - 0.13 * faceDetail, y + 0.1 * faceDetail, z + 0.025],
+          [x, y + 0.15 * faceDetail, z + 0.04],
+          [x + 0.13 * faceDetail, y + 0.1 * faceDetail, z + 0.025],
+          [x + 0.22 * faceDetail, y - 0.01, z],
         ],
-        0.045,
+        0.045 * faceDetail,
       );
     }
     const nose = new T.SphereGeometry(0.09, 12, 8);
-    nose.scale(1, 0.65, 0.5);
+    nose.scale(faceDetail, 0.65 * faceDetail, 0.5);
     nose.translate(0, y - 0.15, z + 0.08);
     face.push(nose);
     for (const side of [-1, 1])
       curve(
         [
-          [0, y - 0.18, z + 0.08],
-          [side * 0.14, y - 0.32, z + 0.09],
-          [side * 0.28, y - 0.25, z + 0.05],
+          [0, y - 0.18 * faceDetail, z + 0.08],
+          [side * 0.14 * faceDetail, y - 0.32 * faceDetail, z + 0.09],
+          [side * 0.28 * faceDetail, y - 0.25 * faceDetail, z + 0.05],
         ],
-        0.033,
+        0.033 * faceDetail,
       );
     const f = mergeGeometries(face);
     face.forEach((g) => g.dispose());

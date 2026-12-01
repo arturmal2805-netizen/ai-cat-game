@@ -29,11 +29,12 @@ export async function auditSquishBench({
   });
   await page.waitForFunction(
     () => !!__lagoonQA.islands.get("autumn")?.userData.ocean?.warehouse,
+    null,
     { timeout: 240000 },
   );
   await activate(".warehouse-access");
   await activate("[data-warehouse-interior]");
-  await page.waitForFunction(() => !!__lagoonQA.warehouse().testScene, {
+  await page.waitForFunction(() => !!__lagoonQA.warehouse().testScene, null, {
     timeout: 180000,
   });
   await page.evaluate(() => {

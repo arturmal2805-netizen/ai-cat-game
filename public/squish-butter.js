@@ -32,7 +32,9 @@ function retainCrackChart() {
   if (crackChart) return crackChart;
   const width = 256,
     height = 256,
-    cells = 9,
+    // Large, irregular rind plates read as a broken butter crust. The former
+    // 9x chart tiled 3x2 produced a fine honeycomb even under one paw.
+    cells = 5,
     data = new Uint8Array(width * height * 4),
     hash = (x, y, k) => {
       const n =
@@ -125,7 +127,7 @@ export function createButterShell({ root, solver, body, attach }) {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <color_fragment>",
       `#include <color_fragment>
- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(3.,2.)).rg;float crack=cell.x*smoothstep(.09,.32,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.35,.15,.035),crack*.90);
+ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(1.8,1.3)).rg;float crack=cell.x*smoothstep(.16,.42,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.49,.26,.075),crack*.76);
  `,
     );
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -141,7 +143,7 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v2-coverage";
+    "warehouse-strain-butter-shell-v3-broad-plates";
   const shell = attach(
     g,
     material,
