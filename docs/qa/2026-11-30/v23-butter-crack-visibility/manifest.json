@@ -1,0 +1,72 @@
+{
+  "status": "frames captured; final browser assertion failed because two 404 responses were observed; resource paths under investigation",
+  "sourceHead": "cedafa4f83e91f287dd10a7a20fa9200febc212a",
+  "sourceOverlay": "source-HEAD.patch",
+  "equivalentSourceCommit": "3b74ef873be810aca9a7453adf769492dd8d45ff",
+  "viewport": "1200x750 DPR1; image 1162x630",
+  "browser": "Chromium software WebGL; opt-in review bench",
+  "comparison": {
+    "baseline": "../v23-six-material-native/butter-action-2.png",
+    "crownCrop": [
+      490,
+      250,
+      700,
+      330
+    ],
+    "changedPixelsGt12Pct": 5.976,
+    "backgroundCrop": [
+      0,
+      0,
+      300,
+      250
+    ],
+    "backgroundChangedPixelsGt12Pct": 0.0,
+    "meaning": "same camera and action phase; measures local change, not reference similarity"
+  },
+  "files": {
+    "bench-butter-0.json": {
+      "bytes": 12834,
+      "sha256": "c459cd5123e4689454f08f3c8424a001ddb1902d418f11f931d953355c59bb5e"
+    },
+    "bench-butter-0.png": {
+      "bytes": 202139,
+      "sha256": "625d552b729047646fe080ad1319e2371288b648b7a31edf3d37bf11ed6b4544"
+    },
+    "bench-butter-1.json": {
+      "bytes": 28522,
+      "sha256": "7b6d7800fcfc03414f6ec0b9a497bcfbce4ba137b3a94b5cad3aefee3b7d8d06"
+    },
+    "bench-butter-1.png": {
+      "bytes": 233322,
+      "sha256": "836d58fb8b6b379616767aeab4a46b30f76949375d09c85aa58b9cda4ed170c7"
+    },
+    "bench-butter-2.json": {
+      "bytes": 24924,
+      "sha256": "d559a857bb9402f77aad50e390abc4a63ab71de9cd54a21bb7d27741043cc757"
+    },
+    "bench-butter-2.png": {
+      "bytes": 251186,
+      "sha256": "ba5381eb98acec04fe82b62b10e3a17dd7f3aa7f4b6bce59c4cdb6dc4785819c"
+    },
+    "bench-butter-3.json": {
+      "bytes": 28387,
+      "sha256": "4dde53f0aac4243ff60eb327ec252eab02bfa7af1ec8dd23b94b17f4864c3641"
+    },
+    "bench-butter-3.png": {
+      "bytes": 260661,
+      "sha256": "e70afa500e50f2e99b0f985dcf44a24f5b146fa400bdfdab62cec2e28a459f93"
+    },
+    "qa-app.js.gz": {
+      "bytes": 1350920,
+      "sha256": "0461a3afe3a6e7b865dd48235136cf40b65959a46e7daf03f2cdecb6c7bdd9a1"
+    },
+    "qa-build.json": {
+      "bytes": 261,
+      "sha256": "51ab567042720ecc801fe449121bf9e4b5a7afa9f142aa282f0fc0c49201f165"
+    },
+    "source-HEAD.patch": {
+      "bytes": 1291,
+      "sha256": "dc52d3ab63155737446974f570287d04f7f7fd2ee4969759fc333f29547855d5"
+    }
+  }
+}

@@ -83,13 +83,13 @@ These percentages compare two actual game captures, not similarity to the JPG.
 ## Butter
 
 - **REFERENCE APPEARANCE:** creamy mass folds locally, then shows visible cracks and a partly broken crust after greater pressure.
-- **CURRENT GAME APPEARANCE:** the upper surface has a small persistent crease and cracks visible mainly from above; the front angle makes the damage hard to read.
+- **CURRENT GAME APPEARANCE:** the upper surface has a small persistent crease. A later bounded shader pass makes the fracture web more legible at the same front camera under pressure; the reference's large broken crust remains unmatched.
 - **DIFFERENCES:** visual damage under a strong jump has not been captured and the current standing result is subtler than the reference's broken pieces.
 - **PHYSICS DIAGNOSIS:** pressure creates local plastic strain; crack and shell exposure are driven by cage damage, but the static pose is a mild load case.
-- **CHANGES MADE:** 0.9 m physical load radius and shared cage pressure reach; retained strain-driven shell fractures.
+- **CHANGES MADE:** 0.9 m physical load radius and shared cage pressure reach; retained strain-driven shell fractures. The latest shader pass widens and darkens only damage-driven crack lines. It does not change fracture thresholds, fragments, draw calls or contact physics.
 - **MEASURED RESULT:** 0.418 m contact depth at 10 s; 0.394 m permanent mesh displacement at 10 s after release; 0.827 minimum tetrahedron ratio.
-- **SCREENSHOT EVIDENCE:** [rest](qa/2026-11-30/v23-six-material-native/butter-rest-front.png), [pressure](qa/2026-11-30/v23-six-material-native/butter-pressure-front.png), [hold](qa/2026-11-30/v23-six-material-native/butter-hold-front.png), [release](qa/2026-11-30/v23-six-material-native/butter-release-front.png), [top](qa/2026-11-30/v23-six-material-native/butter-hold-top.png), [debug](qa/2026-11-30/v23-six-material-native/butter-hold-debug.png), [fracture action](qa/2026-11-30/v23-six-material-native/butter-action-3.png).
-- **STATUS:** static/plastic response browser checked; strong fracture reference match pending.
+- **SCREENSHOT EVIDENCE:** [rest](qa/2026-11-30/v23-six-material-native/butter-rest-front.png), [pressure](qa/2026-11-30/v23-six-material-native/butter-pressure-front.png), [hold](qa/2026-11-30/v23-six-material-native/butter-hold-front.png), [release](qa/2026-11-30/v23-six-material-native/butter-release-front.png), [top](qa/2026-11-30/v23-six-material-native/butter-hold-top.png), [debug](qa/2026-11-30/v23-six-material-native/butter-hold-debug.png), [prior action](qa/2026-11-30/v23-six-material-native/butter-action-2.png), [updated action](qa/2026-11-30/v23-butter-crack-visibility/bench-butter-2.png), [updated fracture](qa/2026-11-30/v23-butter-crack-visibility/bench-butter-3.png).
+- **STATUS:** static/plastic response and four action frames captured in the browser; the latest targeted material tests pass 10/10. At the identical camera the crown crop changed 5.976% of pixels by >12 RGB levels and the background crop changed 0%. The browser audit on the isolated trial rendered all four frames but stopped at two 404 responses during the final HTTP check; their paths are being investigated. [Exact source and image manifest](qa/2026-11-30/v23-butter-crack-visibility/manifest.json). Strong fracture reference match remains pending.
 - **NEXT IMPROVEMENT:** capture and inspect a real impact at fixed front/close/top cameras, then increase readable damage only where strain warrants it.
 
 ## Cloud
@@ -123,7 +123,7 @@ GL checks, but the current protocol does **not** cover player-controlled sit,
 lie, second impact, multi-cat browser contact or final performance. Its
 scripted Jelly bounce and Butter press do not substitute for those flows.
 The reference JPG is not available as bytes for a true three-column panel.
-V23.1 remains in progress and is not ready for publication.
+V23.1 remains a working update. Publication of this checkpoint does not constitute final visual acceptance; the missing player poses and device performance comparison remain open.
 
 ## Performance and world scope
 
