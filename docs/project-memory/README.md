@@ -7,6 +7,7 @@
 - [Вода](standards/water.md): Crimson Desert — цель; d6fa805 — историческая база.
 - [Грунт/растительность](standards/terrain-vegetation.md).
 - [ТРЦ](standards/mall.md).
+- [Squish Warehouse V16 + V17](standards/squish-warehouse-v16.md): scoped physics and repeated reference QA.
 - [Управление/камеры](standards/controls-camera.md).
 - [Подводный SPA](standards/underwater-spa.md).
 - [AI: запросы и упаковка](standards/ai-requests.md).

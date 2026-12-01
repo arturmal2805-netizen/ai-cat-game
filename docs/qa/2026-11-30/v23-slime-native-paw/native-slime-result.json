@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "originalRig": true,
+  "fixedStep": 0.016666666666666666,
+  "phases": [
+    {
+      "name": "loaded",
+      "frame": 60,
+      "attachedFrames": 0,
+      "peakLength": 0,
+      "tears": 0,
+      "activeStrands": 0,
+      "minTetRatio": 0.9225707996410221
+    },
+    {
+      "name": "first-paw",
+      "frame": 65,
+      "attachedFrames": 1,
+      "peakLength": 0.1667680497264615,
+      "tears": 0,
+      "activeStrands": 3,
+      "minTetRatio": 0.9159152632379471
+    },
+    {
+      "name": "stretched",
+      "frame": 84,
+      "attachedFrames": 20,
+      "peakLength": 0.32190073607497777,
+      "tears": 0,
+      "activeStrands": 3,
+      "minTetRatio": 0.8775100028871318
+    },
+    {
+      "name": "tear",
+      "frame": 100,
+      "attachedFrames": 35,
+      "peakLength": 0.42700212887301364,
+      "tears": 3,
+      "activeStrands": 3,
+      "minTetRatio": 0.8620617853155416
+    },
+    {
+      "name": "recovered",
+      "frame": 250,
+      "attachedFrames": 35,
+      "peakLength": 0.42700212887301364,
+      "tears": 3,
+      "activeStrands": 0,
+      "minTetRatio": 0.7927164629490693
+    }
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "limitations": [
+    "headless Linux software WebGL, not player hardware FPS",
+    "developer native-paw sequence, not a manually controlled player"
+  ]
+}

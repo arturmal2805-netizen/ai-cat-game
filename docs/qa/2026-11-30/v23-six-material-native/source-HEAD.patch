@@ -1,0 +1,855 @@
+diff --git a/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md b/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md
+index b76abe6..b37d7a3 100644
+--- a/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md
++++ b/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md
+@@ -6,12 +6,12 @@ The supplied six-column V22 image is the target for Jelly, Memory Foam, Slime, B
+ 
+ | Material | Reference under Chichi | Reference after release | Current validation |
+ | --- | --- | --- | --- |
+-| Jelly | Large local elastic pocket and a visible ring | Fast rebound with oscillation | Source/test only; real capture pending |
+-| Memory Foam | Paw or body-shaped deep compression | Persistent imprint, slow flattening | Source/test only; real capture pending |
+-| Slime | Paws and body sink into fluid with surrounding rim | Drawn strands merge back into the pool | Source/test only; real capture pending |
+-| Butter | Folded, squeezed surface with local shell damage | Fold and cracks remain partly visible | Source/test only; real capture pending |
+-| Cloud | Broad plush depression with little bounce | Wide depression slowly lifts | Source/test only; real capture pending |
+-| Crunchy | Displaced bead fill and compressible surface | Gradual refill and surface recovery | Source/test only; real capture pending |
++| Jelly | Large local elastic pocket and a visible ring | Fast rebound with oscillation | Native browser static load/release captured; impact wave pending |
++| Memory Foam | Paw or body-shaped deep compression | Persistent imprint, slow flattening | Native browser recapture of revised fine paw relief in progress |
++| Slime | Paws and body sink into fluid with surrounding rim | Drawn strands merge back into the pool | Native browser static load/release captured; withdrawal pending |
++| Butter | Folded, squeezed surface with local shell damage | Fold and cracks remain partly visible | Native browser static load/release captured; strong impact pending |
++| Cloud | Broad plush depression with little bounce | Wide depression slowly lifts | Native browser static load/release captured; silhouette polish pending |
++| Crunchy | Displaced bead fill and compressible surface | Gradual refill and surface recovery | Native browser recapture of colored bead/refill revision in progress |
+ 
+ V23.1 requires repeating real-game captures and comparison after every substantive physics edit. None of the six rows is accepted on code measurements alone.
+ 
+@@ -31,7 +31,9 @@ The two new JSON reports are byte-identical, so they count as one observation, n
+ 1. Residency scans only the cold prefix of the last-use ordered records. After repeated sweeps that retire nothing, an unchanged above-budget scene is revisited at 500 ms intervals; new uploads wake the sweep immediately. A controlled 5,000-geometry no-victim benchmark took 18.74 ms before and 3.90 ms after for 100 sweeps. This is a synthetic CPU comparison, not a claimed live FPS gain.
+ 2. Walking/inspecting Warehouse visitors no longer raycast a squish surface until the jump, knead, stand or exit phase needs it. Native visitor, jump, support and paw tests pass.
+ 3. Crunchy now yields about 0.299 m after 10 s under the same 42 N load, while remaining firmer than Jelly. Its cage stayed finite and positive in the measured run. All six materials are now included in the sustained-load regression.
++4. Under a real original-rig 83.385 N four-paw load in the browser, contact depths after 10 s were 0.533 m Jelly, 0.524 m Foam, 0.691 m Slime, 0.418 m Butter, 0.883 m Cloud and 0.319 m Crunchy. These are actual rendered-surface contact results, not a guarantee of visual parity. Fixed front/side/top/close/full/debug developer cameras now permit repeated checks without changing the normal camera. The first real screenshots exposed weak fine detail despite nonzero depth.
++5. Cat-shaped Memory Foam now has a separate bounded paw-print field on the same rendered and picked mesh. A 21 N paw test leaves a 0.237 m surface depression two seconds after removal, including over 0.08 m finer relief than the cage alone. Crunchy now has larger colored bead instances and slower refill. Both await final browser image comparison.
+ 
+ ## Verification and remaining visual work
+ 
+-The geometry-residency suite passed 15/15. The six-material, contact, deformation and filler tests passed 25/25. Warehouse native navigation, manual jump, choreography and adhesive contact tests passed 27/27. A controlled headless material sequence and a repeat FPS report on the published build are still needed to claim 1:1 reference appearance or a live FPS improvement. Keep this tracker open until those are measured; the current state is a working V23 pass, not final visual parity.
++The geometry-residency suite passed 15/15. The six-material, contact, deformation and filler suites passed their latest targeted runs; the new cat-head fine-print regression passed. Five materials passed an actual headless Chromium/Miniflare standing-load and release sequence with original skinned paw contacts, four fixed-pressure snapshots, positive tetrahedral volumes and no WebGL errors; the revised Foam and Crunchy are being recaptured. The raw user JPG is not mounted as a workspace file, so the final side-by-side image panel is still unavailable. The sit/lie, high/second impact, multi-cat visual sequences and repeat FPS report on the user's hardware remain necessary. See [the material-by-material comparison](CHICHI_V23_REFERENCE_COMPARISON.md). This is a saved checkpoint, not a V23 release.
+diff --git a/public/index.html b/public/index.html
+index 3b7147e..8bd91d8 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -713,6 +713,6 @@
+       </div>
+     </dialog>
+     <div id="toast" role="status" aria-live="polite" hidden></div>
+-    <script type="module" src="./dist/app.js?v=5e28a921b44ba7a9"></script>
++    <script type="module" src="./dist/app.js?v=b739a6fc368907c0"></script>
+   </body>
+ </html>
+diff --git a/public/mosasaur-reef-manifest.js b/public/mosasaur-reef-manifest.js
+index 5891401..200f634 100644
+--- a/public/mosasaur-reef-manifest.js
++++ b/public/mosasaur-reef-manifest.js
+@@ -1,2 +1,2 @@
+ // Shared offline rock sculpts, bounded LOD indices and optical depth; selected ocean only.
+-export const MOSA_REEF_URL='./models/reefs/organic-reef-1b90309ff46a4537.bin';
++export const MOSA_REEF_URL='./models/reefs/organic-reef-43fa4ed1887cb0cf.bin';
+diff --git a/public/squish-cat-contacts.js b/public/squish-cat-contacts.js
+index 55f141a..0878582 100644
+--- a/public/squish-cat-contacts.js
++++ b/public/squish-cat-contacts.js
+@@ -273,11 +273,12 @@ export function createSquishCatContacts() {
+       }
+       const supports = v.paws.supports;
+       supports.length = 0;
++      const supportReach = v.toy.userData.material === "foam" ? 0.32 : 0.13;
+       for (const p of v.paws) {
+         measure(p);
+         p.supportShare = 0;
+         p.supportHit = v.toy.userData.surfaceInfo(p.point.x, p.point.z);
+-        if (p.swing <= 0.04 && p.supportHit && p.point.y - p.supportHit.y <= 0.13)
++        if (p.swing <= 0.04 && p.supportHit && p.point.y - p.supportHit.y <= supportReach)
+           supports.push(p);
+       }
+       distributeSupportLoad(supports, nativeCatCenterOfMass(v.model));
+@@ -361,7 +362,7 @@ export function createSquishCatContacts() {
+             }
+           }
+         }
+-        if (p.swing > 0.04 || target === null || p.point.y - target > 0.13) {
++        if (p.swing > 0.04 || target === null || p.point.y - target > supportReach) {
+           p.initialized = false;
+           p.grip = null;
+           continue;
+@@ -411,9 +412,14 @@ export function createSquishCatContacts() {
+             -localNormal.y * 0.45,
+             shear.z - localNormal.z * 0.45,
+           ],
+-          footprintRadius: Math.sqrt(0.035 / Math.PI) * 1.8,
++          footprintRadius: v.toy.userData.material === "foam"
++            ? 0.28
++            : Math.sqrt(0.035 / Math.PI) * 1.8,
+           orientation: v.carrier.rotation.y,
+-          radius: 0.65,
++          // Material-specific transmission through the coarse cage. The
++          // actual paw pressure area remains 0.035 m² below; spreading its
++          // effect over more cage nodes does not manufacture extra force.
++          radius: solver.dynamicProfile.contactRadius,
+           force,
+           physicalLoad: true,
+           contactArea: 0.035,
+@@ -500,7 +506,8 @@ export function createSquishCatContacts() {
+         // triangle plane along that axis, including its horizontal toe motion.
+         p.leg.position.y += T.MathUtils.clamp(
+           ((y - p.point.y) * hit.normal.y) / Math.max(0.2 * scale, axisNormal),
+-          -0.14 / scale, 0.14 / scale,
++          -(v.toy.userData.material === "jelly" ? 0.24 : 0.14) / scale,
++          (v.toy.userData.material === "jelly" ? 0.24 : 0.14) / scale,
+         );
+         refresh(v.model);
+         measure(p);
+diff --git a/public/squish-crunchy.js b/public/squish-crunchy.js
+index 0970c86..9437f45 100644
+--- a/public/squish-crunchy.js
++++ b/public/squish-crunchy.js
+@@ -10,24 +10,30 @@ export function createCrunchyFiller({ root, solver }) {
+     sample = new Float64Array(3),
+     geometry = new T.SphereGeometry(1, 12, 8),
+     material = new T.MeshPhysicalMaterial({
+-      color: 0xffd9f4,
++      color: 0xffffff,
+       roughness: 0.18,
+       metalness: 0.12,
+       clearcoat: 1,
+-      vertexColors: false,
++      emissive: 0x642d8b,
++      emissiveIntensity: 0.12,
+     }),
+     mesh = new T.InstancedMesh(geometry, material, count * 8),
+     dummy = new T.Object3D();
+   mesh.name = "Crunchy filler · 12 physical clusters / 96 beads";
+   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+   mesh.castShadow = true;
++  const beadColors = [0xb64dff, 0xee7dd6, 0x9777ff, 0x82d7f6, 0xe9a7ff];
++  for (let i = 0; i < count * 8; i++)
++    mesh.setColorAt(i, new T.Color(beadColors[(i * 7 + Math.floor(i / 8)) % beadColors.length]));
+   root.add(mesh);
+   const [sx, sy, sz] = solver.size;
+   for (let i = 0; i < count; i++) {
+     const angle = i * 2.399963,
+       radius = 0.42 + Math.sqrt((i % 5) / 5) * sx * 0.24;
+     rest[i * 3] = Math.cos(angle) * radius;
+-    rest[i * 3 + 1] = 0.5 + ((i % 3) / 3) * sy * 0.46;
++    // Fill the upper crown too: beads kept below half height cannot show
++    // displacement around a paw standing on the actual ~3.3 m surface.
++    rest[i * 3 + 1] = 0.85 + ((i % 3) / 2) * sy * 0.35;
+     rest[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
+   }
+   let revision = -1,
+@@ -46,7 +52,7 @@ export function createCrunchyFiller({ root, solver }) {
+           p[i * 3 + 1] + ((b % 3) - 1) * 0.11,
+           p[i * 3 + 2] + Math.sin(a) * r,
+         );
+-        dummy.scale.setScalar(0.065 + (b % 3) * 0.018);
++        dummy.scale.setScalar(0.085 + (b % 3) * 0.022);
+         dummy.updateMatrix();
+         mesh.setMatrixAt(i * 8 + b, dummy.matrix);
+       }
+@@ -82,8 +88,8 @@ export function createCrunchyFiller({ root, solver }) {
+             d = Math.hypot(dx, dy, dz),
+             w = Math.max(0, 1 - d / (c.radius * 1.8)),
+             planar = Math.hypot(dx, dz) || 1;
+-          target[q] += (dx / planar) * w * 0.3;
+-          target[q + 2] += (dz / planar) * w * 0.3;
++          target[q] += (dx / planar) * w * 0.5;
++          target[q + 2] += (dz / planar) * w * 0.5;
+         }
+       }
+     accumulator += Math.min(0.1, Math.max(0, dt));
+@@ -92,7 +98,9 @@ export function createCrunchyFiller({ root, solver }) {
+       accumulator -= 1 / 60;
+       energy = 0;
+       for (let i = 0; i < p.length; i++) {
+-        v[i] = (v[i] + ((target[i] - p[i]) * 65) / 60) * Math.exp(-9 / 60);
++        // Heavy bead packs keep moving after the paw lifts; the previous
++        // fast spring snapped them back before the player could read refill.
++        v[i] = (v[i] + ((target[i] - p[i]) * 4) / 60) * Math.exp(-1.8 / 60);
+         p[i] += v[i] / 60;
+         energy += v[i] * v[i];
+       }
+diff --git a/public/squish-dynamic-material.js b/public/squish-dynamic-material.js
+index 2d91d78..e1bc21e 100644
+--- a/public/squish-dynamic-material.js
++++ b/public/squish-dynamic-material.js
+@@ -39,11 +39,15 @@ const profile = (id, values) =>
+ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+   jelly: profile("jelly", {
+     materialClass: "elastic-solid",
+-    effectiveStiffness: 60,
++    effectiveStiffness: 25,
++    contactRadius: 0.9,
++    maximumCompression: 0.45,
++    maximumImmersion: 0.45,
+     reboundStrength: 0.68,
+     shapeRecoverySpeed: 5,
+   }),
+   foam: profile("foam", {
++    contactRadius: 0.9,
+     compliance: 0.008,
+     damping: 24,
+     materialClass: "retarded-compressible-solid",
+@@ -59,6 +63,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     volumePreservation: 0.55,
+   }),
+   cloud: profile("cloud", {
++    contactRadius: 0.9,
+     compliance: 0.006,
+     damping: 24,
+     materialClass: "retarded-compressible-solid",
+@@ -74,6 +79,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     volumePreservation: 0.55,
+   }),
+   butter: profile("butter", {
++    contactRadius: 0.9,
+     compliance: 0.0018,
+     damping: 12,
+     materialClass: "elastoplastic-solid",
+@@ -92,6 +98,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     volumePreservation: 0.94,
+   }),
+   crunchy: profile("crunchy", {
++    contactRadius: 1.15,
+     compliance: 0.0004,
+     damping: 10,
+     materialClass: "granular-filled-solid",
+@@ -105,10 +112,12 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     viscosity: 2400,
+     maximumCompression: 0.28,
+     maximumImmersion: 0.28,
+-    shapeRecoverySpeed: 1.6,
++    // The granular fill settles back over seconds after pressure is removed.
++    shapeRecoverySpeed: 0.55,
+     volumePreservation: 0.94,
+   }),
+   "slime-soft": profile("slime-soft", {
++    contactRadius: 0.8,
+     compliance: 0.004,
+     damping: 15,
+     materialClass: "viscoplastic-solid",
+@@ -126,6 +135,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     reboundStrength: 0.02,
+   }),
+   "slime-gooey": profile("slime-gooey", {
++    contactRadius: 0.9,
+     compliance: 0.004,
+     damping: 15,
+     materialClass: "viscoplastic-solid",
+@@ -143,6 +153,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     reboundStrength: 0.01,
+   }),
+   "slime-ultra": profile("slime-ultra", {
++    contactRadius: 1,
+     compliance: 0.004,
+     damping: 15,
+     materialClass: "viscous-immersion",
+diff --git a/public/squish-foam.js b/public/squish-foam.js
+index 04dc287..b45ad4e 100644
+--- a/public/squish-foam.js
++++ b/public/squish-foam.js
+@@ -60,9 +60,11 @@ export class FoamImprints {
+         sin = Math.sin(angle),
+         cx = c.point[0],
+         cz = c.point[2],
+-        strength =
+-          clamp((c.pressureDepth ?? -c.displacement[1]) * 0.7, 0, 0.24) *
+-          clamp(c.force / 65, 0.25, 1),
++        strength = c.physicalLoad
++          ? clamp((c.pressureDepth ?? -c.displacement[1]) * 0.9, 0, 0.27) *
++            clamp(c.force / 20, 0, 1)
++          : clamp((c.pressureDepth ?? -c.displacement[1]) * 0.7, 0, 0.24) *
++            clamp(c.force / 65, 0.25, 1),
+         xmin = clamp(
+           Math.floor(((cx - r * 1.45 + sx / 2) / sx) * (n - 1)),
+           0,
+diff --git a/public/squish-materials.js b/public/squish-materials.js
+index 054a92c..517a5d8 100644
+--- a/public/squish-materials.js
++++ b/public/squish-materials.js
+@@ -30,6 +30,7 @@ export const SQUISH_MATERIALS = Object.freeze({
+   jelly: material("jelly", {
+     elasticity: 5,
+     compliance: 0.02,
++    maximumDeformation: 1.8,
+     damping: 1.5,
+     recoverySpeed: 5,
+     restitution: 0.68,
+diff --git a/public/squish-model.js b/public/squish-model.js
+index 1b67910..2167aa6 100644
+--- a/public/squish-model.js
++++ b/public/squish-model.js
+@@ -45,7 +45,7 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
+         type === "jelly"
+           ? 0.6
+           : ["slime", "crunchy"].includes(type)
+-            ? 0.68
++            ? type === "crunchy" ? 0.5 : 0.68
+             : 1,
+       depthWrite: type !== "jelly",
+     });
+@@ -154,8 +154,8 @@ export function createSquishToy({
+       ? new T.BoxGeometry(size[0], size[1], size[2], 64, 10, 64)
+       : new T.SphereGeometry(
+           1,
+-          ["jelly", "slime"].includes(material) ? 96 : 48,
+-          ["jelly", "slime"].includes(material) ? 64 : 32,
++          ["jelly", "slime", "foam"].includes(material) ? 96 : 48,
++          ["jelly", "slime", "foam"].includes(material) ? 64 : 32,
+         );
+   if (pad) {
+     const a = body.attributes.position,
+@@ -180,6 +180,12 @@ export function createSquishToy({
+     squishSurfaceMaterial(material, { opticalThickness: size[2] * 0.98 }),
+     "Soft cat body · volumetric cage skin",
+   );
++  if (material === "foam" && !pad) {
++    const color = new Float32Array(body.attributes.position.count * 3);
++    color.fill(1);
++    body.setAttribute("color", new T.BufferAttribute(color, 3));
++    meshes[0].material.vertexColors = true;
++  }
+   if (material === "jelly") meshes[0].renderOrder = 12;
+   if (!pad) {
+     const earGeos = [];
+@@ -432,7 +438,10 @@ export function createSquishToy({
+       },
+     });
+   }
+-  const foam = pad ? new FoamImprints(size) : null,
++  // The cat-shaped Memory Foam exhibit needs the same persistent, local paw
++  // relief as the flat pads; the volumetric cage alone blurs four paws into
++  // one broad dent. A smaller bounded field matches the cat head mesh density.
++  const foam = material === "foam" ? new FoamImprints(size, pad ? 65 : 49) : null,
+     crunchy =
+       material === "crunchy" ? createCrunchyFiller({ root, solver }) : null;
+   if (crunchy) effects.push(crunchy);
+@@ -458,7 +467,8 @@ export function createSquishToy({
+           a = g.attributes.position,
+           base = sources[n],
+           sourceNormal = normalSources[n],
+-          normal = g.attributes.normal;
++          normal = g.attributes.normal,
++          imprintColor = foam && !pad && n === 0 ? g.attributes.color : null;
+         for (let j = 0; j < base.length; j += 3) {
+           if (sourceNormal) {
+             solver.sampleWithNormal(base[j], base[j + 1], base[j + 2],
+@@ -468,19 +478,32 @@ export function createSquishToy({
+             normal.array[j + 2] = scratch[5];
+           } else solver.sample(base[j], base[j + 1], base[j + 2], scratch);
+           a.array[j] = scratch[0];
+-          const topBlend = pad
++          const topBlend = foam
+             ? T.MathUtils.smoothstep(base[j + 1], size[1] * 0.45, size[1] * 0.9)
+             : 0;
+           // Fine foam relief resolves the remaining contact compression, never
+           // adds the same pressure a second time on top of the volume cage.
+-          const fineDepth = foam
++          const fineDepth = foam && topBlend > 0
+             ? foam.sample(base[j], base[j + 2]) * topBlend
+             : 0;
++          if (imprintColor) {
++            const shade = Math.min(0.22, fineDepth * 0.82);
++            imprintColor.array[j] = 1 - shade;
++            imprintColor.array[j + 1] = 1 - shade;
++            imprintColor.array[j + 2] = 1 - shade;
++          }
+           const coarseDepth = Math.max(0, base[j + 1] - scratch[1]);
+-          a.array[j + 1] = scratch[1] - Math.max(0, fineDepth - coarseDepth);
++          // A cat-shaped foam head needs a separate sub-cell toe print on the
++          // actual rendered/picked triangle. The coarse cage controls its
++          // overall volume; this 0.27 m bounded field resolves the small paw
++          // texture that the seven-node cage cannot represent.
++          a.array[j + 1] = foam && !pad
++            ? Math.max(0.01, scratch[1] - fineDepth)
++            : scratch[1] - Math.max(0, fineDepth - coarseDepth);
+           a.array[j + 2] = scratch[2];
+         }
+         a.needsUpdate = true;
++        if (imprintColor) imprintColor.needsUpdate = true;
+         if (sourceNormal) normal.needsUpdate = true;
+         else g.computeVertexNormals();
+         g.computeBoundingSphere();
+diff --git a/public/squish-soft-body.js b/public/squish-soft-body.js
+index a121c9e..0e4319a 100644
+--- a/public/squish-soft-body.js
++++ b/public/squish-soft-body.js
+@@ -364,7 +364,15 @@ export class SquishSoftBody {
+         -load.limit,
+         load.limit * 0.15,
+       );
+-      c.displacement[1] = -load.elastic + state.impactOffset;
++      // A standing paw applies its full Newton load immediately, while the
++      // elastic shape needs a short finite response time. Otherwise Jelly can
++      // drop half a metre in the first 60 Hz step, outrunning the native paw
++      // support correction. A real landing impulse takes the separate fast
++      // path and is never delayed by this static-contact rise.
++      const staticRise = state.impactEvents > 0
++        ? 1
++        : 1 - Math.exp(-state.contactDuration / 0.12);
++      c.displacement[1] = -load.elastic * staticRise + state.impactOffset;
+       // Broad contact growth reflects compression; the small geometric paw
+       // area used for pressure/buoyancy stays distinct from cage resolution.
+       c.effectiveRadius =
+@@ -380,9 +388,14 @@ export class SquishSoftBody {
+       for (const c of this.contacts.values()) {
+         if (!c.physicalLoad || c.torn) continue;
+         const r = c.effectiveRadius || c.radius;
++        // A rendered cat-head surface lies between coarse cage layers. Paw
++        // pressure must reach the support nodes above and below that surface;
++        // using a spherical 3D kernel left all four native paws between nodes
++        // and produced only centimetres of visible dent despite 83 N load.
++        const vertical = c.physicalLoad ? 0.35 : 1;
+         const r2 =
+           ((o[j] - c.point[0]) ** 2 +
+-            (o[j + 1] - c.point[1]) ** 2 +
++            ((o[j + 1] - c.point[1]) * vertical) ** 2 +
+             (o[j + 2] - c.point[2]) ** 2) /
+           (r * r);
+         if (r2 >= 4) continue;
+@@ -619,8 +632,9 @@ export class SquishSoftBody {
+             const dx = o[j] - c.point[0],
+               dy = o[j + 1] - c.point[1],
+               dz = o[j + 2] - c.point[2],
++              vertical = c.physicalLoad ? 0.35 : 1,
+               r2 =
+-                (dx * dx + dy * dy + dz * dz) /
++                (dx * dx + (dy * vertical) ** 2 + dz * dz) /
+                 (c.effectiveRadius || c.radius) ** 2;
+             if (r2 >= 4) continue;
+             const influence =
+diff --git a/public/squish-test-scene.js b/public/squish-test-scene.js
+index 27abf19..797a71d 100644
+--- a/public/squish-test-scene.js
++++ b/public/squish-test-scene.js
+@@ -16,10 +16,11 @@ export const SQUISH_TEST_STATES = Object.freeze({
+   slime: ["REST", "STRETCH", "TWIST / STRANDS", "MERGE / RELAX"],
+   butter: ["INTACT", "STRONG COMPRESSION", "CRACKS", "LOCAL FRACTURE"],
+   cloud: ["FLUFFY REST", "SOFT SINK", "WIDE COMPRESSION", "SLOW RECOVERY"],
++  crunchy: ["FILLED REST", "PAW PRESS", "BEAD SHIFT", "GRADUAL REFILL"],
+ });
+ // Developer-only diagnostic bench, explicitly requested by V19. It never
+ // replaces a live toy/native actor, never mutates game saves or zone anchors.
+-// Five real solver models and ONE original-factory native rig, fixed seed/step.
++// Six real solver models and ONE original-factory native rig, fixed seed/step.
+ export function createSquishTestScene({
+   parent,
+   container,
+@@ -44,7 +45,7 @@ export function createSquishTestScene({
+     return toy;
+   });
+   // Developer-only supports terminate at each actual rendered rest bottom.
+-  // These five instances never attach to production toys or sector anchors.
++  // These six instances never attach to production toys or sector anchors.
+   const plinthGeometry = new T.CylinderGeometry(3.4, 3.55, 1, 48),
+     plinthMaterial = new T.MeshStandardMaterial({
+       color: 0xf6eadc,
+@@ -53,7 +54,7 @@ export function createSquishTestScene({
+     }),
+     plinths = new T.InstancedMesh(plinthGeometry, plinthMaterial, toys.length),
+     plinthMatrix = new T.Matrix4();
+-  plinths.name = "Developer bench · five floor-supported plinths";
++  plinths.name = "Developer bench · six floor-supported plinths";
+   plinths.castShadow = plinths.receiveShadow = true;
+   for (let i = 0; i < toys.length; i++) {
+     const toy = toys[i],
+@@ -72,6 +73,16 @@ export function createSquishTestScene({
+   }
+   plinths.instanceMatrix.needsUpdate = true;
+   root.add(plinths);
++  const debugGeometry = new T.SphereGeometry(0.045, 6, 4),
++    debugNodeMaterial = new T.MeshBasicMaterial({ color: 0x36eaf5, depthTest: false }),
++    debugContactMaterial = new T.MeshBasicMaterial({ color: 0xffc239, depthTest: false }),
++    debugNodes = new T.InstancedMesh(debugGeometry, debugNodeMaterial, 1000),
++    debugContacts = new T.InstancedMesh(debugGeometry, debugContactMaterial, 16),
++    debugDummy = new T.Object3D();
++  debugNodes.count = debugContacts.count = 0;
++  debugNodes.frustumCulled = debugContacts.frustumCulled = false;
++  debugNodes.renderOrder = debugContacts.renderOrder = 100;
++  root.add(debugNodes, debugContacts);
+   function refreshNativeWorld() {
+     // updateWorldMatrix alone skips SkinnedMesh.updateMatrixWorld's attached
+     // bindMatrixInverse refresh. CPU picking must match the next native draw.
+@@ -92,11 +103,37 @@ export function createSquishTestScene({
+   label.textContent = "V19 · тест фізики (тимчасовий стенд)";
+   panel.append(label);
+   let selected = "foam",
++    cameraPreset = "full",
+     time = 0,
+     accumulator = 0,
+     playing = false,
+     steps = 0,
+     temporal = null;
++  let cameraView = null;
++  function updateDebug() {
++    debugNodes.count = debugContacts.count = 0;
++    if (cameraPreset !== "debug") return;
++    const toy = selectedToy(),
++      solver = toy.userData.solver,
++      x = toy.position.x;
++    for (let i = 0; i < solver.count; i++) {
++      debugDummy.position.set(x + solver.position[i * 3],
++        solver.position[i * 3 + 1], solver.position[i * 3 + 2]);
++      debugDummy.scale.setScalar(1);
++      debugDummy.updateMatrix();
++      debugNodes.setMatrixAt(i, debugDummy.matrix);
++    }
++    debugNodes.count = solver.count;
++    debugNodes.instanceMatrix.needsUpdate = true;
++    for (const contact of solver.contacts.values()) {
++      if (debugContacts.count >= 16) break;
++      debugDummy.position.set(x + contact.point[0], contact.point[1], contact.point[2]);
++      debugDummy.scale.setScalar(2.5);
++      debugDummy.updateMatrix();
++      debugContacts.setMatrixAt(debugContacts.count++, debugDummy.matrix);
++    }
++    debugContacts.instanceMatrix.needsUpdate = true;
++  }
+   const button = (text, action, key) => {
+     const b = document.createElement("button");
+     b.textContent = text;
+@@ -107,6 +144,8 @@ export function createSquishTestScene({
+   };
+   for (const id of Object.keys(SQUISH_TEST_STATES))
+     button(id, () => select(id), id);
++  for (const name of ["front", "side", "top", "close", "full", "debug"])
++    button(name, () => setCameraPreset(name), "camera-" + name);
+   button("▶ / Ⅱ", () => (playing = !playing), "play");
+   button("↺", () => reset(), "reset");
+   const status = document.createElement("span");
+@@ -115,14 +154,36 @@ export function createSquishTestScene({
+   function selectedToy() {
+     return toys.find((t) => t.userData.material === selected);
+   }
++  function isolateSelectedToy() {
++    const index = toys.findIndex((t) => t.userData.material === selected);
++    toys.forEach((toy, i) => { toy.visible = i === index; });
++  }
+   function focus() {
++    isolateSelectedToy();
+     const p = selectedToy().getWorldPosition(new T.Vector3());
+-    onCamera({
+-      eye: [p.x + 6, p.y + 5.8, p.z + 9],
+-      target: [p.x, p.y + 2.4, p.z],
+-      fov: 48,
++    const position = [p.x, p.y, p.z];
++    const view = {
++      front: { eye: [0, 6.2, 10], target: [0, 2.4, 0], fov: 42 },
++      side: { eye: [10, 5.2, 0], target: [0, 2.4, 0], fov: 42 },
++      top: { eye: [0, 15, 0.01], target: [0, 2.4, 0], fov: 43 },
++      close: { eye: [3.3, 5.8, 5.4], target: [0, 3.1, 0], fov: 39 },
++      full: { eye: [6, 5.8, 9], target: [0, 2.4, 0], fov: 48 },
++      debug: { eye: [7, 7.5, 9], target: [0, 2.4, 0], fov: 48 },
++    }[cameraPreset];
++    cameraView = {
++      eye: view.eye.map((v, i) => v + position[i]),
++      target: view.target.map((v, i) => v + position[i]),
++      fov: view.fov,
+       far: 20000,
+-    });
++    };
++    onCamera(cameraView);
++  }
++  function setCameraPreset(name) {
++    if (!["front", "side", "top", "close", "full", "debug"].includes(name)) return false;
++    cameraPreset = name;
++    focus();
++    updateDebug();
++    return true;
+   }
+   function reset() {
+     temporal = null;
+@@ -139,6 +200,7 @@ export function createSquishTestScene({
+     reset();
+     selected = material;
+     focus();
++    updateDebug();
+     return true;
+   }
+   // Optional deterministic V22 audit mode: a static original-factory native
+@@ -189,6 +251,7 @@ export function createSquishTestScene({
+     steps++;
+     temporalPose();
+     contacts.flush(1 / 60, toys);
++    updateDebug();
+     status.textContent = `${selected}: V22 ${temporal.loading ? "STATIC NATIVE LOAD" : "RELEASE / RECOVERY"} · ${time.toFixed(2)}s`;
+   }
+   function startTemporal(material) {
+@@ -198,6 +261,7 @@ export function createSquishTestScene({
+     // Register actual original skinned paw contacts at t=0, without advancing
+     // a fixed step. The first captured frame is the true undeformed cage.
+     contacts.flush(0, toys);
++    updateDebug();
+     return true;
+   }
+   function releaseTemporal() {
+@@ -305,6 +369,7 @@ export function createSquishTestScene({
+         acting,
+       );
+     contacts.flush(1 / 60, toys);
++    updateDebug();
+   }
+   reset();
+   return {
+@@ -315,6 +380,10 @@ export function createSquishTestScene({
+     select,
+     reset,
+     focus,
++    setCameraPreset,
++    get cameraView() {
++      return cameraView && { eye: [...cameraView.eye], target: [...cameraView.target], fov: cameraView.fov };
++    },
+     startTemporal,
+     releaseTemporal,
+     setPlaying(value) {
+@@ -362,6 +431,9 @@ export function createSquishTestScene({
+       for (const toy of toys) toy.userData.dispose();
+       plinthGeometry.dispose();
+       plinthMaterial.dispose();
++      debugGeometry.dispose();
++      debugNodeMaterial.dispose();
++      debugContactMaterial.dispose();
+       root.removeFromParent();
+       panel.remove();
+     },
+diff --git a/public/zoo-model-manifest.js b/public/zoo-model-manifest.js
+index 4916af3..cc58d43 100644
+--- a/public/zoo-model-manifest.js
++++ b/public/zoo-model-manifest.js
+@@ -1,6 +1,6 @@
+ // Exact authoring output; fetched only when the zoo is selected.
+ export const ZOO_MODELS={
+-  "elephant": "./models/zoo/elephant-aabb9c6f828dc85e.bin",
++  "elephant": "./models/zoo/elephant-2b4dea9b8221667c.bin",
+   "axolotl": "./models/zoo/axolotl-c2262a989f8b2113.bin",
+   "otter": "./models/zoo/otter-c96ca902a235f593.bin",
+   "polar": "./models/zoo/polar-35301efaef99904d.bin",
+diff --git a/scripts/audit-squish-bench.mjs b/scripts/audit-squish-bench.mjs
+index c846843..c8b8e3c 100644
+--- a/scripts/audit-squish-bench.mjs
++++ b/scripts/audit-squish-bench.mjs
+@@ -46,6 +46,14 @@ export async function auditSquishBench({
+           (t) => t.userData.material === bench.diagnostics.selected,
+         ),
+         u = toy.userData;
++      bench.setCameraPreset("front");
++      const view = bench.cameraView;
++      q.look.fromArray(view.target);
++      q.camera.position.fromArray(view.eye);
++      q.camera.fov = view.fov;
++      q.camera.updateProjectionMatrix();
++      q.camera.lookAt(q.look);
++      q.camera.updateMatrixWorld();
+       const start = performance.now();
+       q.drawFrame();
+       q.renderer.getContext().finish();
+@@ -93,6 +101,7 @@ export async function auditSquishBench({
+     slime: [0, 2.7, 4.7, 9],
+     butter: [0, 2, 3.5, 4.9],
+     cloud: [0, 2.7, 4.7, 9],
++    crunchy: [0, 2, 4.8, 9],
+   };
+   const labels = {
+     foam: ["NORMAL", "PAW PRESS", "DEEP COMPRESSION", "SLOW RECOVERY"],
+@@ -100,6 +109,7 @@ export async function auditSquishBench({
+     slime: ["REST", "STRETCH", "TWIST / STRANDS", "MERGE / RELAX"],
+     butter: ["INTACT", "STRONG COMPRESSION", "CRACKS", "LOCAL FRACTURE"],
+     cloud: ["FLUFFY REST", "SOFT SINK", "WIDE COMPRESSION", "SLOW RECOVERY"],
++    crunchy: ["FILLED REST", "PAW PRESS", "BEAD SHIFT", "GRADUAL REFILL"],
+   };
+   const frames = [];
+   for (const material of process.env.CHICHI_SQUISH_MATERIALS?.split(",") ||
+diff --git a/scripts/audit-squish-temporal.mjs b/scripts/audit-squish-temporal.mjs
+index 72ed2bb..c8f5ae1 100644
+--- a/scripts/audit-squish-temporal.mjs
++++ b/scripts/audit-squish-temporal.mjs
+@@ -67,7 +67,8 @@ export async function auditSquishTemporal({
+     "cloud",
+   ];
+   const times = [0, 0.2, 0.5, 1, 2, 4, 6, 10],
+-    all = [];
++    all = [],
++    cameraSet = process.env.CHICHI_SQUISH_CAMERA_SET?.split(",").filter(Boolean) || [];
+   const advance = async (frames) => {
+     // Bounded actual fixed steps. Rendering pauses do not fabricate physics time.
+     while (frames > 0) {
+@@ -124,10 +125,25 @@ export async function auditSquishTemporal({
+         after.push(code);
+       }
+       const point = toy.getWorldPosition(new T.Vector3());
++      const filler = toy.userData.crunchy;
++      let fillerMaxDisplacement = 0;
++      if (filler) for (let i = 0; i < filler.positions.length; i += 3)
++        fillerMaxDisplacement = Math.max(fillerMaxDisplacement, Math.hypot(
++          filler.positions[i] - filler.rest[i],
++          filler.positions[i + 1] - filler.rest[i + 1],
++          filler.positions[i + 2] - filler.rest[i + 2],
++        ));
+       return {
+         raw,
+         bench: b.diagnostics,
+         measure,
++        effects: {
++          foam: toy.userData.foam?.diagnostics || null,
++          butter: toy.userData.butter?.diagnostics || null,
++          slime: toy.userData.filaments?.diagnostics || null,
++          crunchy: toy.userData.crunchy?.diagnostics || null,
++          fillerMaxDisplacement,
++        },
+         nativeSignature: q.v22NativeSignature(),
+         nativeBounds: {
+           min: catMin.toArray(),
+@@ -167,6 +183,38 @@ export async function auditSquishTemporal({
+       JSON.stringify(frame, null, 2),
+     );
+     all.push(frame);
++    if (cameraSet.length && ((phase === "load" && [0, 2, 10].includes(time)) ||
++        (phase === "release" && time === 2))) {
++      const beforeSteps = frame.bench.steps;
++      for (const preset of cameraSet) {
++        const shot = await page.evaluate((camera) => {
++          const q = __lagoonQA, b = q.warehouse().testScene;
++          if (!b.setCameraPreset(camera)) throw Error("unknown fixed camera " + camera);
++          const view = b.cameraView;
++          q.look.fromArray(view.target);
++          q.camera.position.fromArray(view.eye);
++          q.camera.fov = view.fov;
++          q.camera.updateProjectionMatrix();
++          q.camera.lookAt(q.look);
++          q.camera.updateMatrixWorld();
++          q.drawFrame();
++          return { raw: q.renderer.domElement.toDataURL("image/png").split(",")[1],
++            steps: b.diagnostics.steps, eye: q.camera.position.toArray(),
++            target: q.look.toArray(), camera };
++        }, preset);
++        assert.equal(shot.steps, beforeSteps, "camera review never advances physical time");
++        const shotName = `${name}-${preset}`;
++        await writeFile(join(review, shotName + ".png"), Buffer.from(shot.raw, "base64"));
++        delete shot.raw;
++        await writeFile(join(review, shotName + ".json"), JSON.stringify(shot, null, 2));
++      }
++      await page.evaluate(() => {
++        const q = __lagoonQA;
++        q.warehouse().testScene.setCameraPreset("full");
++        q.manualStepping = true;
++        try { q.step((q.testNow += 100)); } finally { q.manualStepping = false; }
++      });
++    }
+     assert.equal(frame.contextLost, false, material + " context remains live");
+     assert.deepEqual(
+       frame.glErrors,
+diff --git a/test/squish-detail.test.mjs b/test/squish-detail.test.mjs
+index 49ac212..22c696c 100644
+--- a/test/squish-detail.test.mjs
++++ b/test/squish-detail.test.mjs
+@@ -90,3 +90,33 @@ test("foam imprint changes actual CPU picked mesh and reset restores it", () =>
+   assert.deepEqual(pos.array, toy.userData.sources[0]);
+   toy.userData.dispose();
+ });
++test("cat-shaped Memory Foam leaves a picked paw depression after the cat steps away", () => {
++  const toy = createSquishToy({ material: "foam", shape: "cat" }),
++    solver = toy.userData.solver,
++    rest = toy.userData.surface(0, 0);
++  solver.setContact("native:paw", {
++    kind: "paw", point: [0, rest, 0], normal: [0, 1, 0],
++    radius: 0.9, force: 21, physicalLoad: true,
++    contactArea: 0.035, effectiveMass: 2.125,
++  });
++  for (let i = 0; i < 600; i++) {
++    solver.step(1 / 60);
++    toy.userData.update(1 / 60);
++  }
++  solver.release("native:paw");
++  for (let i = 0; i < 120; i++) {
++    solver.step(1 / 60);
++    toy.userData.update(1 / 60);
++  }
++  const picked = toy.userData.surface(0, 0),
++    cage = solver.sample(0, rest, 0)[1],
++    imprintColor = toy.userData.meshes[0].geometry.attributes.color;
++  assert(rest - picked > 0.2, "the released head visibly retains the print");
++  assert(cage - picked > 0.08, "fine paw relief survives beyond coarse cage motion");
++  assert(imprintColor.array.some((value) => value < 0.95),
++    "depressed triangles have readable material shading");
++  toy.userData.reset();
++  assert(imprintColor.array.every((value) => value === 1),
++    "the appearance recovers with the underlying physical imprint");
++  toy.userData.dispose();
++});
+diff --git a/test/squish-dynamic-material.test.mjs b/test/squish-dynamic-material.test.mjs
+index bc4e2c5..2996923 100644
+--- a/test/squish-dynamic-material.test.mjs
++++ b/test/squish-dynamic-material.test.mjs
+@@ -69,6 +69,8 @@ test("all six materials have measured ten-second local load and release laws", (
+     Math.abs(curves.jelly.at(-1).depth - curves.jelly[4].depth) < 0.005,
+     "jelly reaches static equilibrium",
+   );
++  assert(curves.jelly[0].depth < 0.15,
++    "a planted native paw does not collapse Jelly in the first fixed step");
+   for (const material of ["foam", "cloud", "butter", "slime"])
+     assert(
+       curves[material].at(-1).depth - curves[material][4].depth > 0.15,
+diff --git a/test/squish-test-scene.test.mjs b/test/squish-test-scene.test.mjs
+index f87299c..31ca3b3 100644
+--- a/test/squish-test-scene.test.mjs
++++ b/test/squish-test-scene.test.mjs
+@@ -11,7 +11,25 @@ const doc = {
+     return { style: {}, dataset: {}, append() {}, remove() {} };
+   },
+ };
+-test("developer bench keeps five real cat-head materials, deterministic states, original native rig and exact reset", () => {
++test("developer-only fixed cameras preserve their framing and show physical nodes only in debug", () => {
++  const parent = new T.Group(), views = [];
++  const bench = createSquishTestScene({ parent,
++    container: { ownerDocument: doc, append() {} }, environment: null,
++    onCamera(view) { views.push(view); } });
++  try {
++    assert(bench.select("crunchy"));
++    for (const name of ["front", "side", "top", "close", "full", "debug"])
++      assert(bench.setCameraPreset(name));
++    assert.equal(bench.setCameraPreset("invalid"), false);
++    assert.equal(new Set(views.slice(-6).map(v => JSON.stringify(v.eye))).size, 6);
++    const nodes = bench.root.children.find(o => o.isInstancedMesh && o.material.color.getHex() === 0x36eaf5);
++    assert.equal(nodes.count, bench.toys.find(t => t.userData.material === "crunchy").userData.solver.count);
++    assert(bench.setCameraPreset("full"));
++    assert.equal(nodes.count, 0);
++  } finally { bench.dispose(); }
++  assert.equal(parent.children.length, 0);
++});
++test("developer bench keeps six real cat-head materials, deterministic states, original native rig and exact reset", () => {
+   const parent = new T.Group();
+   parent.position.set(3000, -450, 1200);
+   const bench = createSquishTestScene({
+@@ -20,7 +38,7 @@ test("developer bench keeps five real cat-head materials, deterministic states,
+     environment: null,
+     onCamera() {},
+   });
+-  assert.equal(bench.toys.length, 5);
++  assert.equal(bench.toys.length, 6);
+   const source =
+     bench.actor.userData.body.geometry.attributes.position.array.slice();
+   try {
+@@ -180,14 +198,14 @@ test("temporal release refreshes native attached skin bindings before CPU querie
+       "actual feet reach authored Warehouse floor",
+     );
+     const plinth = bench.root.children.find(
+-      (o) => o.name === "Developer bench · five floor-supported plinths",
++      (o) => o.name === "Developer bench · six floor-supported plinths",
+     );
+     assert(plinth?.isInstancedMesh);
+-    assert.equal(plinth.count, 5);
++    assert.equal(plinth.count, 6);
+     const matrix = new T.Matrix4(),
+       centre = new T.Vector3(),
+       scale = new T.Vector3();
+-    for (let i = 0; i < 5; i++) {
++    for (let i = 0; i < 6; i++) {
+       plinth.getMatrixAt(i, matrix);
+       centre.setFromMatrixPosition(matrix);
+       scale.setFromMatrixScale(matrix);

@@ -1,0 +1,8 @@
+{
+  "sha256": "13c55202c183135eeabbaca884c1814e243f6a7b07db9aa51e7b0d97d5f0af0a",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "c76bbd9c857d57d1c46b14ba8e3cb65f4f5274c7",
+  "dirty": " M public/squish-slime.js\n M public/squish-test-scene.js\n M test/squish-advanced.test.mjs\n M test/squish-native-adhesion.test.mjs\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

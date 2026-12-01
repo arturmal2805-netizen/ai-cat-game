@@ -1,0 +1,72 @@
+{
+  "status": "PASS: four Butter action phases in original-cat browser bench; zero page/HTTP errors",
+  "sourceHead": "f94150361dc35e641b9916377c11fd416852e528",
+  "sourceDirty": false,
+  "bundleSha256": "58576398a40af0d83e9d6e6ed8063ef0ae4390f3c8c8a85d0b51f075da540c93",
+  "viewport": "1200x750 DPR1; image 1162x630",
+  "browser": "Chromium software WebGL; opt-in review bench",
+  "comparison": {
+    "baseline": "../v23-six-material-native/butter-action-2.png",
+    "crownCrop": [
+      490,
+      250,
+      700,
+      330
+    ],
+    "changedPixelsGt12Pct": 5.976,
+    "backgroundCrop": [
+      0,
+      0,
+      300,
+      250
+    ],
+    "backgroundChangedPixelsGt12Pct": 0.0,
+    "meaning": "same camera and action phase; measures local change, not reference similarity"
+  },
+  "files": {
+    "bench-butter-0.json": {
+      "bytes": 12820,
+      "sha256": "42f6b9d5e89c698a8c70a020715f819b870ab59f2fae40b3fe5ae0055b98901f"
+    },
+    "bench-butter-0.png": {
+      "bytes": 202139,
+      "sha256": "625d552b729047646fe080ad1319e2371288b648b7a31edf3d37bf11ed6b4544"
+    },
+    "bench-butter-1.json": {
+      "bytes": 28520,
+      "sha256": "b520ec39f7ea65f6c9b4b514ba00662fecef46494a6836a053de7fe251659391"
+    },
+    "bench-butter-1.png": {
+      "bytes": 233322,
+      "sha256": "836d58fb8b6b379616767aeab4a46b30f76949375d09c85aa58b9cda4ed170c7"
+    },
+    "bench-butter-2.json": {
+      "bytes": 24924,
+      "sha256": "28c4f240523d6767c74e9805bb76435c00ce53e2762248bfd342cdd81b06bacb"
+    },
+    "bench-butter-2.png": {
+      "bytes": 251186,
+      "sha256": "ba5381eb98acec04fe82b62b10e3a17dd7f3aa7f4b6bce59c4cdb6dc4785819c"
+    },
+    "bench-butter-3.json": {
+      "bytes": 28388,
+      "sha256": "31f97befbff34815f2945a3d12bdb229c7448ecb62e2e3a29b73dfd9bb44a709"
+    },
+    "bench-butter-3.png": {
+      "bytes": 260661,
+      "sha256": "e70afa500e50f2e99b0f985dcf44a24f5b146fa400bdfdab62cec2e28a459f93"
+    },
+    "bench-states-result.json": {
+      "bytes": 106750,
+      "sha256": "45f782d3d9e5833350aa18f31dc58dca876f15c26ac27a47fb6de5b1f0324410"
+    },
+    "qa-app.js.gz": {
+      "bytes": 1350910,
+      "sha256": "b6e526712f67556d713d7514607f2308739b1b3ada9508416d586100605baea7"
+    },
+    "qa-build.json": {
+      "bytes": 233,
+      "sha256": "034362727bd1cbf546cc573deac865b8305150a791f5349ab3fe1725ac60b5ee"
+    }
+  }
+}

@@ -11,7 +11,25 @@ const doc = {
     return { style: {}, dataset: {}, append() {}, remove() {} };
   },
 };
-test("developer bench keeps five real cat-head materials, deterministic states, original native rig and exact reset", () => {
+test("developer-only fixed cameras preserve their framing and show physical nodes only in debug", () => {
+  const parent = new T.Group(), views = [];
+  const bench = createSquishTestScene({ parent,
+    container: { ownerDocument: doc, append() {} }, environment: null,
+    onCamera(view) { views.push(view); } });
+  try {
+    assert(bench.select("crunchy"));
+    for (const name of ["front", "side", "top", "close", "full", "debug"])
+      assert(bench.setCameraPreset(name));
+    assert.equal(bench.setCameraPreset("invalid"), false);
+    assert.equal(new Set(views.slice(-6).map(v => JSON.stringify(v.eye))).size, 6);
+    const nodes = bench.root.children.find(o => o.isInstancedMesh && o.material.color.getHex() === 0x36eaf5);
+    assert.equal(nodes.count, bench.toys.find(t => t.userData.material === "crunchy").userData.solver.count);
+    assert(bench.setCameraPreset("full"));
+    assert.equal(nodes.count, 0);
+  } finally { bench.dispose(); }
+  assert.equal(parent.children.length, 0);
+});
+test("developer bench keeps six real cat-head materials, deterministic states, original native rig and exact reset", () => {
   const parent = new T.Group();
   parent.position.set(3000, -450, 1200);
   const bench = createSquishTestScene({
@@ -20,7 +38,7 @@ test("developer bench keeps five real cat-head materials, deterministic states, 
     environment: null,
     onCamera() {},
   });
-  assert.equal(bench.toys.length, 5);
+  assert.equal(bench.toys.length, 6);
   const source =
     bench.actor.userData.body.geometry.attributes.position.array.slice();
   try {
@@ -69,6 +87,29 @@ test("developer bench keeps five real cat-head materials, deterministic states, 
     bench.dispose();
   }
   assert.equal(parent.children.length, 0);
+});
+
+test("developer native Slime sequence shows original paw adhesion, thinning and release", () => {
+  const parent = new T.Group();
+  parent.position.set(3000, -450, 1200);
+  const bench = createSquishTestScene({
+    parent, container: { ownerDocument: doc, append() {} },
+    environment: null, onCamera() {},
+  });
+  try {
+    assert(bench.startNativeSlimePull());
+    bench.advanceFixed(60);
+    bench.advanceFixed(100);
+    const d = bench.diagnostics.nativeSlime;
+    assert(d.attachedFrames >= 4, `original paw attached for ${d.attachedFrames} frames`);
+    assert(d.peakLength > 0.42, JSON.stringify(d));
+    assert(d.tears > 0, JSON.stringify(d));
+    bench.advanceFixed(90);
+    const toy = bench.toys.find((t) => t.userData.material === "slime");
+    assert.equal(toy.userData.filaments.diagnostics.active, 0);
+    assert.equal(toy.userData.solver.diagnostics().faults, 0);
+    assert(toy.userData.solver.diagnostics().minTetRatio > 0);
+  } finally { bench.dispose(); }
 });
 
 test("V22 temporal bench uses persistent native static paws and leaves loaded shape independent of age scripts", () => {
@@ -180,14 +221,14 @@ test("temporal release refreshes native attached skin bindings before CPU querie
       "actual feet reach authored Warehouse floor",
     );
     const plinth = bench.root.children.find(
-      (o) => o.name === "Developer bench · five floor-supported plinths",
+      (o) => o.name === "Developer bench · six floor-supported plinths",
     );
     assert(plinth?.isInstancedMesh);
-    assert.equal(plinth.count, 5);
+    assert.equal(plinth.count, 6);
     const matrix = new T.Matrix4(),
       centre = new T.Vector3(),
       scale = new T.Vector3();
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       plinth.getMatrixAt(i, matrix);
       centre.setFromMatrixPosition(matrix);
       scale.setFromMatrixScale(matrix);

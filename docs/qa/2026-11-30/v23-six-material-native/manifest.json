@@ -1,0 +1,385 @@
+{
+  "stage": "V23.1 six-material native bench, static and four action states",
+  "sourceCommit": "209cf79dc9ec281421f613f54192088232dd3bed",
+  "sourceNotes": "Static harness started with base 0d1a5f5 and the precise source-HEAD.patch; action harness started at 209cf79. Both have identical QA app SHA. Subsequent Jelly wave work is a separate source and is not represented by these images.",
+  "qaBundleSha256": "ac619adffc1cefe5aac6482e4da74a96ae97fca60637cebbe161cc3704d25401",
+  "staticHarnessNode": "v24.22.1",
+  "actionHarnessNode": "v22.23.5",
+  "unitAndBuildNode": "v22.23.5",
+  "browser": "headless Chromium 156.0.8078.79 on Linux; physical Mac/iPhone GPU FPS unmeasured",
+  "staticViewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "actionViewport": {
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "scene": {
+    "biome": "autumn / Mosasaur Warehouse interior diagnostic bench",
+    "fixedStep": "1/60 s",
+    "standingLoadN": 83.385,
+    "seed": 4419,
+    "reviewHour": 12,
+    "terrainClock": 7,
+    "camera": "fixed front/top/debug; normal game camera unchanged"
+  },
+  "results": {
+    "static": "6 materials, 78 measured timepoints, 36 selected PNG; GL/HTTP errors 0, positive tet volumes",
+    "action": "6 materials × 4 states, 24 PNG; positive tet volumes, faults 0"
+  },
+  "skipped": [
+    "true pixel comparison: original reference JPG bytes unavailable",
+    "player hardware FPS repeat",
+    "full player sit/lie/second impact/multi-cat browser acceptance"
+  ],
+  "files": [
+    {
+      "name": "action-qa-build.json",
+      "bytes": 536,
+      "sha256": "247947f70f98f4846895b04805ec2e9d4702da3b2b1929d813605f11c16f5d77"
+    },
+    {
+      "name": "bench-states-result.json",
+      "bytes": 520558,
+      "sha256": "9183823e7d916593ef0f5f9eaa0e6ddf12f52c3865956a6025c68a1bb80f0bfd"
+    },
+    {
+      "name": "butter-action-0.png",
+      "bytes": 202139,
+      "sha256": "625d552b729047646fe080ad1319e2371288b648b7a31edf3d37bf11ed6b4544"
+    },
+    {
+      "name": "butter-action-1.png",
+      "bytes": 233322,
+      "sha256": "836d58fb8b6b379616767aeab4a46b30f76949375d09c85aa58b9cda4ed170c7"
+    },
+    {
+      "name": "butter-action-2.png",
+      "bytes": 245340,
+      "sha256": "924f52b253c4e9f469ef7873737b6ae22408bc608feaa016f180770f26e80bce"
+    },
+    {
+      "name": "butter-action-3.png",
+      "bytes": 254848,
+      "sha256": "8758772b3e0563dd32575f69a6a506bd41664e19ea074102a1cc3d987c15756d"
+    },
+    {
+      "name": "butter-hold-debug.png",
+      "bytes": 241498,
+      "sha256": "eb603fe916a4e9ba0bd9d892fe6bb605f7b7ee524b208ef27cae31e7bce27e43"
+    },
+    {
+      "name": "butter-hold-front.png",
+      "bytes": 321094,
+      "sha256": "24b5735b75b3b4eaf9f6b279293572d485dff1d45e00dc2101494fc14bafb539"
+    },
+    {
+      "name": "butter-hold-top.png",
+      "bytes": 234028,
+      "sha256": "61c39c7dee83dc953739505ad68698d0eebda21c958ac9b3e810cc3d73a5779c"
+    },
+    {
+      "name": "butter-pressure-front.png",
+      "bytes": 314684,
+      "sha256": "fe55a89d7fe8db01f79cd5ebfc7b3797a2b30803234c56aefdb73e73fb0aaa97"
+    },
+    {
+      "name": "butter-release-front.png",
+      "bytes": 290072,
+      "sha256": "7e9f13ea0f42f861f2e683998dd32f5f22c7073296e7c597b5aa2cc36e4dfe64"
+    },
+    {
+      "name": "butter-rest-front.png",
+      "bytes": 315188,
+      "sha256": "7e321dd4c0e6b3a74fb7f68c0ac3e3b39bf09bd99b6625e9013aa724294cdcde"
+    },
+    {
+      "name": "cloud-action-0.png",
+      "bytes": 231095,
+      "sha256": "0273cebe5e71ee86441495fe34f520f19523711ee1bde04deef4ee1f53081aee"
+    },
+    {
+      "name": "cloud-action-1.png",
+      "bytes": 257892,
+      "sha256": "35a4d74693870612507f914f12be4f4fb6d32614949655118d99d2556b70505c"
+    },
+    {
+      "name": "cloud-action-2.png",
+      "bytes": 237924,
+      "sha256": "b55dbb6ea39c70a1b626b2e0314076a5251283632864bdd8ff0cb0109c0796e7"
+    },
+    {
+      "name": "cloud-action-3.png",
+      "bytes": 232459,
+      "sha256": "db4ef36c3ea9d5457754464faeb39c3dfd4e5aae2641ce11506e6f96ecb5a0e1"
+    },
+    {
+      "name": "cloud-hold-debug.png",
+      "bytes": 237194,
+      "sha256": "b8b230ed2146bbd355d51bb70a4ec2967a3c2b7619285446b8aa5ed0852f3f13"
+    },
+    {
+      "name": "cloud-hold-front.png",
+      "bytes": 346575,
+      "sha256": "6c79b60500f8ba16e35942c36a2f908fb7eecd8cf648bc4fa0e8a96ea7f99c09"
+    },
+    {
+      "name": "cloud-hold-top.png",
+      "bytes": 236593,
+      "sha256": "f54282b9a8ad0e20099838fecb6f25ec76b4eee367d232e61c196da68e9d1827"
+    },
+    {
+      "name": "cloud-pressure-front.png",
+      "bytes": 353621,
+      "sha256": "351c619e898b3e694a639a1e7f59b6f864a0276059996c3de28faa60ec657a35"
+    },
+    {
+      "name": "cloud-release-front.png",
+      "bytes": 326006,
+      "sha256": "0367f5fee3b4a2d41ad543b5f48e3927c5ea10c29f9bb993507a696c2e42fb5c"
+    },
+    {
+      "name": "cloud-rest-front.png",
+      "bytes": 357022,
+      "sha256": "fb2d21af5b97492824f1db31d4b1068fa1c7a2128be2746d73ba876282fb9582"
+    },
+    {
+      "name": "crunchy-action-0.png",
+      "bytes": 213178,
+      "sha256": "c3aec2244debebbfdb85c2d093bab7ccb1ce93bae0119b658e6882c43348bef4"
+    },
+    {
+      "name": "crunchy-action-1.png",
+      "bytes": 243234,
+      "sha256": "3cba35a97704f5431129aeef3361174ad4d4cf844c04d0d020c527d9b7ed4dcf"
+    },
+    {
+      "name": "crunchy-action-2.png",
+      "bytes": 242833,
+      "sha256": "f74aa3c00dfb2eae376676f20524a94b2678acb764e0596fd029dee7b33b4367"
+    },
+    {
+      "name": "crunchy-action-3.png",
+      "bytes": 213445,
+      "sha256": "b5eb0f01fe196b1113e183aba2baedbfad7e410bcf1eddb6a9a2eda4102667c0"
+    },
+    {
+      "name": "crunchy-hold-debug.png",
+      "bytes": 264291,
+      "sha256": "84d319e4d9265673d5796a23d665e4db53b1c67765a7589ea528cf6884eb4e35"
+    },
+    {
+      "name": "crunchy-hold-front.png",
+      "bytes": 331342,
+      "sha256": "75ca7688623906f8897d6324b50adf002985d25eef9310c5c26382187c682499"
+    },
+    {
+      "name": "crunchy-hold-top.png",
+      "bytes": 218130,
+      "sha256": "dcad8b8471ad9022993b4831192f713b6110e14036f9f70a96b9a5bfcea385d8"
+    },
+    {
+      "name": "crunchy-pressure-front.png",
+      "bytes": 331802,
+      "sha256": "f733a7e47d5b4c2a54db90ff07b5942ca669362d5f252cf25e36ff1334745631"
+    },
+    {
+      "name": "crunchy-release-front.png",
+      "bytes": 298087,
+      "sha256": "57b3c32a4ed5e02780d881bc469a670fd2b2195e4e5151608f8a85ffa74ca25c"
+    },
+    {
+      "name": "crunchy-rest-front.png",
+      "bytes": 330642,
+      "sha256": "55f185462d67ece7f55011dc942ea05417980e6514592c2774fcf60ea3aa4d18"
+    },
+    {
+      "name": "foam-action-0.png",
+      "bytes": 226129,
+      "sha256": "039044d70cf7ba50d60c17a417ebe742187b24b92f507491ad9033a6c00f31c3"
+    },
+    {
+      "name": "foam-action-1.png",
+      "bytes": 257054,
+      "sha256": "e12ebdcfddfb8e81f5a7d9057f535a1548314d197fa4f14592170933266cf342"
+    },
+    {
+      "name": "foam-action-2.png",
+      "bytes": 238131,
+      "sha256": "0bf7b9040308f72e6cdecb2a5dab1888dabf543074a9df4edba5517ab65c7033"
+    },
+    {
+      "name": "foam-action-3.png",
+      "bytes": 227929,
+      "sha256": "41b863508640596b74bccab9ac882345edabe11c5c12a224b12cc61fc2bbf0e7"
+    },
+    {
+      "name": "foam-hold-debug.png",
+      "bytes": 237101,
+      "sha256": "5a22b7ee7a8e142a09f3aa53e0d9b24b4fe2f40eb3e8b1ac490af442e52fa02f"
+    },
+    {
+      "name": "foam-hold-front.png",
+      "bytes": 346702,
+      "sha256": "92f1edf7c71a6bc02e6a355de9c62e1ae58cc57fa481a21500f96c0653178316"
+    },
+    {
+      "name": "foam-hold-top.png",
+      "bytes": 239217,
+      "sha256": "b8393061e6230d3992e3fd87c0bc33021fae6ff7402bfe5d7e012305c809d291"
+    },
+    {
+      "name": "foam-pressure-front.png",
+      "bytes": 351134,
+      "sha256": "92f61edeb418e302ff6601c2726f68d1fa588fd46f9d41f1445dfc08659abc98"
+    },
+    {
+      "name": "foam-release-front.png",
+      "bytes": 321880,
+      "sha256": "6facb89cdb714adc545e5cbabf54000806588da4819cf50ca7c3baf12e1f2034"
+    },
+    {
+      "name": "foam-rest-front.png",
+      "bytes": 354066,
+      "sha256": "e236cc425716aa4c6b4af2a4ddf3b45a3af6e52cf12cf770b1c06d2effd23842"
+    },
+    {
+      "name": "jelly-action-0.png",
+      "bytes": 203362,
+      "sha256": "5c2526efedfd541ea6bb2cb90973618ea3cffe8e3e9aa6bb5a9b1f0f04e026f8"
+    },
+    {
+      "name": "jelly-action-1.png",
+      "bytes": 243168,
+      "sha256": "2c1401c7d630b8f26fd2c26fb7895784c0c3e3a7b637a6ed177d80617b5d982a"
+    },
+    {
+      "name": "jelly-action-2.png",
+      "bytes": 235700,
+      "sha256": "cb322d3aea429fbd6eba037c4e80d80408a6598aad448f7c6a05d87b30cc5d0c"
+    },
+    {
+      "name": "jelly-action-3.png",
+      "bytes": 203272,
+      "sha256": "3b396cb58c6829b05bffa4359cc115d37a26f6dfd7f44cfbc05e77f40e913c78"
+    },
+    {
+      "name": "jelly-hold-debug.png",
+      "bytes": 234393,
+      "sha256": "ac6490ba73c35ff86cfc62293c484621b60bcf571bc98dcca6a71e75474827bd"
+    },
+    {
+      "name": "jelly-hold-front.png",
+      "bytes": 320826,
+      "sha256": "d8777a05952a12eeec80ead8f6c8497b2e30dacb131bdc4237fe5f56876df97c"
+    },
+    {
+      "name": "jelly-hold-top.png",
+      "bytes": 249026,
+      "sha256": "1e97989bc1a34d33422eac8779f7ff45b5929e85b57fe3a4544a313fac2be441"
+    },
+    {
+      "name": "jelly-pressure-front.png",
+      "bytes": 320760,
+      "sha256": "e7e58b165d8a95f290a18c6e53b2864395d325f41851ba5433cc6f7fe4b279ff"
+    },
+    {
+      "name": "jelly-release-front.png",
+      "bytes": 282753,
+      "sha256": "cdd36a032bba6d749cb4bcad8d996a8847b7e44ddc0120d16c72e86e902f8273"
+    },
+    {
+      "name": "jelly-rest-front.png",
+      "bytes": 318763,
+      "sha256": "a40f88670fd71f0ec356704132703468cf8dc3ecc164a64470c1c4cef1c05c4a"
+    },
+    {
+      "name": "qa-app.js.gz",
+      "bytes": 1361930,
+      "sha256": "eb7fde22596a5fc7218d149955386ebd8615b307c21b227346c98f8abfe14a29"
+    },
+    {
+      "name": "qa-build.json",
+      "bytes": 863,
+      "sha256": "f1750d137053e3ed01c8a0a7f1e10b89a39ab0d6d6549cc7c48eb734121481a3"
+    },
+    {
+      "name": "slime-action-0.png",
+      "bytes": 245609,
+      "sha256": "9665513f2c806850cd2e61adf31623f0bad9bb8fedafd6464fe60850de61082d"
+    },
+    {
+      "name": "slime-action-1.png",
+      "bytes": 282897,
+      "sha256": "e8083c09b1cdd9e4fd51bcb741474485016cd58064d424696ae31f5264119d40"
+    },
+    {
+      "name": "slime-action-2.png",
+      "bytes": 284406,
+      "sha256": "2fb18d6deaeb96693a1d47ba4f28575475717f8f4b36ead6eaaf7bda4d6bb4c0"
+    },
+    {
+      "name": "slime-action-3.png",
+      "bytes": 241863,
+      "sha256": "aad6e418d70eb9abaad1b98c5445189db589eea6d86804ac7bb4589796895299"
+    },
+    {
+      "name": "slime-hold-debug.png",
+      "bytes": 275317,
+      "sha256": "55bbcc1ace829b88bd1f67901c1787570de9c69948fd78579436728af850cec0"
+    },
+    {
+      "name": "slime-hold-front.png",
+      "bytes": 381791,
+      "sha256": "9af8aafb74145fcd60fe0adf404f3834e044c943b07b70b703014f20cb3ca391"
+    },
+    {
+      "name": "slime-hold-top.png",
+      "bytes": 293103,
+      "sha256": "0d86c48cb2e02bd59a087e57eeacddbb28e7a2bf0152fb331dc065176486da15"
+    },
+    {
+      "name": "slime-pressure-front.png",
+      "bytes": 380238,
+      "sha256": "31b4469e5ba05d4d36518ff17ee6e091c1fdc6eb2b28194c73ce28997bb13d39"
+    },
+    {
+      "name": "slime-release-front.png",
+      "bytes": 349443,
+      "sha256": "3a51bbc0207427ca241c667bc2e8ce9d584d71631f950f4bca7312da12cdc07f"
+    },
+    {
+      "name": "slime-rest-front.png",
+      "bytes": 377733,
+      "sha256": "357804bd66f44d4631d21f2eb1869bc5e0f8034ceab3c5faf94b292b368e4614"
+    },
+    {
+      "name": "source-HEAD.patch",
+      "bytes": 41111,
+      "sha256": "b1bf514c3d846e17b0430fdb498b61b4ad0d6bb7ff9983873e8a3effa86100d1"
+    },
+    {
+      "name": "source-cached.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source-status.txt",
+      "bytes": 611,
+      "sha256": "8044da98da2c48a42414b305925247713663e4a7679f1c3b1075184d416fb9fb"
+    },
+    {
+      "name": "temporal-curves.json",
+      "bytes": 15164,
+      "sha256": "8fa9b91466dbd6368dd273bf7f7b339d2b00641277d701b43be81fb1e61d136e"
+    },
+    {
+      "name": "temporal-result.json",
+      "bytes": 2329664,
+      "sha256": "fefecd41f54a55683b411ad3bf91bc4d3f8e83932861f9d5675792bc5ada9561"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "stage": "V23.1 Jelly impulse ring, final bounded visual comparison and rejected stronger attempt",
+  "sourceCommit": "a827e1170d8598772504928eaf07f8283647638e",
+  "sourceNotes": "Final browser run began while the implementation was dirty on 209cf79; a827e11 contains the same four implementation/test files. qa-build.json and source-HEAD.patch record the precommit state, while compressed qa-app.js.gz preserves the exact browser bundle. Rejected strong attempt has its own qa-build metadata and did not become source.",
+  "qaBundleSha256": "1b35992c9135d77fa72e77c1f9fec42045e45c43a85653d47c6ecf5c3c59026f",
+  "node": "v22.23.5",
+  "browser": "headless Chromium 156.0.8078.79 on Linux; physical device FPS unmeasured",
+  "viewport": {
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "scene": {
+    "biome": "autumn / Warehouse interior diagnostic bench",
+    "fixedStep": "1/60 s",
+    "seed": 4419,
+    "reviewHour": 12,
+    "terrainClock": 7,
+    "camera": "same fixed front for prior and final Jelly, no game-camera change"
+  },
+  "results": {
+    "final": "4 action states PASS; first compression 4 solver contacts, 4 impact events, tet ratio .492929, 0 solver faults; total 16 one-shot impacts by recovery",
+    "comparison": "1200x750 image crop x=350..799,y=260..529, RGB threshold >12; rest 0%, compression 4.48%, wobble 5.79%, recovery 0%; compares prior game to new game, not original JPG",
+    "rejected": "stronger ring lost all 4 solver contacts at first compression, so it was reverted; rejected-strong-landing.png/json retained"
+  },
+  "skipped": [
+    "original reference JPG bytes absent, no pixel comparison",
+    "physical GPU FPS and player second landing not measured"
+  ],
+  "files": [
+    {
+      "name": "bench-states-result.json",
+      "bytes": 73875,
+      "sha256": "5e1e473a293629f7451bbbaf3a520a764a0227be87b77338bd85725340bc5322"
+    },
+    {
+      "name": "jelly-action-0.json",
+      "bytes": 12670,
+      "sha256": "6b3e8f3ee9ef3f69f31b762dbf80e88da3d3c0f1c65faeeb0a9e61737152c166"
+    },
+    {
+      "name": "jelly-action-0.png",
+      "bytes": 203362,
+      "sha256": "5c2526efedfd541ea6bb2cb90973618ea3cffe8e3e9aa6bb5a9b1f0f04e026f8"
+    },
+    {
+      "name": "jelly-action-1.json",
+      "bytes": 26654,
+      "sha256": "be9b97e78e662ff3cd9386b35a45414130ef13c5358bef898302a6f7dd333a23"
+    },
+    {
+      "name": "jelly-action-1.png",
+      "bytes": 245977,
+      "sha256": "f60698575ef11933a2d9c92d5d9f6e4e91f34d5b7a9830506426aa53301da0af"
+    },
+    {
+      "name": "jelly-action-2.json",
+      "bytes": 12939,
+      "sha256": "a808494991e22b409cf7e13ef0b5919d6ae34fa7ed69751eb893f28a0c8edbdc"
+    },
+    {
+      "name": "jelly-action-2.png",
+      "bytes": 238915,
+      "sha256": "c8566a80cc2273524a21f9434b0aad1787d52dfcafd897e9244d43674e05ca20"
+    },
+    {
+      "name": "jelly-action-3.json",
+      "bytes": 12958,
+      "sha256": "b8892a3f72077de224b1a60e76b457b233510f01341b480dcca62f7ce7c88623"
+    },
+    {
+      "name": "jelly-action-3.png",
+      "bytes": 203367,
+      "sha256": "75aa0d27b6af56a3ed0e961cf865b104dac55358887d8dfe6d89282c0a4b1e78"
+    },
+    {
+      "name": "qa-app.js.gz",
+      "bytes": 1362549,
+      "sha256": "7d3435e09567262f9c6b2fb15393928e7450461d04cd1518d5fa956534a5e21d"
+    },
+    {
+      "name": "qa-build.json",
+      "bytes": 605,
+      "sha256": "5b343afd3cae0a1b8aa57d5c0224c0be1534d3ee98e114fb379df093ded2eb5c"
+    },
+    {
+      "name": "rejected-strong-landing.json",
+      "bytes": 14454,
+      "sha256": "8b9be55129ae30cfe50db83ed21f70e7fdccf61eaf64cba6ff7a0fb911ef8ac8"
+    },
+    {
+      "name": "rejected-strong-landing.png",
+      "bytes": 239547,
+      "sha256": "ab927682d31f3e30a9395bd406db2040ae180bd163ab8a08197d9b002691f5af"
+    },
+    {
+      "name": "rejected-strong-qa-build.json",
+      "bytes": 570,
+      "sha256": "1f14fff4b77c20286432dbd1c8fe341bfa04cd23a1e9351deec70bf2a5d59a26"
+    },
+    {
+      "name": "source-HEAD.patch",
+      "bytes": 17422,
+      "sha256": "ec42ad965c000d0345a186e7ca7fb21487fb061d50031280901793090214a3de"
+    }
+  ]
+}

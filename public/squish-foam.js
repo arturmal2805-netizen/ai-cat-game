@@ -60,9 +60,11 @@ export class FoamImprints {
         sin = Math.sin(angle),
         cx = c.point[0],
         cz = c.point[2],
-        strength =
-          clamp((c.pressureDepth ?? -c.displacement[1]) * 0.7, 0, 0.24) *
-          clamp(c.force / 65, 0.25, 1),
+        strength = c.physicalLoad
+          ? clamp((c.pressureDepth ?? -c.displacement[1]) * 0.9, 0, 0.27) *
+            clamp(c.force / 20, 0, 1)
+          : clamp((c.pressureDepth ?? -c.displacement[1]) * 0.7, 0, 0.24) *
+            clamp(c.force / 65, 0.25, 1),
         xmin = clamp(
           Math.floor(((cx - r * 1.45 + sx / 2) / sx) * (n - 1)),
           0,

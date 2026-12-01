@@ -1,0 +1,227 @@
+diff --git a/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md b/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md
+index b76abe6..4341dd4 100644
+--- a/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md
++++ b/docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md
+@@ -6,12 +6,12 @@ The supplied six-column V22 image is the target for Jelly, Memory Foam, Slime, B
+ 
+ | Material | Reference under Chichi | Reference after release | Current validation |
+ | --- | --- | --- | --- |
+-| Jelly | Large local elastic pocket and a visible ring | Fast rebound with oscillation | Source/test only; real capture pending |
+-| Memory Foam | Paw or body-shaped deep compression | Persistent imprint, slow flattening | Source/test only; real capture pending |
+-| Slime | Paws and body sink into fluid with surrounding rim | Drawn strands merge back into the pool | Source/test only; real capture pending |
+-| Butter | Folded, squeezed surface with local shell damage | Fold and cracks remain partly visible | Source/test only; real capture pending |
+-| Cloud | Broad plush depression with little bounce | Wide depression slowly lifts | Source/test only; real capture pending |
+-| Crunchy | Displaced bead fill and compressible surface | Gradual refill and surface recovery | Source/test only; real capture pending |
++| Jelly | Large local elastic pocket and a visible ring | Fast rebound with oscillation | Native browser static load/release captured; impact wave pending |
++| Memory Foam | Paw or body-shaped deep compression | Persistent imprint, slow flattening | Native browser paw-relief and recovery captured; reference parity open |
++| Slime | Paws and body sink into fluid with surrounding rim | Drawn strands merge back into the pool | Native browser static load/release captured; withdrawal pending |
++| Butter | Folded, squeezed surface with local shell damage | Fold and cracks remain partly visible | Native browser static load/release captured; strong impact pending |
++| Cloud | Broad plush depression with little bounce | Wide depression slowly lifts | Native browser static load/release captured; silhouette polish pending |
++| Crunchy | Displaced bead fill and compressible surface | Gradual refill and surface recovery | Native browser bead displacement and refill captured; reference parity open |
+ 
+ V23.1 requires repeating real-game captures and comparison after every substantive physics edit. None of the six rows is accepted on code measurements alone.
+ 
+@@ -31,7 +31,36 @@ The two new JSON reports are byte-identical, so they count as one observation, n
+ 1. Residency scans only the cold prefix of the last-use ordered records. After repeated sweeps that retire nothing, an unchanged above-budget scene is revisited at 500 ms intervals; new uploads wake the sweep immediately. A controlled 5,000-geometry no-victim benchmark took 18.74 ms before and 3.90 ms after for 100 sweeps. This is a synthetic CPU comparison, not a claimed live FPS gain.
+ 2. Walking/inspecting Warehouse visitors no longer raycast a squish surface until the jump, knead, stand or exit phase needs it. Native visitor, jump, support and paw tests pass.
+ 3. Crunchy now yields about 0.299 m after 10 s under the same 42 N load, while remaining firmer than Jelly. Its cage stayed finite and positive in the measured run. All six materials are now included in the sustained-load regression.
++4. Under a real original-rig 83.385 N four-paw load in the browser, contact depths after 10 s were 0.533 m Jelly, 0.524 m Foam, 0.691 m Slime, 0.418 m Butter, 0.883 m Cloud and 0.319 m Crunchy. These are actual rendered-surface contact results, not a guarantee of visual parity. Fixed front/side/top/close/full/debug developer cameras now permit repeated checks without changing the normal camera. The first real screenshots exposed weak fine detail despite nonzero depth.
++5. Cat-shaped Memory Foam now has a separate bounded paw-print field on the same rendered and picked mesh. A 21 N paw test leaves a 0.237 m surface depression two seconds after removal, including over 0.08 m finer relief than the cage alone. A six-material native browser recapture measured Foam 0.702 m depth at 10 s and 0.433 m residual after 2 s. Crunchy's colored filler moves up to 0.911 m under load and remains 0.145 m displaced at release+2 s. The images have been inspected; visual parity remains open.
++6. A bounded Jelly impact ring has been added to the same CPU-rendered and picked skin. It is triggered only by one-shot physical landing impulses; no wave appears under a static load. Node22 unit/contact tests pass. The newest impact image comparison is in progress and is not yet accepted.
+ 
+ ## Verification and remaining visual work
+ 
+-The geometry-residency suite passed 15/15. The six-material, contact, deformation and filler tests passed 25/25. Warehouse native navigation, manual jump, choreography and adhesive contact tests passed 27/27. A controlled headless material sequence and a repeat FPS report on the published build are still needed to claim 1:1 reference appearance or a live FPS improvement. Keep this tracker open until those are measured; the current state is a working V23 pass, not final visual parity.
++The geometry-residency suite passed 15/15. The latest Node22 regression groups passed 21/21 and 38/38; the new Jelly impact tests passed 2/2. All six materials passed an actual headless Chromium/Miniflare 10 s standing-load and recovery sequence with original skinned paw contacts, fixed front/top/debug snapshots, positive tetrahedral volumes and no WebGL errors. A separate four-state action sequence passed for six materials, including impact, stretch, fracture and body contact. Its scripted bench does not prove all player-controlled actions. The raw user JPG is not mounted as a workspace file, so a true side-by-side panel is still unavailable. Sit/lie, high/second impact in the player flow, multi-cat browser scenes and repeat FPS on the user's hardware remain necessary. See [the material-by-material comparison](CHICHI_V23_REFERENCE_COMPARISON.md). This is a saved checkpoint, not a V23 release.
++
++## V23.1 Reference Validation
++
++The status codes below are **T** (tested in the native browser bench), **U**
++(unit/regression test only), **P** (partially checked), and **O** (open).
++Every six-material static frame set and the 24 action frames are in
++[`qa/2026-11-30/v23-six-material-native`](qa/2026-11-30/v23-six-material-native/).
++None has a pixel-aligned comparison to the original JPG or hardware FPS proof.
++
++| Material / physical model | Contact | Jump / hard press | Standing / long hold | Recovery | Visual screenshot / reference | Stability / performance | Outstanding problem |
++| --- | --- | --- | --- | --- | --- | --- | --- |
++| Jelly, elastic cage + impact transient | T | T, impact 16 in bounce action | T / T | T | T / O | T finite positive tet; device FPS O | Impact wave browser comparison; second landing |
++| Memory Foam, retarded cage + fine paw memory | T | P, body pressure action | T / T | T, 0.433 m at +2 s | T / O | T; device FPS O | Sharper paw print, second impact, multi-cat view |
++| Slime, viscous cage + three filament pool | T | T, stretch/twist action | T / T | T | T / O | T; device FPS O | Strands too subtle from front; player withdrawal/merge |
++| Butter, plastic cage + strain crack shell | T | T, 24 pooled fragments at action end | T / T | T, residual fold | T / O | T; device FPS O | Fracture scale and second impact comparison |
++| Cloud, broad soft cage + plush shader | T | P, body compression action | T / T | T | T / O | T; device FPS O | Fluffy silhouette, player sit/lie comparison |
++| Crunchy, firmer cage + 12 filler clusters | T | P, paw action | T / T | T, filler 0.145 m at +2 s | T / O | T; device FPS O | Denser/readable filler, second impact, player FPS |
++
++| Material | Contact | Strong pressure | Long pressure | Unique effect | Recovery | JPG comparison |
++| --- | --- | --- | --- | --- | --- | --- |
++| Jelly | T | T | T | P wave, new browser proof pending | T | O, original bytes unavailable |
++| Memory Foam | T | T | T | T delayed fine imprint | T | O, original bytes unavailable |
++| Slime | T | T | T | P three strands, low visibility | T | O, original bytes unavailable |
++| Butter | T | T | T | T strain cracks/pooled fragments | T | O, original bytes unavailable |
++| Cloud | T | T | T | P deep compression, weak plush look | T | O, original bytes unavailable |
++| Crunchy | T | P | T | T moving filler | T | O, original bytes unavailable |
+diff --git a/docs/project-memory/CURRENT.md b/docs/project-memory/CURRENT.md
+index af4eac9..1f3e6bc 100644
+--- a/docs/project-memory/CURRENT.md
++++ b/docs/project-memory/CURRENT.md
+@@ -1,5 +1,26 @@
+ # Текущий статус
+ 
++## Активная работа: V23.1 Squish Warehouse, 2026-11-30
++
++Каноническая память `codex/ocean-recovery-memory` сообщает, что последний
++проверенный live main — **2828973a15de1c17dbcfb4376a822038a51b345b**.
++Текущая доработка ведётся отдельно в `/workspace/chichi-squish-polish`, ветка
++`codex/v23-squish-physics`. Проверенный remote checkpoint исходников:
++**209cf79dc9ec281421f613f54192088232dd3bed**. Ни этот checkpoint, ни
++следующие QA-документы не опубликованы на Pages.
++
++Шесть материалов проходят Node22 unit/regression проверки (последний проход
++21/21 физика и контакт, 38/38 управление/адгезия/LOD/residency). Идёт один
++нативный Chromium проход с оригинальной моделью кота, 60 Hz нагрузкой и
++фиксированными камерами для каждого материала. Перед релизом требуется
++завершить browser action/impact, визуальную сверку с предоставленным JPG,
++проверку производительности на устройстве игрока и прочие критерии V23.1.
++Исходные байты JPG не смонтированы; честные отличия и текущие кадры —
++`docs/CHICHI_V23_REFERENCE_COMPARISON.md`. Не объявлять V23 принятым или
++опубликованным по успешным unit тестам.
++
++## Исторический снимок ниже — 2026-11-18
++
+ Обновлено **2026-11-18, Europe/Kiev**. История: [архив](history/CURRENT-before-handoff-2026-11-18.md).
+ 
+ ## Последняя подтверждённая публикация
+diff --git a/docs/project-memory/README.md b/docs/project-memory/README.md
+index 6aa9aa3..58997eb 100644
+--- a/docs/project-memory/README.md
++++ b/docs/project-memory/README.md
+@@ -7,6 +7,7 @@
+ - [Вода](standards/water.md): Crimson Desert — цель; d6fa805 — историческая база.
+ - [Грунт/растительность](standards/terrain-vegetation.md).
+ - [ТРЦ](standards/mall.md).
++- [Squish Warehouse V16 + V17](standards/squish-warehouse-v16.md): scoped physics and repeated reference QA.
+ - [Управление/камеры](standards/controls-camera.md).
+ - [Подводный SPA](standards/underwater-spa.md).
+ - [AI: запросы и упаковка](standards/ai-requests.md).
+diff --git a/docs/project-memory/ROADMAP.md b/docs/project-memory/ROADMAP.md
+index ad2548a..d25c01b 100644
+--- a/docs/project-memory/ROADMAP.md
++++ b/docs/project-memory/ROADMAP.md
+@@ -1,5 +1,16 @@
+ # Очередь и критерии завершения
+ 
++## Активный этап 2026-11-30
++
++V23.1 Squish Warehouse: завершить повторную браузерную съёмку всех шести
++материалов, проверить уникальные реакции под нагрузкой/после снятия,
++прыжок/второе воздействие/нескольких котиков, затем сравнить каждый кадр с
++пользовательским референсом. Доказательства и незакрытые отличия ведутся в
++`docs/CHICHI_V23_REFERENCE_COMPARISON.md`; до принятия visual/performance
++критериев ветка остаётся WIP и не публикуется как готовый V23.
++
++## Историческая очередь ниже — 2026-11-18
++
+ Обновлено2026-11-18, Europe/Kiev. Статус конкретных SHA — только CURRENT.
+ 
+ 1. **Память/передача — проверено/сохранено в remote.** Короткий AGENTS, единый индекс/статус,
+diff --git a/public/index.html b/public/index.html
+index 3b7147e..1b1aec3 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -713,6 +713,6 @@
+       </div>
+     </dialog>
+     <div id="toast" role="status" aria-live="polite" hidden></div>
+-    <script type="module" src="./dist/app.js?v=5e28a921b44ba7a9"></script>
++    <script type="module" src="./dist/app.js?v=aea05dd0e56a2109"></script>
+   </body>
+ </html>
+diff --git a/public/squish-model.js b/public/squish-model.js
+index 2167aa6..5389394 100644
+--- a/public/squish-model.js
++++ b/public/squish-model.js
+@@ -1,5 +1,6 @@
+ import { giantCatGeometry, giantRestHeight, smoothGiantEarNormals } from "./squish-giant.js";
+ import { FoamImprints } from "./squish-foam.js";
++import { JellyImpactWaves } from "./squish-jelly-waves.js";
+ import { bindGpuCage } from "./squish-gpu-cage.js";
+ import { createSquishPhysicsLOD } from "./squish-physics-lod.js";
+ import { createCrunchyFiller } from "./squish-crunchy.js";
+@@ -442,12 +443,15 @@ export function createSquishToy({
+   // relief as the flat pads; the volumetric cage alone blurs four paws into
+   // one broad dent. A smaller bounded field matches the cat head mesh density.
+   const foam = material === "foam" ? new FoamImprints(size, pad ? 65 : 49) : null,
++    jellyWaves = material === "jelly" ? new JellyImpactWaves() : null,
+     crunchy =
+       material === "crunchy" ? createCrunchyFiller({ root, solver }) : null;
+   if (crunchy) effects.push(crunchy);
+   let lastFoam = -1;
+   let lastTime = solver.time;
+   let lastStep = -1;
++  let lastWaveTime = -1;
++  let lastWaveActive = false;
+   // Keep authored analytic sphere/tube normals, including duplicated UV seams.
+   // Giant ears retain their construction-only crease-aware soft bevel normals.
+   const normalSources = giant
+@@ -458,11 +462,18 @@ export function createSquishToy({
+     dt = Number.isFinite(dt) ? dt : Math.max(0, solver.time - lastTime);
+     lastTime = solver.time;
+     foam?.step(dt, solver.contacts);
+-    if (lastStep !== solver.revision || (foam && lastFoam !== foam.revision)) {
++    const waveActive = jellyWaves?.sync(solver) || false;
++    const waveDirty = jellyWaves && solver.time !== lastWaveTime &&
++      (waveActive || lastWaveActive);
++    lastWaveTime = solver.time;
++    lastWaveActive = waveActive;
++    const cageDirty = lastStep !== solver.revision;
++    if (cageDirty || (foam && lastFoam !== foam.revision) || waveDirty) {
+       lastFoam = foam?.revision ?? -1;
+       lastStep = solver.revision;
+       for (let n = 0; n < meshes.length; n++) {
+         if (meshes[n].userData.squishGpuCage) continue;
++        if (!cageDirty && waveDirty && n > 0 && !foam) continue;
+         const g = meshes[n].geometry,
+           a = g.attributes.position,
+           base = sources[n],
+@@ -497,9 +508,13 @@ export function createSquishToy({
+           // actual rendered/picked triangle. The coarse cage controls its
+           // overall volume; this 0.27 m bounded field resolves the small paw
+           // texture that the seven-node cage cannot represent.
++          const wave = jellyWaves && n === 0
++            ? jellyWaves.sample(base[j], base[j + 2], solver.time) *
++              T.MathUtils.smoothstep(base[j + 1], size[1] * 0.34, size[1] * 0.7)
++            : 0;
+           a.array[j + 1] = foam && !pad
+             ? Math.max(0.01, scratch[1] - fineDepth)
+-            : scratch[1] - Math.max(0, fineDepth - coarseDepth);
++            : scratch[1] - Math.max(0, fineDepth - coarseDepth) + wave;
+           a.array[j + 2] = scratch[2];
+         }
+         a.needsUpdate = true;
+@@ -590,10 +605,12 @@ export function createSquishToy({
+     filaments,
+     coalescence,
+     foam,
++    jellyWaves,
+     crunchy,
+     reset() {
+       solver.reset();
+       foam?.reset();
++      jellyWaves?.reset();
+       for (const e of effects) e.reset?.();
+       update(0);
+     },
+diff --git a/scripts/audit-squish-bench.mjs b/scripts/audit-squish-bench.mjs
+index c8b8e3c..898a9f5 100644
+--- a/scripts/audit-squish-bench.mjs
++++ b/scripts/audit-squish-bench.mjs
+@@ -93,6 +93,10 @@ export async function auditSquishBench({
+     await writeFile(join(review, name + ".json"), JSON.stringify(r, null, 2));
+     assert(r.solver.minTetRatio > 0, material + " positive tetrahedra");
+     assert.equal(r.solver.faults, 0);
++    // A visually stronger ring must not bounce the scripted native actor clear
++    // of the physical four-paw loading window during its first landing.
++    if (material === "jelly" && number === 1)
++      assert.equal(r.solver.contacts, 4, "Jelly landing retains all four cage contacts");
+     return { name, state, ...r };
+   };
+   const times = {

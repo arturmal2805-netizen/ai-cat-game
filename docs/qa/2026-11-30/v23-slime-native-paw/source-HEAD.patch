@@ -1,0 +1,235 @@
+diff --git a/public/squish-cat-contacts.js b/public/squish-cat-contacts.js
+index 08785821..d5594854 100644
+--- a/public/squish-cat-contacts.js
++++ b/public/squish-cat-contacts.js
+@@ -148,7 +148,7 @@ export function createSquishCatContacts() {
+         // One native front paw withdraws; the other three retain the full
+         // compressive COM load. A detached paw shakes only after real tension.
+         const a = p.adhesion;
+-        p.swing = Math.min(0.46, Math.max(0, age) * 0.65) /
++        p.swing = Math.min(0.75, Math.max(0, age) * 0.85) /
+           (1 + 3 * p.stickyResistance + a.force / 10);
+         if (a.phase === "shake") {
+           const fade = Math.max(0, 1 - a.shakeTime / 0.55);
+@@ -338,7 +338,7 @@ export function createSquishCatContacts() {
+           const length = a.root.distanceTo(a.end),
+             speed = a.end.distanceTo(a.previousEnd) / Math.max(1 / 120, Math.min(dt, 1 / 15)),
+             extension = Math.max(0, length - a.restLength),
+-            tension = solver.dynamicProfile.surfaceAdhesion * (30 * extension + 0.15 * speed),
++            tension = solver.dynamicProfile.surfaceAdhesion * (20 * extension + 0.12 * speed),
+             maximum = 8 * solver.dynamicProfile.surfaceAdhesion;
+           a.force = Math.min(maximum, tension);
+           a.maximumForce = maximum;
+diff --git a/public/squish-dynamic-material.js b/public/squish-dynamic-material.js
+index e1bc21e6..253be08a 100644
+--- a/public/squish-dynamic-material.js
++++ b/public/squish-dynamic-material.js
+@@ -129,6 +129,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     yieldStress: 220,
+     plasticFlowRate: 0.02,
+     surfaceAdhesion: 0.85,
++    strandBreakThreshold: 5.3,
+     maximumCompression: 0.45,
+     maximumImmersion: 0.45,
+     shapeRecoverySpeed: 0.32,
+@@ -147,6 +148,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     yieldStress: 110,
+     plasticFlowRate: 0.05,
+     surfaceAdhesion: 0.95,
++    strandBreakThreshold: 7.5,
+     maximumCompression: 0.6,
+     maximumImmersion: 0.65,
+     shapeRecoverySpeed: 0.24,
+@@ -168,6 +170,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
+     buoyancyMode: "displaced-contact-volume",
+     effectiveBuoyancy: 1,
+     surfaceAdhesion: 0.8,
++    strandBreakThreshold: 9.5,
+     maximumCompression: 0.65,
+     maximumImmersion: 0.75,
+     shapeRecoverySpeed: 0.2,
+diff --git a/public/squish-slime.js b/public/squish-slime.js
+index 21d30c30..bb4b703e 100644
+--- a/public/squish-slime.js
++++ b/public/squish-slime.js
+@@ -197,7 +197,7 @@ export function createSlimeFilaments({ root, solver, material }) {
+         // A real surface patch has separated roots. Three coincident roots
+         // hid all strands inside the skin even with a correct XPBD rope.
+         const native = c.nativePawAttachment,
+-          span = (i - 1) * (native ? 0.045 : 0.38);
++          span = (i - 1) * (native ? 0.15 : 0.38);
+         solver.sample(c.point[0] + span, c.point[1], c.point[2], scratch);
+         a.set(...scratch);
+         if (native) {
+diff --git a/public/squish-test-scene.js b/public/squish-test-scene.js
+index da97d35a..55aff7d3 100644
+--- a/public/squish-test-scene.js
++++ b/public/squish-test-scene.js
+@@ -108,7 +108,8 @@ export function createSquishTestScene({
+     accumulator = 0,
+     playing = false,
+     steps = 0,
+-    temporal = null;
++    temporal = null,
++    nativeSlime = null;
+   let cameraView = null;
+   function updateDebug() {
+     debugNodes.count = debugContacts.count = 0;
+@@ -187,6 +188,7 @@ export function createSquishTestScene({
+   }
+   function reset() {
+     temporal = null;
++    nativeSlime = null;
+     contacts.clear();
+     for (const toy of toys) toy.userData.reset();
+     time = 0;
+@@ -277,6 +279,10 @@ export function createSquishTestScene({
+       fixedTemporal();
+       return;
+     }
++    if (nativeSlime) {
++      fixedNativeSlime();
++      return;
++    }
+     const toy = selectedToy(),
+       u = toy.userData,
+       s = u.solver;
+@@ -373,6 +379,38 @@ export function createSquishTestScene({
+     contacts.flush(1 / 60, toys);
+     updateDebug();
+   }
++  function startNativeSlimePull() {
++    select("slime");
++    nativeSlime = { frames: 0, attachedFrames: 0, peakLength: 0, tears: 0 };
++    actor.visible = true;
++    return true;
++  }
++  function fixedNativeSlime() {
++    const toy = selectedToy(), u = toy.userData,
++      frame = nativeSlime.frames++;
++    time = frame / 60;
++    steps++;
++    contacts.restoreFrame();
++    animateCat(actor, 0, false, false);
++    carrier.rotation.y = 0;
++    const centre = root.localToWorld(new T.Vector3(toy.position.x, 0, 0)),
++      surface = u.surface(centre.x, centre.z),
++      local = root.worldToLocal(new T.Vector3(centre.x, surface ?? centre.y, centre.z));
++    carrier.position.set(toy.position.x, local.y + 0.012, 0);
++    refreshNativeWorld();
++    const state = frame < 60 ? "Stand" : frame < 160 ? "SlimeStickyPaw" : "ManualWalk";
++    contacts.collect("v23-native-slime", actor, carrier, toy,
++      Math.max(0, (frame - 60) / 60), false, { state, blend: 1 });
++    contacts.flush(1 / 60, toys);
++    const strand = u.filaments.diagnostics;
++    if (strand.filaments.some((f) => f.nativePaw && !f.releasing))
++      nativeSlime.attachedFrames++;
++    nativeSlime.peakLength = Math.max(nativeSlime.peakLength,
++      ...strand.filaments.map((f) => f.length));
++    nativeSlime.tears = strand.tears;
++    status.textContent = `slime native paw: ${state} · ${time.toFixed(2)}s`;
++    updateDebug();
++  }
+   reset();
+   return {
+     root,
+@@ -388,6 +426,7 @@ export function createSquishTestScene({
+     },
+     startTemporal,
+     releaseTemporal,
++    startNativeSlimePull,
+     setPlaying(value) {
+       playing = !!value;
+     },
+@@ -421,6 +460,7 @@ export function createSquishTestScene({
+         temporal: temporal
+           ? { ...temporal, actorPosition: carrier.position.toArray() }
+           : null,
++        nativeSlime: nativeSlime ? { ...nativeSlime } : null,
+         nativePaws: contacts.diagnostics,
+         nativeActor:
+           "original createCat factory; isolated temporary test actor, not player replacement",
+diff --git a/scripts/audit-squish-bench.mjs b/scripts/audit-squish-bench.mjs
+index 898a9f5b..b5247849 100644
+--- a/scripts/audit-squish-bench.mjs
++++ b/scripts/audit-squish-bench.mjs
+@@ -9,6 +9,10 @@ export async function auditSquishBench({
+   httpErrors,
+   desktop,
+ }) {
++  if (process.env.CHICHI_SQUISH_NATIVE_SLIME) {
++    const { auditSquishNativeSlime } = await import("./audit-squish-native-slime.mjs");
++    return auditSquishNativeSlime({ page, review, errors, httpErrors, desktop });
++  }
+   if (process.env.CHICHI_SQUISH_TEMPORAL) {
+     const { auditSquishTemporal } = await import("./audit-squish-temporal.mjs");
+     return auditSquishTemporal({ page, review, errors, httpErrors, desktop });
+diff --git a/test/squish-native-adhesion.test.mjs b/test/squish-native-adhesion.test.mjs
+index 53eeb96c..50876c8f 100644
+--- a/test/squish-native-adhesion.test.mjs
++++ b/test/squish-native-adhesion.test.mjs
+@@ -47,10 +47,10 @@ function fixture() {
+ 
+ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, shakes and recovers", () => {
+   const f = fixture(), solver = f.toy.userData.solver;
+-  let attachedFrames = 0, positivePull = false, thinned = false, attachment, shook = false, releasing = false;
++  let attachedFrames = 0, positivePull = false, thinned = false, attachment, shook = false, releasing = false, peakLength = 0;
+   try {
+     assert([...solver.contacts.values()].some((c) => c.dynamic.accumulatedCreep > 0.001), "actual preceding immersion");
+-    for (let i = 0; i < 100; i++) {
++    for (let i = 0; i < 160; i++) {
+       const c = f.frame("SlimeStickyPaw", i / 60), d = f.toy.userData.filaments.diagnostics;
+       assert(d.active <= 3); assert(d.filaments.every((v) => v.finite));
+       if (c && !c.torn) {
+@@ -61,6 +61,7 @@ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, s
+         assert.equal(measured.activePaws, 3);
+         const toe = f.toe(); near(toe.distanceTo(attachment.end), 0, 1e-7);
+         for (const strand of d.filaments.filter((s) => s.nativePaw && !s.releasing)) {
++          peakLength = Math.max(peakLength, strand.length);
+           near(new T.Vector3(...strand.endpoint).distanceTo(toe), 0, 1e-7);
+           const root = f.toy.localToWorld(new T.Vector3(...strand.root));
+           near(root.y, f.toy.userData.surface(root.x, root.z), 1e-6);
+@@ -72,7 +73,8 @@ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, s
+       releasing ||= d.filaments.some((s) => s.nativePaw && s.releasing);
+     }
+     assert(attachedFrames >= 4, "sustained actual attachment, frames=" + attachedFrames);
+-    assert(positivePull && thinned && attachment?.detached && shook && releasing);
++    assert(positivePull && thinned && attachment?.detached && shook && releasing,
++      JSON.stringify({ positivePull, thinned, detached: attachment?.detached, shook, releasing, peakLength }));
+     assert(f.toy.userData.filaments.diagnostics.tears > 0);
+     near(solver.diagnostics().adhesiveLoad, 0); assert.equal(solver.impactEvents, 0);
+     assert.equal(f.toy.userData.filaments.diagnostics.active, 0);
+diff --git a/test/squish-test-scene.test.mjs b/test/squish-test-scene.test.mjs
+index 31ca3b37..4cf6fe1c 100644
+--- a/test/squish-test-scene.test.mjs
++++ b/test/squish-test-scene.test.mjs
+@@ -89,6 +89,29 @@ test("developer bench keeps six real cat-head materials, deterministic states, o
+   assert.equal(parent.children.length, 0);
+ });
+ 
++test("developer native Slime sequence shows original paw adhesion, thinning and release", () => {
++  const parent = new T.Group();
++  parent.position.set(3000, -450, 1200);
++  const bench = createSquishTestScene({
++    parent, container: { ownerDocument: doc, append() {} },
++    environment: null, onCamera() {},
++  });
++  try {
++    assert(bench.startNativeSlimePull());
++    bench.advanceFixed(60);
++    bench.advanceFixed(100);
++    const d = bench.diagnostics.nativeSlime;
++    assert(d.attachedFrames >= 4, `original paw attached for ${d.attachedFrames} frames`);
++    assert(d.peakLength > 0.42, JSON.stringify(d));
++    assert(d.tears > 0, JSON.stringify(d));
++    bench.advanceFixed(90);
++    const toy = bench.toys.find((t) => t.userData.material === "slime");
++    assert.equal(toy.userData.filaments.diagnostics.active, 0);
++    assert.equal(toy.userData.solver.diagnostics().faults, 0);
++    assert(toy.userData.solver.diagnostics().minTetRatio > 0);
++  } finally { bench.dispose(); }
++});
++
+ test("V22 temporal bench uses persistent native static paws and leaves loaded shape independent of age scripts", () => {
+   const parent = new T.Group();
+   parent.position.set(3000, -450, 1200);

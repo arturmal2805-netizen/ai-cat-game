@@ -9,6 +9,10 @@ export async function auditSquishBench({
   httpErrors,
   desktop,
 }) {
+  if (process.env.CHICHI_SQUISH_NATIVE_SLIME) {
+    const { auditSquishNativeSlime } = await import("./audit-squish-native-slime.mjs");
+    return auditSquishNativeSlime({ page, review, errors, httpErrors, desktop });
+  }
   if (process.env.CHICHI_SQUISH_TEMPORAL) {
     const { auditSquishTemporal } = await import("./audit-squish-temporal.mjs");
     return auditSquishTemporal({ page, review, errors, httpErrors, desktop });
@@ -46,6 +50,14 @@ export async function auditSquishBench({
           (t) => t.userData.material === bench.diagnostics.selected,
         ),
         u = toy.userData;
+      bench.setCameraPreset("front");
+      const view = bench.cameraView;
+      q.look.fromArray(view.target);
+      q.camera.position.fromArray(view.eye);
+      q.camera.fov = view.fov;
+      q.camera.updateProjectionMatrix();
+      q.camera.lookAt(q.look);
+      q.camera.updateMatrixWorld();
       const start = performance.now();
       q.drawFrame();
       q.renderer.getContext().finish();
@@ -85,6 +97,10 @@ export async function auditSquishBench({
     await writeFile(join(review, name + ".json"), JSON.stringify(r, null, 2));
     assert(r.solver.minTetRatio > 0, material + " positive tetrahedra");
     assert.equal(r.solver.faults, 0);
+    // A visually stronger ring must not bounce the scripted native actor clear
+    // of the physical four-paw loading window during its first landing.
+    if (material === "jelly" && number === 1)
+      assert.equal(r.solver.contacts, 4, "Jelly landing retains all four cage contacts");
     return { name, state, ...r };
   };
   const times = {
@@ -93,6 +109,7 @@ export async function auditSquishBench({
     slime: [0, 2.7, 4.7, 9],
     butter: [0, 2, 3.5, 4.9],
     cloud: [0, 2.7, 4.7, 9],
+    crunchy: [0, 2, 4.8, 9],
   };
   const labels = {
     foam: ["NORMAL", "PAW PRESS", "DEEP COMPRESSION", "SLOW RECOVERY"],
@@ -100,6 +117,7 @@ export async function auditSquishBench({
     slime: ["REST", "STRETCH", "TWIST / STRANDS", "MERGE / RELAX"],
     butter: ["INTACT", "STRONG COMPRESSION", "CRACKS", "LOCAL FRACTURE"],
     cloud: ["FLUFFY REST", "SOFT SINK", "WIDE COMPRESSION", "SLOW RECOVERY"],
+    crunchy: ["FILLED REST", "PAW PRESS", "BEAD SHIFT", "GRADUAL REFILL"],
   };
   const frames = [];
   for (const material of process.env.CHICHI_SQUISH_MATERIALS?.split(",") ||

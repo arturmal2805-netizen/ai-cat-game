@@ -1,0 +1,8 @@
+{
+  "sha256": "1b35992c9135d77fa72e77c1f9fec42045e45c43a85653d47c6ecf5c3c59026f",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "209cf79dc9ec281421f613f54192088232dd3bed",
+  "dirty": " M docs/CHICHI_V23_SQUISH_PHYSICS_TRACKER.md\n M docs/project-memory/CURRENT.md\n M docs/project-memory/README.md\n M docs/project-memory/ROADMAP.md\n M public/index.html\n M public/squish-model.js\n M scripts/audit-squish-bench.mjs\n?? docs/CHICHI_V23_REFERENCE_COMPARISON.md\n?? docs/qa/2026-11-30/\n?? public/squish-jelly-waves.js\n?? test/squish-jelly-waves.test.mjs\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

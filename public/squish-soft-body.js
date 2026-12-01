@@ -364,7 +364,15 @@ export class SquishSoftBody {
         -load.limit,
         load.limit * 0.15,
       );
-      c.displacement[1] = -load.elastic + state.impactOffset;
+      // A standing paw applies its full Newton load immediately, while the
+      // elastic shape needs a short finite response time. Otherwise Jelly can
+      // drop half a metre in the first 60 Hz step, outrunning the native paw
+      // support correction. A real landing impulse takes the separate fast
+      // path and is never delayed by this static-contact rise.
+      const staticRise = state.impactEvents > 0
+        ? 1
+        : 1 - Math.exp(-state.contactDuration / 0.12);
+      c.displacement[1] = -load.elastic * staticRise + state.impactOffset;
       // Broad contact growth reflects compression; the small geometric paw
       // area used for pressure/buoyancy stays distinct from cage resolution.
       c.effectiveRadius =
@@ -380,9 +388,14 @@ export class SquishSoftBody {
       for (const c of this.contacts.values()) {
         if (!c.physicalLoad || c.torn) continue;
         const r = c.effectiveRadius || c.radius;
+        // A rendered cat-head surface lies between coarse cage layers. Paw
+        // pressure must reach the support nodes above and below that surface;
+        // using a spherical 3D kernel left all four native paws between nodes
+        // and produced only centimetres of visible dent despite 83 N load.
+        const vertical = c.physicalLoad ? 0.35 : 1;
         const r2 =
           ((o[j] - c.point[0]) ** 2 +
-            (o[j + 1] - c.point[1]) ** 2 +
+            ((o[j + 1] - c.point[1]) * vertical) ** 2 +
             (o[j + 2] - c.point[2]) ** 2) /
           (r * r);
         if (r2 >= 4) continue;
@@ -619,8 +632,9 @@ export class SquishSoftBody {
             const dx = o[j] - c.point[0],
               dy = o[j + 1] - c.point[1],
               dz = o[j + 2] - c.point[2],
+              vertical = c.physicalLoad ? 0.35 : 1,
               r2 =
-                (dx * dx + dy * dy + dz * dz) /
+                (dx * dx + (dy * vertical) ** 2 + dz * dz) /
                 (c.effectiveRadius || c.radius) ** 2;
             if (r2 >= 4) continue;
             const influence =

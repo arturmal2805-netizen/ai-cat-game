@@ -49,6 +49,7 @@ export function createGeometryResidency(
   const refaultAllowance = Math.min(Math.max(0, refaultBudget), Math.max(0, budget / 3));
   const refaultLimit = budget + refaultAllowance;
   let nextSweep = 0,
+    quietSweeps = 0,
     disposed = false,
     frameRetirement = true,
     refaultProtection = true,
@@ -98,6 +99,10 @@ export function createGeometryResidency(
       record.onDispose = () => forget(record);
       geometry.addEventListener("dispose", record.onDispose);
       records.set(geometry, record);
+      // A newly uploaded island may contain reclaimable buffers even when a
+      // stable, over-budget active scene previously had nothing to retire.
+      quietSweeps = 0;
+      nextSweep = 0;
       for (const attribute of record.attributes) {
         if (!owners.has(attribute)) {
           owners.set(attribute, new Set());
@@ -148,8 +153,8 @@ export function createGeometryResidency(
     stats,
     retire: retireGeometryBuffers,
     // Private comparative QA can retain the released ten-second policy.
-    setFrameRetirementEnabled(value) { frameRetirement = !!value; nextSweep = 0; },
-    setRefaultProtectionEnabled(value) { refaultProtection = !!value; nextSweep = 0; },
+    setFrameRetirementEnabled(value) { frameRetirement = !!value; nextSweep = 0; quietSweeps = 0; },
+    setRefaultProtectionEnabled(value) { refaultProtection = !!value; nextSweep = 0; quietSweeps = 0; },
     sweep(now = clock()) {
       if (disposed || now < nextSweep) return;
       if (stats.bytes <= budget) return;
@@ -162,7 +167,16 @@ export function createGeometryResidency(
         idle = r => r.used < cutoff || (frameRetirement && !timeGrace.has(r.geometry) && now - r.used >= activeWindow &&
           Number.isFinite(frame) && r.frame >= 0 && frame - r.frame >= idleFrames),
         held = r => refaultProtection && refaultAllowance > 0 && now < r.holdUntil,
-        candidates = [...records.values()].filter(idle);
+        candidates = [];
+      // Map insertion order is last-use order. Only the cold prefix can be
+      // idle; scanning the entire active scene every 100 ms is expensive when
+      // the visible Warehouse alone exceeds the soft GPU budget.
+      const latestCold = Math.max(cutoff, now - activeWindow);
+      for (const record of records.values()) {
+        if (record.used > latestCold) break;
+        if (idle(record)) candidates.push(record);
+      }
+      const evictedBefore = stats.evicted;
       // This owner snapshot is bookkeeping, like the candidate list above.
       // Preserve the full existing 2 ms budget for actual buffer retirement.
       const pressureLimit = refaultProtection && stats.bytes > refaultLimit && candidates.some(held)
@@ -200,6 +214,11 @@ export function createGeometryResidency(
           }
         }
       }
+      // A stable working set above budget has no safe victims. Avoid repeating
+      // the same shared-owner walk ten times a second; new uploads wake the
+      // sweep immediately and cold buffers still become eligible within 0.5 s.
+      quietSweeps = stats.evicted === evictedBefore ? quietSweeps + 1 : 0;
+      if (frameRetirement && quietSweeps >= 2) nextSweep = now + 500;
     },
     dispose() {
       disposed = true;

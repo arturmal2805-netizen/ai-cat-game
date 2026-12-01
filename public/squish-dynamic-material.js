@@ -39,11 +39,15 @@ const profile = (id, values) =>
 export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
   jelly: profile("jelly", {
     materialClass: "elastic-solid",
-    effectiveStiffness: 60,
+    effectiveStiffness: 25,
+    contactRadius: 0.9,
+    maximumCompression: 0.45,
+    maximumImmersion: 0.45,
     reboundStrength: 0.68,
     shapeRecoverySpeed: 5,
   }),
   foam: profile("foam", {
+    contactRadius: 0.9,
     compliance: 0.008,
     damping: 24,
     materialClass: "retarded-compressible-solid",
@@ -59,6 +63,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     volumePreservation: 0.55,
   }),
   cloud: profile("cloud", {
+    contactRadius: 0.9,
     compliance: 0.006,
     damping: 24,
     materialClass: "retarded-compressible-solid",
@@ -74,6 +79,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     volumePreservation: 0.55,
   }),
   butter: profile("butter", {
+    contactRadius: 0.9,
     compliance: 0.0018,
     damping: 12,
     materialClass: "elastoplastic-solid",
@@ -92,20 +98,26 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     volumePreservation: 0.94,
   }),
   crunchy: profile("crunchy", {
+    contactRadius: 1.15,
     compliance: 0.0004,
     damping: 10,
     materialClass: "granular-filled-solid",
-    effectiveStiffness: 220,
-    creepRate: 0.12,
+    // The former 42 N paw load made only a 0.16 m dent after ten seconds on
+    // the 4 m QA body. Keep a firm granular skin but let sustained load move
+    // its 12 physical filler clusters far enough to read on screen.
+    effectiveStiffness: 120,
+    creepRate: 0.2,
     creepTimeConstant: 8,
-    creepStiffness: 300,
+    creepStiffness: 150,
     viscosity: 2400,
     maximumCompression: 0.28,
     maximumImmersion: 0.28,
-    shapeRecoverySpeed: 1.6,
+    // The granular fill settles back over seconds after pressure is removed.
+    shapeRecoverySpeed: 0.55,
     volumePreservation: 0.94,
   }),
   "slime-soft": profile("slime-soft", {
+    contactRadius: 0.8,
     compliance: 0.004,
     damping: 15,
     materialClass: "viscoplastic-solid",
@@ -117,12 +129,14 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     yieldStress: 220,
     plasticFlowRate: 0.02,
     surfaceAdhesion: 0.85,
+    strandBreakThreshold: 5.3,
     maximumCompression: 0.45,
     maximumImmersion: 0.45,
     shapeRecoverySpeed: 0.32,
     reboundStrength: 0.02,
   }),
   "slime-gooey": profile("slime-gooey", {
+    contactRadius: 0.9,
     compliance: 0.004,
     damping: 15,
     materialClass: "viscoplastic-solid",
@@ -134,12 +148,14 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     yieldStress: 110,
     plasticFlowRate: 0.05,
     surfaceAdhesion: 0.95,
+    strandBreakThreshold: 7.5,
     maximumCompression: 0.6,
     maximumImmersion: 0.65,
     shapeRecoverySpeed: 0.24,
     reboundStrength: 0.01,
   }),
   "slime-ultra": profile("slime-ultra", {
+    contactRadius: 1,
     compliance: 0.004,
     damping: 15,
     materialClass: "viscous-immersion",
@@ -154,6 +170,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     buoyancyMode: "displaced-contact-volume",
     effectiveBuoyancy: 1,
     surfaceAdhesion: 0.8,
+    strandBreakThreshold: 9.5,
     maximumCompression: 0.65,
     maximumImmersion: 0.75,
     shapeRecoverySpeed: 0.2,

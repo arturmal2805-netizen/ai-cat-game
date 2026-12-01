@@ -1,0 +1,166 @@
+{
+  "stage": "V23.1 Cloud bounded lower fleece silhouette and rejected face occlusion",
+  "sourceCommit": "808cea9922eeeea80b70551d28457d235ec5f3dc",
+  "sourceNotes": "Static and action browser runs started dirty on eb75f27; committed source matches the Cloud code in both source-HEAD patches. public/index.html in the patches is a generated cache-key change, excluded from the source commit. Exact browser bundle preserved.",
+  "qaBundleSha256": "6eb9f4ad147314bd77092d4e6470c02f1e39adf65f3e535b6b0e7b1fc1ccc9f4",
+  "node": "v22.23.5",
+  "browser": "headless Chromium 156.0.8078.79 on Linux; physical device FPS unmeasured",
+  "viewports": {
+    "static": {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1
+    },
+    "action": {
+      "width": 1200,
+      "height": 750,
+      "dpr": 1
+    }
+  },
+  "results": {
+    "static": "Native original rig, 83.385 N, 10 s load and release PASS; four paw contacts at hold, 0.883 m max contact depth, positive minimum tet ratio 0.422, zero WebGL errors; physical measurements unchanged against prior",
+    "action": "Four scripted Cloud states PASS; wide compression body contact and positive minimum tet ratio 0.365 at state 2, zero faults",
+    "comparison": "Same fixed front/crop x=380..1029,y=200..749, >12 RGB channel threshold: 1.07% changed rest, 0.96% changed loaded, 1.10% release versus prior game. Visual gain remains small. First unmasked variant hid right smile eye and was rejected."
+  },
+  "skipped": [
+    "Original reference JPG bytes absent; no pixel-aligned reference comparison",
+    "Physical device FPS and player sit/lie flow unmeasured"
+  ],
+  "files": [
+    {
+      "name": "action-qa-build.json",
+      "bytes": 360,
+      "sha256": "8c0407c8ee3a6d055237ea112ed176b2855b119aef5942162503d17de3560d7e"
+    },
+    {
+      "name": "action-source-HEAD.patch",
+      "bytes": 3202,
+      "sha256": "fb44efd5d1302f62d3f32346a49503b52ddc9bec0e6cea98fbc79e324012d7ba"
+    },
+    {
+      "name": "bench-cloud-0.json",
+      "bytes": 12688,
+      "sha256": "c0b7d6c2f196097b3ff69401abce02522bc9e757dfa4ba1aa4ab437b95c15dbc"
+    },
+    {
+      "name": "bench-cloud-0.png",
+      "bytes": 232186,
+      "sha256": "499f7a388472517146ffaf35d20a253c464fd7dbf0bb12fd87556abfa0b19338"
+    },
+    {
+      "name": "bench-cloud-1.json",
+      "bytes": 26853,
+      "sha256": "dfaa6d779a33694c40a290bb643393f4d4086b44d386883fae15bad85a24c174"
+    },
+    {
+      "name": "bench-cloud-1.png",
+      "bytes": 259190,
+      "sha256": "b301257cdd8fecbbcfacdcacb02f935f24ffe27f219b3c3360065717b4916990"
+    },
+    {
+      "name": "bench-cloud-2.json",
+      "bytes": 16250,
+      "sha256": "f5ef0c340757f4ddd0fa95311ddf5154dd080c35b1f4c244d3c695d8d51b6339"
+    },
+    {
+      "name": "bench-cloud-2.png",
+      "bytes": 238821,
+      "sha256": "080bb62d9ba1ec339cb3de76d82c1d6c54e9e87c425767b704c5507ff4a3befc"
+    },
+    {
+      "name": "bench-cloud-3.json",
+      "bytes": 12963,
+      "sha256": "ad7df5a722e8b06a4e9c5ce4f572ed84dc25377b6696f40c4a48b391c7cc1b22"
+    },
+    {
+      "name": "bench-cloud-3.png",
+      "bytes": 233268,
+      "sha256": "925f7c69145ead18fea0f75f3ceb86b1af71e42d3a30372cf68d405b01fb1930"
+    },
+    {
+      "name": "bench-states-result.json",
+      "bytes": 77812,
+      "sha256": "d9487b7cfc095f7e2fa66e4d82b1be729860dfbfcc82d5a6b13ab878e2ddb34f"
+    },
+    {
+      "name": "prior-rest-front.png",
+      "bytes": 357022,
+      "sha256": "fb2d21af5b97492824f1db31d4b1068fa1c7a2128be2746d73ba876282fb9582"
+    },
+    {
+      "name": "qa-app.js.gz",
+      "bytes": 1350475,
+      "sha256": "75e45b8a87419f422059ba6d044a1e2a5610b5adc9c3473e38afe12d23c46a51"
+    },
+    {
+      "name": "rejected-face-occlusion-front.png",
+      "bytes": 362758,
+      "sha256": "46002bdaca4675baade5d1483b74a7374e14f827538cce716f273cb1fb9c58b3"
+    },
+    {
+      "name": "static-qa-build.json",
+      "bytes": 360,
+      "sha256": "8c0407c8ee3a6d055237ea112ed176b2855b119aef5942162503d17de3560d7e"
+    },
+    {
+      "name": "static-source-HEAD.patch",
+      "bytes": 3202,
+      "sha256": "fb44efd5d1302f62d3f32346a49503b52ddc9bec0e6cea98fbc79e324012d7ba"
+    },
+    {
+      "name": "temporal-cloud-load-0s-front.json",
+      "bytes": 138,
+      "sha256": "417282536d59500d5e16782354aeef698542ac9992b5ec2c54ab5a74c21e9219"
+    },
+    {
+      "name": "temporal-cloud-load-0s-front.png",
+      "bytes": 358598,
+      "sha256": "48909f4d6754bdb264a0aa5a71dc0737e14ae2952403de453641a1ef24f11b08"
+    },
+    {
+      "name": "temporal-cloud-load-0s.json",
+      "bytes": 32024,
+      "sha256": "d9c42b5e39118753869a95ce4820c483a5dd36f02e725ca41f0fd61728f07e63"
+    },
+    {
+      "name": "temporal-cloud-load-10s-front.json",
+      "bytes": 140,
+      "sha256": "2f834757cf11e01d6faf2237fe76914012ba08535185ecb4b9161b198a46d38d"
+    },
+    {
+      "name": "temporal-cloud-load-10s-front.png",
+      "bytes": 347782,
+      "sha256": "447fd1e5fc96403d4d2e84f236a3bb08f5db70c005ba8f6691fe69ff071fd966"
+    },
+    {
+      "name": "temporal-cloud-load-10s-top.json",
+      "bytes": 141,
+      "sha256": "00e58ed8a3706408eb3b2415e2a1b0569d1c1116c9549e2e1974a90ebbc3fa7a"
+    },
+    {
+      "name": "temporal-cloud-load-10s-top.png",
+      "bytes": 236240,
+      "sha256": "bd42a76f15ccf728514e3c9144a208040a2c9fd4ba96521132a513cd4fb15904"
+    },
+    {
+      "name": "temporal-cloud-load-10s.json",
+      "bytes": 33771,
+      "sha256": "d67da6e4234d9d0d11b1fe1f1dcb40c234166379c595210e8b5cfc07c8e361d6"
+    },
+    {
+      "name": "temporal-cloud-release-2s-front.json",
+      "bytes": 140,
+      "sha256": "e67c800823f04b63365429b28a8b1112723733f52600ae88ec7a4d950561d49f"
+    },
+    {
+      "name": "temporal-cloud-release-2s-front.png",
+      "bytes": 327401,
+      "sha256": "e046918916d45e5072e1ce3fda02b67af6dade9821a4ab4c8d594785295117e1"
+    },
+    {
+      "name": "temporal-cloud-release-2s.json",
+      "bytes": 14872,
+      "sha256": "643499906de75f23e519f8e2c732fe5c311c2707f6161264ddc57115756ecfde"
+    }
+  ]
+}

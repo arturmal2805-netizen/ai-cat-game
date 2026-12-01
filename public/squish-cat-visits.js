@@ -154,7 +154,11 @@ export function createSquishCatVisits({ getInterior, origin, getGround = null })
         y: A.foot,
         z: world.z - origin.z + standOffset,
       },
-      top = s.toy.userData.surface(targetX, world.z);
+      // Surface sampling raycasts the deformed render mesh. Visitors walking
+      // through the aisle or inspecting a toy do not need that query yet.
+      top = ["jump", "knead", "stand", "exit"].includes(s.phase)
+        ? s.toy.userData.surface(targetX, world.z)
+        : 0;
     if (
       v.manualWanted &&
       ["inspect", "approach", "anticipate", "return-aisle"].includes(s.phase)

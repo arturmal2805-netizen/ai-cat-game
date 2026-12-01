@@ -1,0 +1,86 @@
+{
+  "stage": "V23.1 Crunchy physical filler bead visibility, four-state actual browser comparison",
+  "sourceCommit": "87ca9ee0e95bed16854df57b55709cf84f378908",
+  "sourceNotes": "Browser run began dirty on 7ae66a36; exact one-line source patch and compiled QA bundle match code commit 87ca9ee0.",
+  "qaBundleSha256": "393b6a290500001fc9a005aafa5a8780fab8f6c56f754c3c152b188527653bbd",
+  "node": "v22.23.5",
+  "viewport": {
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "browser": "headless Linux Chromium software WebGL; player-device FPS unmeasured",
+  "results": {
+    "visual": "At fixed action-state 1 and identical 1162×630 capture, 19.806% of bead crop x445..724,y265..474 changed by >12 RGB levels versus prior, while background crop x15..249,y20..189 changed 0%. This compares game versions, not source JPG.",
+    "physics": "Original skinned cat four-state browser sequence passed; pressure state min tet 0.9136, bead-shift state 0.8658, release 0.9947; zero solver faults. Node22 dynamic-material suite 6/6.",
+    "render": "State1 and state2 142 calls, 4,669,177 triangles. Existing 96 beads/12 clusters and one instanced draw unchanged; only instance scale rose from 0.085+offset to 0.13+offset.",
+    "limitations": "Material still has sparse separated bead groups, not the dense reference fill; no full player FPS or original JPG pixel alignment."
+  },
+  "files": [
+    {
+      "name": "bench-crunchy-0.png",
+      "bytes": 217283,
+      "sha256": "f2ff75f0ea369ceb3145ae33fe4ec075c81a8c2b7c5b92c69d7ef5ad53cbefe2"
+    },
+    {
+      "name": "bench-crunchy-0.json",
+      "bytes": 12714,
+      "sha256": "f3b2646a7dd2a7fb9fc0d373847e04a08c3d1b9a16c008ba13b396dd77083911"
+    },
+    {
+      "name": "bench-crunchy-1.png",
+      "bytes": 248533,
+      "sha256": "66e6a6225b2acde02cca5229ff57bdd089048ba2ae87fbd31cf575a3e55e4c4e"
+    },
+    {
+      "name": "bench-crunchy-1.json",
+      "bytes": 26858,
+      "sha256": "8a1b851277d5105743f2b1f1894069a1e8418d48edeb245a192c29b3f5ebfb2c"
+    },
+    {
+      "name": "bench-crunchy-2.png",
+      "bytes": 247755,
+      "sha256": "804845eb7bc0cad6acfa77ecf0205e0ea949a8df04de1280ebf73e8779e36e69"
+    },
+    {
+      "name": "bench-crunchy-2.json",
+      "bytes": 26943,
+      "sha256": "f2f57508055e6d334ee062d6c84d9b25d492c85cfa6a949716914808e741112d"
+    },
+    {
+      "name": "bench-crunchy-3.png",
+      "bytes": 217778,
+      "sha256": "e4fc80bd12a0d0367a330cd7eea6653059a5101f810571ef14e274a7530e7440"
+    },
+    {
+      "name": "bench-crunchy-3.json",
+      "bytes": 13025,
+      "sha256": "fe651c8090773fa49ca22e94722539eddd8ed43ab795075ed1c4c4d9bccf7e90"
+    },
+    {
+      "name": "bench-states-result.json",
+      "bytes": 89834,
+      "sha256": "0676efbe1481b62cb04aec3cdb1d5cdd4201da60c25bffd6843e2bb3beedb067"
+    },
+    {
+      "name": "qa-build.json",
+      "bytes": 262,
+      "sha256": "c1cdedbcedf7f077caf74c650d49292eff8baa1006b2829ae650a7f00a961ccd"
+    },
+    {
+      "name": "source-HEAD.patch",
+      "bytes": 541,
+      "sha256": "76528911e019e67f72048723dff0bae0278b75e81ad2f0055142f442cad02daa"
+    },
+    {
+      "name": "prior-action-1.png",
+      "bytes": 243234,
+      "sha256": "3cba35a97704f5431129aeef3361174ad4d4cf844c04d0d020c527d9b7ed4dcf"
+    },
+    {
+      "name": "qa-app.js.gz",
+      "bytes": 1355271,
+      "sha256": "ea4bc17f4f2c2c162b499a27f0cf6b2f1ece363e1dfae407da0b6c0b75d5c382"
+    }
+  ]
+}

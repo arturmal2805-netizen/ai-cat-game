@@ -68,7 +68,7 @@ function retainCrackChart() {
         }
       const i = (y * width + x) * 4;
       data[i] = Math.round(
-        (1 - T.MathUtils.smoothstep(second - first, 0.035, 0.11)) * 255,
+        (1 - T.MathUtils.smoothstep(second - first, 0.035, 0.17)) * 255,
       );
       data[i + 1] = Math.round(id * 255);
       data[i + 2] = Math.round(first * 180);
@@ -125,7 +125,7 @@ export function createButterShell({ root, solver, body, attach }) {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <color_fragment>",
       `#include <color_fragment>
- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(3.,2.)).rg;float crack=cell.x*smoothstep(.12,.42,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.19,.052),crack*.83);
+ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(3.,2.)).rg;float crack=cell.x*smoothstep(.09,.32,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.35,.15,.035),crack*.90);
  `,
     );
     shader.fragmentShader = shader.fragmentShader.replace(

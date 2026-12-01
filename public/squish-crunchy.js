@@ -10,24 +10,30 @@ export function createCrunchyFiller({ root, solver }) {
     sample = new Float64Array(3),
     geometry = new T.SphereGeometry(1, 12, 8),
     material = new T.MeshPhysicalMaterial({
-      color: 0xffd9f4,
+      color: 0xffffff,
       roughness: 0.18,
       metalness: 0.12,
       clearcoat: 1,
-      vertexColors: false,
+      emissive: 0x642d8b,
+      emissiveIntensity: 0.12,
     }),
     mesh = new T.InstancedMesh(geometry, material, count * 8),
     dummy = new T.Object3D();
   mesh.name = "Crunchy filler · 12 physical clusters / 96 beads";
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   mesh.castShadow = true;
+  const beadColors = [0xb64dff, 0xee7dd6, 0x9777ff, 0x82d7f6, 0xe9a7ff];
+  for (let i = 0; i < count * 8; i++)
+    mesh.setColorAt(i, new T.Color(beadColors[(i * 7 + Math.floor(i / 8)) % beadColors.length]));
   root.add(mesh);
   const [sx, sy, sz] = solver.size;
   for (let i = 0; i < count; i++) {
     const angle = i * 2.399963,
       radius = 0.42 + Math.sqrt((i % 5) / 5) * sx * 0.24;
     rest[i * 3] = Math.cos(angle) * radius;
-    rest[i * 3 + 1] = 0.5 + ((i % 3) / 3) * sy * 0.46;
+    // Fill the upper crown too: beads kept below half height cannot show
+    // displacement around a paw standing on the actual ~3.3 m surface.
+    rest[i * 3 + 1] = 0.85 + ((i % 3) / 2) * sy * 0.35;
     rest[i * 3 + 2] = Math.sin(angle) * radius * 0.65;
   }
   let revision = -1,
@@ -46,7 +52,7 @@ export function createCrunchyFiller({ root, solver }) {
           p[i * 3 + 1] + ((b % 3) - 1) * 0.11,
           p[i * 3 + 2] + Math.sin(a) * r,
         );
-        dummy.scale.setScalar(0.065 + (b % 3) * 0.018);
+        dummy.scale.setScalar(0.13 + (b % 3) * 0.022);
         dummy.updateMatrix();
         mesh.setMatrixAt(i * 8 + b, dummy.matrix);
       }
@@ -82,8 +88,8 @@ export function createCrunchyFiller({ root, solver }) {
             d = Math.hypot(dx, dy, dz),
             w = Math.max(0, 1 - d / (c.radius * 1.8)),
             planar = Math.hypot(dx, dz) || 1;
-          target[q] += (dx / planar) * w * 0.3;
-          target[q + 2] += (dz / planar) * w * 0.3;
+          target[q] += (dx / planar) * w * 0.5;
+          target[q + 2] += (dz / planar) * w * 0.5;
         }
       }
     accumulator += Math.min(0.1, Math.max(0, dt));
@@ -92,7 +98,9 @@ export function createCrunchyFiller({ root, solver }) {
       accumulator -= 1 / 60;
       energy = 0;
       for (let i = 0; i < p.length; i++) {
-        v[i] = (v[i] + ((target[i] - p[i]) * 65) / 60) * Math.exp(-9 / 60);
+        // Heavy bead packs keep moving after the paw lifts; the previous
+        // fast spring snapped them back before the player could read refill.
+        v[i] = (v[i] + ((target[i] - p[i]) * 4) / 60) * Math.exp(-1.8 / 60);
         p[i] += v[i] / 60;
         energy += v[i] * v[i];
       }

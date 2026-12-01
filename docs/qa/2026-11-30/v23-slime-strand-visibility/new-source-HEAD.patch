@@ -1,0 +1,82 @@
+diff --git a/public/squish-slime.js b/public/squish-slime.js
+index 3281d2a..21d30c3 100644
+--- a/public/squish-slime.js
++++ b/public/squish-slime.js
+@@ -1,4 +1,5 @@
+ import * as T from "three";
++const FILAMENT_BASE_RADIUS = 0.12;
+ // Local XPBD viscous filaments. Endpoints are the actual deforming cage skin and
+ // the held grip, not independent looping animations. All buffers/pools are fixed.
+ export class SlimeFilament {
+@@ -9,7 +10,7 @@ export class SlimeFilament {
+     this.velocity = new Float64Array(n * 3);
+     this.lambda = new Float64Array(n - 1);
+     this.restLength = 0.4;
+-    this.radius = 0.06;
++    this.radius = FILAMENT_BASE_RADIUS;
+     this.active = false;
+     this.age = 0;
+     this.releasing = false;
+@@ -87,7 +88,7 @@ export class SlimeFilament {
+         }
+       }
+     this.radius =
+-      0.06 * Math.sqrt(this.restLength / Math.max(this.restLength, length));
++      FILAMENT_BASE_RADIUS * Math.sqrt(this.restLength / Math.max(this.restLength, length));
+     this.age += dt;
+   }
+ }
+@@ -265,7 +266,7 @@ export function createSlimeFilaments({ root, solver, material }) {
+         const f = pool[i];
+         if (!f.active || f.releasing || !f.attachment || f.attachment.detached) continue;
+         f.b.copy(f.attachment.end);
+-        f.radius = 0.06 * Math.sqrt(f.restLength / Math.max(f.restLength, f.a.distanceTo(f.b)));
++        f.radius = FILAMENT_BASE_RADIUS * Math.sqrt(f.restLength / Math.max(f.restLength, f.a.distanceTo(f.b)));
+         if (f.a.distanceTo(f.b) / f.restLength > solver.dynamicProfile.strandBreakThreshold ||
+           f.attachment.force >= f.attachment.maximumForce) {
+           f.attachment.detached = true;
+diff --git a/public/squish-test-scene.js b/public/squish-test-scene.js
+index 797a71d..654b3dd 100644
+--- a/public/squish-test-scene.js
++++ b/public/squish-test-scene.js
+@@ -316,8 +316,10 @@ export function createSquishTestScene({
+         angle = Math.max(0, time - 3) * 0.65;
+       s.setContact("test-grip", {
+         kind: twist ? "twist" : "stretch",
+-        point: [0.8, 3.1, 0.4],
+-        displacement: [0.6, Math.min(1.5, (time - 1) * 0.75), 0.3],
++        // Withdraw from the camera-facing skin so the fixed front QA view
++        // can actually inspect the physical strands and their shared film.
++        point: [0.8, 3.1, 1.0],
++        displacement: [0.6, Math.min(1.5, (time - 1) * 0.75), 1.35],
+         twist: twist ? angle : 0,
+         force: 100,
+         radius: 1.1,
+diff --git a/test/squish-advanced.test.mjs b/test/squish-advanced.test.mjs
+index b330061..a5ac278 100644
+--- a/test/squish-advanced.test.mjs
++++ b/test/squish-advanced.test.mjs
+@@ -62,7 +62,7 @@ test("XPBD filament sags under gravity, thins by volume and pins both physical e
+     b.x = 0.4 + (i / 120) * 1.4;
+     f.step(1 / 60, a, b);
+   }
+-  assert(f.radius < 0.045);
++  assert(f.radius < 0.09);
+   assert(Math.abs(f.radius ** 2 * a.distanceTo(b) - initialVolume) < 1e-7);
+   assert(f.position[13] < 0.25, "middle sags below the straight segment");
+   assert.deepEqual(Array.from(f.position.slice(0, 3)), a.toArray());
+diff --git a/test/squish-native-adhesion.test.mjs b/test/squish-native-adhesion.test.mjs
+index a4e4c56..53eeb96 100644
+--- a/test/squish-native-adhesion.test.mjs
++++ b/test/squish-native-adhesion.test.mjs
+@@ -64,8 +64,8 @@ test("loaded original paw withdraws into the existing XPBD pool, thins, tears, s
+           near(new T.Vector3(...strand.endpoint).distanceTo(toe), 0, 1e-7);
+           const root = f.toy.localToWorld(new T.Vector3(...strand.root));
+           near(root.y, f.toy.userData.surface(root.x, root.z), 1e-6);
+-          if (strand.length > strand.restLength) near(strand.radius ** 2 * strand.length, 0.06 ** 2 * strand.restLength, 1e-8);
+-          thinned ||= strand.radius < 0.045;
++          if (strand.length > strand.restLength) near(strand.radius ** 2 * strand.length, 0.12 ** 2 * strand.restLength, 1e-8);
++          thinned ||= strand.radius < 0.09;
+         }
+       }
+       if (attachment?.phase === "shake") shook ||= Math.abs(f.leg.rotation.x) > 0.01;

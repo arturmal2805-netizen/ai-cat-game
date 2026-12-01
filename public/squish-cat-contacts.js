@@ -148,7 +148,7 @@ export function createSquishCatContacts() {
         // One native front paw withdraws; the other three retain the full
         // compressive COM load. A detached paw shakes only after real tension.
         const a = p.adhesion;
-        p.swing = Math.min(0.46, Math.max(0, age) * 0.65) /
+        p.swing = Math.min(0.75, Math.max(0, age) * 0.85) /
           (1 + 3 * p.stickyResistance + a.force / 10);
         if (a.phase === "shake") {
           const fade = Math.max(0, 1 - a.shakeTime / 0.55);
@@ -273,11 +273,12 @@ export function createSquishCatContacts() {
       }
       const supports = v.paws.supports;
       supports.length = 0;
+      const supportReach = v.toy.userData.material === "foam" ? 0.32 : 0.13;
       for (const p of v.paws) {
         measure(p);
         p.supportShare = 0;
         p.supportHit = v.toy.userData.surfaceInfo(p.point.x, p.point.z);
-        if (p.swing <= 0.04 && p.supportHit && p.point.y - p.supportHit.y <= 0.13)
+        if (p.swing <= 0.04 && p.supportHit && p.point.y - p.supportHit.y <= supportReach)
           supports.push(p);
       }
       distributeSupportLoad(supports, nativeCatCenterOfMass(v.model));
@@ -337,7 +338,7 @@ export function createSquishCatContacts() {
           const length = a.root.distanceTo(a.end),
             speed = a.end.distanceTo(a.previousEnd) / Math.max(1 / 120, Math.min(dt, 1 / 15)),
             extension = Math.max(0, length - a.restLength),
-            tension = solver.dynamicProfile.surfaceAdhesion * (30 * extension + 0.15 * speed),
+            tension = solver.dynamicProfile.surfaceAdhesion * (20 * extension + 0.12 * speed),
             maximum = 8 * solver.dynamicProfile.surfaceAdhesion;
           a.force = Math.min(maximum, tension);
           a.maximumForce = maximum;
@@ -361,7 +362,7 @@ export function createSquishCatContacts() {
             }
           }
         }
-        if (p.swing > 0.04 || target === null || p.point.y - target > 0.13) {
+        if (p.swing > 0.04 || target === null || p.point.y - target > supportReach) {
           p.initialized = false;
           p.grip = null;
           continue;
@@ -411,9 +412,14 @@ export function createSquishCatContacts() {
             -localNormal.y * 0.45,
             shear.z - localNormal.z * 0.45,
           ],
-          footprintRadius: Math.sqrt(0.035 / Math.PI) * 1.8,
+          footprintRadius: v.toy.userData.material === "foam"
+            ? 0.28
+            : Math.sqrt(0.035 / Math.PI) * 1.8,
           orientation: v.carrier.rotation.y,
-          radius: 0.65,
+          // Material-specific transmission through the coarse cage. The
+          // actual paw pressure area remains 0.035 m² below; spreading its
+          // effect over more cage nodes does not manufacture extra force.
+          radius: solver.dynamicProfile.contactRadius,
           force,
           physicalLoad: true,
           contactArea: 0.035,
@@ -500,7 +506,8 @@ export function createSquishCatContacts() {
         // triangle plane along that axis, including its horizontal toe motion.
         p.leg.position.y += T.MathUtils.clamp(
           ((y - p.point.y) * hit.normal.y) / Math.max(0.2 * scale, axisNormal),
-          -0.14 / scale, 0.14 / scale,
+          -(v.toy.userData.material === "jelly" ? 0.24 : 0.14) / scale,
+          (v.toy.userData.material === "jelly" ? 0.24 : 0.14) / scale,
         );
         refresh(v.model);
         measure(p);

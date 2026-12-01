@@ -1,0 +1,237 @@
+{
+  "native": {
+    "frames": 65,
+    "attachedFrames": 1,
+    "peakLength": 0.1667680497264615,
+    "tears": 0
+  },
+  "actor": "original createCat factory; isolated temporary test actor, not player replacement",
+  "paws": [
+    {
+      "id": "v23-native-slime",
+      "paw": 0,
+      "point": [
+        3059.715293008285,
+        -446.87177559167577,
+        1074.6196289357542
+      ],
+      "surface": -446.87177559167577,
+      "error": 0,
+      "contact": true,
+      "force": 38.011805690462566,
+      "area": 0.035,
+      "stickyResistance": 0.03956631749616471,
+      "material": "slime"
+    },
+    {
+      "id": "v23-native-slime",
+      "paw": 2,
+      "point": [
+        3060.2687830550967,
+        -446.86570399307766,
+        1074.6294906695186
+      ],
+      "surface": -446.86570399307766,
+      "error": 0,
+      "contact": true,
+      "force": 2.0072427868694063,
+      "area": 0.035,
+      "stickyResistance": 0.04068894130192202,
+      "material": "slime"
+    },
+    {
+      "id": "v23-native-slime",
+      "paw": 3,
+      "point": [
+        3060.235667266436,
+        -446.88311711598266,
+        1075.4182286641
+      ],
+      "surface": -446.88311711598266,
+      "error": 0,
+      "contact": true,
+      "force": 43.36595152266804,
+      "area": 0.035,
+      "stickyResistance": 0.04464446030079887,
+      "material": "slime"
+    }
+  ],
+  "filaments": {
+    "active": 3,
+    "tears": 0,
+    "filaments": [
+      {
+        "length": 0.15603615273585936,
+        "radius": 0.08592382911055231,
+        "restLength": 0.08,
+        "finite": true,
+        "endpoint": [
+          -0.23227352720687122,
+          3.124171166055419,
+          0.43565500587214956
+        ],
+        "root": [
+          -0.38227352720696217,
+          3.0811911595340007,
+          0.43565500587214956
+        ],
+        "releasing": false,
+        "nativePaw": true
+      },
+      {
+        "length": 0.05519150355308966,
+        "radius": 0.12,
+        "restLength": 0.08,
+        "finite": true,
+        "endpoint": [
+          -0.23227352720687122,
+          3.124171166055419,
+          0.43565500587214956
+        ],
+        "root": [
+          -0.23227352720687122,
+          3.068979662502329,
+          0.43565500587214956
+        ],
+        "releasing": false,
+        "nativePaw": true
+      },
+      {
+        "length": 0.1667680497264615,
+        "radius": 0.08311316380583296,
+        "restLength": 0.08,
+        "finite": true,
+        "endpoint": [
+          -0.23227352720687122,
+          3.124171166055419,
+          0.43565500587214956
+        ],
+        "root": [
+          -0.08227352720678027,
+          3.0512905622603057,
+          0.43565500587214956
+        ],
+        "releasing": false,
+        "nativePaw": true
+      }
+    ]
+  },
+  "solver": {
+    "sleeping": false,
+    "particles": 343,
+    "constraints": 3150,
+    "contacts": 4,
+    "materialClass": "viscoplastic-solid",
+    "materialId": "slime-soft",
+    "staticLoad": 83.38500000000002,
+    "adhesiveLoad": 0.27864198481289804,
+    "impactEvents": 0,
+    "totalImpactImpulse": 0,
+    "accumulatedCreep": 0.08566375825412681,
+    "plasticStrain": 0.0171154437266761,
+    "plasticDisplacement": 0.07530795239737484,
+    "dynamicContacts": [
+      {
+        "id": "v23-native-slime:paw:0",
+        "catId": "v23-native-slime",
+        "squishId": "2b5f72fb-7f27-4d6e-bc6f-01fd2573a7ce",
+        "activeState": "active",
+        "limbId": "paw:0",
+        "force": 38.011805690462566,
+        "area": 0.035,
+        "contactStartTime": 0,
+        "contactDuration": 1.0833333333333344,
+        "accumulatedCreep": 0.04745447440606765,
+        "accumulatedPlasticStrain": 0.012772578616242177,
+        "equilibriumDepth": 0.7223380375264834,
+        "sinkVelocity": 0.054351935223020675,
+        "impactImpulse": 0,
+        "pendingImpactImpulse": 0,
+        "impactEvents": 0,
+        "impactOffset": 0,
+        "impactVelocity": 0,
+        "supportFloor": 0,
+        "targetEquilibriumDepth": 0.7223380375264834
+      },
+      {
+        "id": "v23-native-slime:paw:2",
+        "catId": "v23-native-slime",
+        "squishId": "2b5f72fb-7f27-4d6e-bc6f-01fd2573a7ce",
+        "activeState": "active",
+        "limbId": "paw:2",
+        "force": 2.0072427868694063,
+        "area": 0.035,
+        "contactStartTime": 0,
+        "contactDuration": 1.0833333333333344,
+        "accumulatedCreep": 0.048713198452842464,
+        "accumulatedPlasticStrain": 0.013105018755853647,
+        "equilibriumDepth": 0.023425968090914958,
+        "sinkVelocity": 0.05063134468193467,
+        "impactImpulse": 0,
+        "pendingImpactImpulse": 0,
+        "impactEvents": 0,
+        "impactOffset": 0,
+        "impactVelocity": 0,
+        "supportFloor": 0,
+        "targetEquilibriumDepth": 0.023425968090914958
+      },
+      {
+        "id": "v23-native-slime:paw:3",
+        "catId": "v23-native-slime",
+        "squishId": "2b5f72fb-7f27-4d6e-bc6f-01fd2573a7ce",
+        "activeState": "active",
+        "limbId": "paw:3",
+        "force": 43.36595152266804,
+        "area": 0.035,
+        "contactStartTime": 0,
+        "contactDuration": 1.0833333333333344,
+        "accumulatedCreep": 0.05355412347221634,
+        "accumulatedPlasticStrain": 0.014424359167542564,
+        "equilibriumDepth": 0.8272691189865934,
+        "sinkVelocity": 0.061873740041295394,
+        "impactImpulse": 0,
+        "pendingImpactImpulse": 0,
+        "impactEvents": 0,
+        "impactOffset": 0,
+        "impactVelocity": 0,
+        "supportFloor": 0,
+        "targetEquilibriumDepth": 0.8272691189865934
+      }
+    ],
+    "steps": 65,
+    "time": 1.0833333333333344,
+    "volumeRatio": 0.9961979554993874,
+    "minTetRatio": 0.9159152632379471,
+    "maxDeformation": 0.28337818182351376,
+    "maxStrain": 0.07938500548411646,
+    "damage": 0,
+    "faults": 0,
+    "limitedSteps": 0,
+    "lastPhysicsMs": 13.699999988079071,
+    "droppedTime": 0
+  },
+  "renderer": {
+    "frame": 20,
+    "calls": 128,
+    "triangles": 4577477,
+    "points": 0,
+    "lines": 0
+  },
+  "glErrors": {
+    "before": [],
+    "after": []
+  },
+  "camera": {
+    "eye": [
+      3060,
+      -443.748,
+      1085
+    ],
+    "target": [
+      3060,
+      -447.548,
+      1075
+    ],
+    "fov": 42
+  }
+}
