@@ -118,6 +118,54 @@ test("three jumps stay on a rebounding squish instead of passing through its mov
     assert(Math.abs(actor.position.y - surface) < 1e-6);
   }
 });
+test("repeated jumps land on the actual deforming Jelly, Butter, Crunchy and Giant meshes", () => {
+  for (const material of ["jelly", "butter", "crunchy", "giant"]) {
+    const interior = new T.Group(), toy = createSquishToy({ material });
+    interior.add(toy);
+    interior.userData = { toys: [toy] };
+    const actor = { position: new T.Vector3(0, toy.userData.surface(0, 0), 0), yaw: 0 };
+    const nav = createSquishNavigation({ getInterior: () => interior, floor: 0, inside: () => true });
+    const manual = createSquishManual({
+      getActor: () => actor, getNavigation: () => nav, isActive: () => true,
+      getRadius: () => 0.3, floor: 0,
+    });
+    const input = { forward: 0, side: 0, heading: 0 };
+    try {
+      for (let jump = 0; jump < 3; jump++) {
+        manual.transport({ ...input, jump: true });
+        let peak = actor.position.y, landed = false;
+        for (let frame = 0; frame < 160; frame++) {
+          manual.update(1 / 60);
+          const pose = manual.frame;
+          actor.position.copy(pose.position);
+          if (frame === 0) manual.transport({ ...input, jump: false });
+          peak = Math.max(peak, pose.position.y);
+          const s = toy.userData.solver;
+          if (!manual.airborne) {
+            s.setContact("cat", {
+              point: [0, toy.userData.restSurfaceHeight(0, 0), 0],
+              physicalLoad: true, force: 8.5 * 9.81, effectiveMass: 8.5,
+              radius: s.dynamicProfile.contactRadius,
+            });
+          } else s.release("cat");
+          s.step(1 / 60);
+          toy.userData.update(1 / 60);
+          if (frame > 20 && !manual.airborne) {
+            landed = true;
+            assert(pose.squish?.toy === toy, `${material} jump ${jump + 1} missed its soft surface`);
+            const actualGround = nav.ground(actor.position, 0.3).y;
+            assert(Math.abs(actor.position.y - actualGround) < 0.3,
+              `${material} jump ${jump + 1}: actor ${actor.position.y}, surface ${actualGround}`);
+            break;
+          }
+        }
+        assert(peak > toy.userData.surface(0, 0) + 1, `${material} jumped`);
+        assert(landed, `${material} jump ${jump + 1} landed`);
+      }
+      assert.equal(toy.userData.solver.diagnostics().faults, 0, material);
+    } finally { toy.userData.dispose(); }
+  }
+});
 test("raw jump height avoids edge samples while collision support still checks edges", () => {
   const interior = new T.Group();
   const toy = new T.Group();
