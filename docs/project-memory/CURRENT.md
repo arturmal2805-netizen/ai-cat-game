@@ -1,5 +1,21 @@
 # Текущий статус
 
+## Активная оптимизация: Warehouse contact surface, 2026-12-01
+
+Проверенный live `main` перед этой работой: merge **0e32f2117575b51b796d0db89006f2a351d53d4e**,
+workflow [46599080822](https://github.com/arturmal2805-netizen/ai-cat-game/actions/runs/46599080822)
+test/deploy/pages SUCCESS; live JS SHA256 `f7f3c6323fb0db4fe9b0a0399b2e14b568a56d3ff2af56ad2bc71730418b7120`.
+Новая работа в отдельном worktree `/workspace/chichi-warehouse-contact-perf`,
+ветка `codex/warehouse-contact-perf`; пользовательская ветка `work` не менялась.
+Отчёт игрока после перехода к Warehouse: 7,05 FPS за короткие 4,4 с, крупная
+пауза 1,35 с. Контактные запросы к деформированной поверхности ускорены
+пространственным индексом; точные замеры и ограничения —
+`docs/qa/2026-12-01/warehouse-surface-index.md`. Node22 native/паритетные
+тесты прошли. Браузерный Jelly action bench прошёл, четыре кадра попиксельно
+совпали с прежним релизом; архив и SHA — в той же QA-папке. Полная CI-проверка
+ещё в работе. Не объявлять
+аппаратный FPS улучшенным до нового сопоставимого отчёта.
+
 ## Активная работа: V23.1 Squish Warehouse, 2026-11-30
 
 Релизная ветка `codex/v23-squish-physics` основана на актуальном при начале

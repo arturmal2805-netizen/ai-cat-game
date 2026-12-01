@@ -1,0 +1,55 @@
+{
+  "status": "PASS: original-cat four-state browser bench; all frames pixel-identical to prior released Jelly action captures",
+  "sourceHead": "0e32f2117575b51b796d0db89006f2a351d53d4e",
+  "sourceOverlay": "source-HEAD.patch plus source-files.json (untracked module included)",
+  "qaBundleSha256": "89f2c3ee231bf08bb07814e4f795d6e00e1d7ac4ddb780ceb7d8f4b91ad2cedf",
+  "frames": [
+    {
+      "state": 0,
+      "prior": "2026-11-30/v23-jelly-impact-wave/jelly-action-0.png",
+      "sha256": "5c2526efedfd541ea6bb2cb90973618ea3cffe8e3e9aa6bb5a9b1f0f04e026f8",
+      "pixelIdentical": true
+    },
+    {
+      "state": 1,
+      "prior": "2026-11-30/v23-jelly-impact-wave/jelly-action-1.png",
+      "sha256": "f60698575ef11933a2d9c92d5d9f6e4e91f34d5b7a9830506426aa53301da0af",
+      "pixelIdentical": true
+    },
+    {
+      "state": 2,
+      "prior": "2026-11-30/v23-jelly-impact-wave/jelly-action-2.png",
+      "sha256": "c8566a80cc2273524a21f9434b0aad1787d52dfcafd897e9244d43674e05ca20",
+      "pixelIdentical": true
+    },
+    {
+      "state": 3,
+      "prior": "2026-11-30/v23-jelly-impact-wave/jelly-action-3.png",
+      "sha256": "75aa0d27b6af56a3ed0e961cf865b104dac55358887d8dfe6d89282c0a4b1e78",
+      "pixelIdentical": true
+    }
+  ],
+  "files": {
+    "bench-states-result.json": {
+      "sha256": "01da91735e3fe39074fccc4e5b597172aad1b5aba06ec0629afa3c54360469c2",
+      "bytes": 73974
+    },
+    "qa-build.json": {
+      "sha256": "6432058be60f2f199f8f6aaa035d8983d095d3618de2480c119ec709cb990add",
+      "bytes": 356
+    },
+    "qa-app.js.gz": {
+      "sha256": "1ab1155259f1bcd39e8d3e2780c8761bd590d46c1158015426d2363434303d2f",
+      "bytes": 1352217
+    },
+    "source-HEAD.patch": {
+      "sha256": "cc429b05649357c7dfc8a46422145e6672dfa1ddb3a2643951bc2b3059064d13",
+      "bytes": 2225
+    },
+    "source-files.json": {
+      "sha256": "11e805f5d2fab44d8dca1abfb8346f3e7cc0899b59566e39f320e1279961315b",
+      "bytes": 47573
+    }
+  },
+  "limits": "Chromium SwiftShader proves deterministic visual/contact parity, not Apple M2 FPS improvement"
+}

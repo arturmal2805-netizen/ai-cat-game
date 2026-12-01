@@ -1,0 +1,8 @@
+{
+  "sha256": "89f2c3ee231bf08bb07814e4f795d6e00e1d7ac4ddb780ceb7d8f4b91ad2cedf",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "0e32f2117575b51b796d0db89006f2a351d53d4e",
+  "dirty": " M public/index.html\n M public/squish-model.js\n?? public/squish-surface-probe.js\n?? test/squish-surface-probe.test.mjs\n",
+  "sourceOverlay": "source-HEAD.patch"
+}
