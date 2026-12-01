@@ -4,11 +4,20 @@
 export class JellyImpactWaves {
   constructor() {
     this.events = [];
+    this.grips = [];
     this.seen = new WeakMap();
   }
 
   sync(solver) {
+    let gripCount = 0;
     for (const contact of solver.contacts.values()) {
+      if (contact.jellyGrip && gripCount < 4) {
+        const grip = this.grips[gripCount] || (this.grips[gripCount] = {});
+        grip.x = contact.jellyGrip.x;
+        grip.z = contact.jellyGrip.z;
+        grip.extension = Math.min(0.23, contact.jellyGrip.extension);
+        gripCount++;
+      }
       if (!contact.physicalLoad || !contact.dynamic) continue;
       const count = contact.dynamic.impactEvents || 0;
       if (count <= (this.seen.get(contact) || 0)) continue;
@@ -25,7 +34,8 @@ export class JellyImpactWaves {
     }
     while (this.events.length && solver.time - this.events[0].time > 2.4)
       this.events.shift();
-    return this.events.length > 0;
+    this.grips.length = gripCount;
+    return this.events.length > 0 || gripCount > 0;
   }
 
   sample(x, z, time) {
@@ -38,15 +48,20 @@ export class JellyImpactWaves {
       const envelope = Math.exp(-phase * phase / 0.19 - age * 1.2);
       displacement += event.amplitude * envelope * Math.sin(phase * 9.4);
     }
-    return Math.max(-0.12, Math.min(0.12, displacement));
+    for (const grip of this.grips) {
+      const r2 = (x - grip.x) ** 2 + (z - grip.z) ** 2;
+      if (r2 < 0.36) displacement += grip.extension * 0.78 * Math.exp(-r2 / 0.07);
+    }
+    return Math.max(-0.12, Math.min(0.2, displacement));
   }
 
   get active() {
-    return this.events.length > 0;
+    return this.events.length > 0 || this.grips.length > 0;
   }
 
   reset() {
     this.events.length = 0;
+    this.grips.length = 0;
     this.seen = new WeakMap();
   }
 }

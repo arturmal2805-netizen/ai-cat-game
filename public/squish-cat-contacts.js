@@ -40,6 +40,7 @@ function pawMarkers(model) {
           sample: new Float64Array(3),
           force: 0, shakeTime: 0, detached: false,
         },
+        jellyGrip: { attached: false, age: 0, anchor: new T.Vector3(), end: new T.Vector3() },
       });
   }
   const body = model.userData.body;
@@ -160,7 +161,7 @@ export function createSquishCatContacts() {
       p.leg.position.y += p.swing;
     }
     refresh(model);
-    pending.push({ id, model, carrier, toy, age, paws, acting });
+    pending.push({ id, model, carrier, toy, age, paws, acting, reduced });
   }
   function flush(dt, toys) {
     diagnostic.length = 0;
@@ -278,7 +279,13 @@ export function createSquishCatContacts() {
         measure(p);
         p.supportShare = 0;
         p.supportHit = v.toy.userData.surfaceInfo(p.point.x, p.point.z);
-        if (p.swing <= 0.04 && p.supportHit && p.point.y - p.supportHit.y <= supportReach)
+        const risingJellyToe = v.toy.userData.material === "jelly" &&
+          v.acting.state === "ManualWalk" && v.acting.walking &&
+          !v.reduced && p.leg.position.z > 0 &&
+          p.supportHit && p.point.y - p.supportHit.y > 0.025;
+        if (p.swing <= 0.04 && p.supportHit &&
+          p.point.y - p.supportHit.y <= supportReach &&
+          !risingJellyToe && !p.jellyGrip.attached)
           supports.push(p);
       }
       distributeSupportLoad(supports, nativeCatCenterOfMass(v.model));
@@ -362,7 +369,53 @@ export function createSquishCatContacts() {
             }
           }
         }
-        if (p.swing > 0.04 || target === null || p.point.y - target > supportReach) {
+        // The original skinned front toe lifts a small patch of Jelly while
+        // walking. Keep it in the same finite contact pool and release on the
+        // next swing; no extra cat rig, invisible collider or rope is created.
+        const jelly = p.jellyGrip,
+          jellyKey = v.id + ":jelly:paw:" + p.index,
+          toeLift = target === null ? Infinity : p.point.y - target,
+          canGripJelly = v.toy.userData.material === "jelly" &&
+            v.acting.state === "ManualWalk" && v.acting.walking &&
+            !v.reduced && p.leg.position.z > 0;
+        if (!jelly.attached && canGripJelly && prior?.physicalLoad &&
+          p.initialized && toeLift > 0.025 && toeLift < 0.2) {
+          jelly.anchor.fromArray(prior.point);
+          jelly.attached = true;
+          jelly.age = 0;
+          solver.release(v.id + ":paw:" + p.index);
+        }
+        if (jelly.attached) {
+          jelly.age += Math.min(Math.max(dt, 0), 1 / 15);
+          if (!canGripJelly || target === null || toeLift > 0.36 ||
+            toeLift < -0.08 || (jelly.age > 0.05 && toeLift < 0.015) ||
+            jelly.age > 0.34) {
+            jelly.attached = false;
+          } else {
+            v.toy.worldToLocal(jelly.end.copy(p.point));
+            const extension = Math.max(0, toeLift),
+              force = Math.min(42, 18 + extension * 100),
+              accepted = solver.setContact(jellyKey, {
+                kind: "stretch", point: jelly.anchor.toArray(),
+                displacement: [
+                  T.MathUtils.clamp(jelly.end.x - jelly.anchor.x, -0.15, 0.15),
+                  T.MathUtils.clamp(jelly.end.y - jelly.anchor.y, -0.25, 0.34),
+                  T.MathUtils.clamp(jelly.end.z - jelly.anchor.z, -0.15, 0.15),
+                ],
+                radius: 0.7, force, physicalLoad: false,
+                effectiveMass: 0, impactVelocity: 0, supportShare: 0,
+                catId: v.id, limbId: "jelly:paw:" + p.index,
+                squishId: v.toy.uuid,
+              });
+            if (accepted) {
+              const grip = solver.contacts.get(jellyKey);
+              grip.jellyGrip = { x: jelly.anchor.x, z: jelly.anchor.z, extension };
+              keys.push(jellyKey);
+            } else jelly.attached = false;
+          }
+        }
+        if (p.swing > 0.04 || target === null ||
+          p.point.y - target > supportReach || jelly.attached) {
           p.initialized = false;
           p.grip = null;
           continue;

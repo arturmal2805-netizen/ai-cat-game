@@ -52,7 +52,7 @@ export function createSquishManual({
         : { ride: true, crouch: Math.min(0.13, impact * 0.018) },
       squish:
         !airborne && ground?.toy
-          ? { toy: ground.toy, age: clock, state: "ManualWalk", impact }
+          ? { toy: ground.toy, age: clock, state: "ManualWalk", walking: !!frame?.walking, impact }
           : null,
     };
   }
