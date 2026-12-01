@@ -8,6 +8,7 @@ import { createButterShell } from "./squish-butter.js";
 import { createSlimeFilaments } from "./squish-slime.js";
 import { createSlimeCoalescence } from "./squish-slime-merge.js";
 import { cloudFleeceGeometry, shapeCloudRestGeometry } from "./squish-cloud-geometry.js";
+import { createSquishSurfaceProbe } from "./squish-surface-probe.js";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { SquishSoftBody } from "./squish-soft-body.js";
@@ -529,32 +530,9 @@ export function createSquishToy({
     for (const binding of gpuBindings) binding.update();
     for (const e of effects) e.update(dt);
   };
-  const ray = new T.Raycaster(),
-    down = new T.Vector3(0, -1, 0);
-  const surfaceInfo = (worldX, worldZ) => {
-    root.updateWorldMatrix(true, true);
-    ray.set(
-      new T.Vector3(
-        worldX,
-        root.getWorldPosition(new T.Vector3()).y + size[1] + 2,
-        worldZ,
-      ),
-      down,
-    );
-    const hits = ray.intersectObjects(meshes.slice(0, pad ? 1 : 2), false);
-    const hit = hits[0];
-    if (!hit) return null;
-    return {
-      y: hit.point.y,
-      point: hit.point,
-      normal: hit.face.normal
-        .clone()
-        .applyMatrix3(new T.Matrix3().getNormalMatrix(hit.object.matrixWorld))
-        .normalize(),
-      collider: hit.object.uuid,
-    };
-  };
-  const surface = (worldX, worldZ) => surfaceInfo(worldX, worldZ)?.y ?? null;
+  const { surfaceInfo, surface } = createSquishSurfaceProbe(
+    root, meshes.slice(0, pad ? 1 : 2), size,
+  );
   root.userData = {
     ...root.userData,
     solver,
