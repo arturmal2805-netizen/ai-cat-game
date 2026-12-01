@@ -6,12 +6,14 @@ import * as T from "three";
 export function bindSquishVisualLOD(meshes) {
   const time = { value: 0 },
     eye = { value: new T.Vector3(1e6, 1e6, 1e6) },
-    owned = [];
+    owned = [], bound = new WeakSet(), widened = new WeakSet();
   const media =
     typeof matchMedia === "function"
       ? matchMedia("(prefers-reduced-motion: reduce)")
       : null;
   const bind = (material) => {
+    if (bound.has(material)) return;
+    bound.add(material);
     const compile = material.onBeforeCompile,
       key = material.customProgramCacheKey();
     material.onBeforeCompile = (shader) => {
@@ -72,8 +74,11 @@ export function bindSquishVisualLOD(meshes) {
     };
     // Preserve shadow policy and immutable instance buffers; only widen bounds
     // enough to contain the 1.8cm local upper-surface motion.
-    mesh.geometry.computeBoundingSphere();
-    mesh.geometry.boundingSphere.radius += 0.018;
+    if (!widened.has(mesh.geometry)) {
+      mesh.geometry.computeBoundingSphere();
+      mesh.geometry.boundingSphere.radius += 0.018;
+      widened.add(mesh.geometry);
+    }
   }
   return {
     update(dt, position) {
