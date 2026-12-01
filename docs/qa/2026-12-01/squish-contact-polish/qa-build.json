@@ -1,0 +1,8 @@
+{
+  "sha256": "ebd8a5abbba53a5bc2e771e6821188df7fbae640218377d465c8c51c34829a5d",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "1152cc8f530b5ce80db8875c53c9344bda861841",
+  "dirty": " M public/index.html\n M scripts/audit-squish-materials.mjs\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

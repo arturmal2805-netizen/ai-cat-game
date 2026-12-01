@@ -104,7 +104,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     materialClass: "granular-filled-solid",
     // The former 42 N paw load made only a 0.16 m dent after ten seconds on
     // the 4 m QA body. Keep a firm granular skin but let sustained load move
-    // its 12 physical filler clusters far enough to read on screen.
+    // its physical filler clusters far enough to read on screen.
     effectiveStiffness: 120,
     creepRate: 0.2,
     creepTimeConstant: 8,

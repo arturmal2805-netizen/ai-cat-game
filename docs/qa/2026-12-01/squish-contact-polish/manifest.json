@@ -1,0 +1,86 @@
+{
+  "source": "original-cat browser developer bench, software Chromium, fixed 60 Hz scripted actions",
+  "build": {
+    "sha256": "ebd8a5abbba53a5bc2e771e6821188df7fbae640218377d465c8c51c34829a5d",
+    "baseline": null,
+    "node": "v22.23.5",
+    "head": "1152cc8f530b5ce80db8875c53c9344bda861841",
+    "dirty": " M public/index.html\n M scripts/audit-squish-materials.mjs\n",
+    "sourceOverlay": "source-HEAD.patch"
+  },
+  "files": {
+    "bench-butter-0.png": {
+      "sha256": "3e259084dc126a0b7444cb4aaffc3961423208463113e7d6dcfe6e471924f75f",
+      "bytes": 201768
+    },
+    "bench-butter-0.json": {
+      "sha256": "c4b90d434711f85c01c206a499b2d5e44d714a1d994beaef39983b0a1a1e5a7e",
+      "bytes": 12833
+    },
+    "bench-butter-1.png": {
+      "sha256": "bbca7d9ac71b49a7cc25739e6c2bd1d0caffabd444a0a575e9b3e77f7662e5c5",
+      "bytes": 237179
+    },
+    "bench-butter-1.json": {
+      "sha256": "13f97bbfe571612a2cb2e6f3672dfe0f406566922377a0608213ec329c86ea10",
+      "bytes": 28511
+    },
+    "bench-butter-2.png": {
+      "sha256": "6380f0d75790d01d2b8f0228d563ce2c3e97ab6047029dc5a0e761b081ab951c",
+      "bytes": 252080
+    },
+    "bench-butter-2.json": {
+      "sha256": "eb0c0b116074d85d4d827416f8762381aa07e2513b4fb9051b360b833c060484",
+      "bytes": 24922
+    },
+    "bench-butter-3.png": {
+      "sha256": "d22a0ffddd3b63c3834a3df8f90c1b5b4c9350f15d65e6a95e7c4cb9e846e442",
+      "bytes": 259764
+    },
+    "bench-butter-3.json": {
+      "sha256": "b75fc6a08cd47963c92f38828dfe7df0f5b5ae8f0d252a7b97abee025c0cc56a",
+      "bytes": 28391
+    },
+    "bench-crunchy-0.png": {
+      "sha256": "f2176a4d16e960281aa42953cf4832ba990dd6ec25f522ffdaf00e5bf993f681",
+      "bytes": 277351
+    },
+    "bench-crunchy-0.json": {
+      "sha256": "127cf51777a9074a261f89f27cf550b0f455f6b8cbfb29969ab6ac83dee4dcbc",
+      "bytes": 12767
+    },
+    "bench-crunchy-1.png": {
+      "sha256": "d82291b87182186a5539b5491bffaf475e5c5758916cdcfdeaef19d29c0be32b",
+      "bytes": 313284
+    },
+    "bench-crunchy-1.json": {
+      "sha256": "faec7ba6793992977055fabe4acae3ebd5aca60046bcd7a483097bc542c7763d",
+      "bytes": 26877
+    },
+    "bench-crunchy-2.png": {
+      "sha256": "c8bbe77c5280955ced4b582686c46c06294fa8dc73ab7b364048be204b2d9ccc",
+      "bytes": 311895
+    },
+    "bench-crunchy-2.json": {
+      "sha256": "531ee6989f31ecdb7e6b47c77a04d1d144a0e92ba4c883f61079ace9c1e5347b",
+      "bytes": 26968
+    },
+    "bench-crunchy-3.png": {
+      "sha256": "70a0a413b2a81adcc4da2a376511e5a0cd9c2de31fa3e4bd6ebdc932d32f2254",
+      "bytes": 277321
+    },
+    "bench-crunchy-3.json": {
+      "sha256": "ef1e06fc07ae8d2c70193f58fa12c7c831fd11297b2380e0dc3a5d95b82b469c",
+      "bytes": 13045
+    },
+    "bench-states-result.json": {
+      "sha256": "3ab9b9161e052f1c385d693e9a65c99549887d2353930b1ba9c020483014bc96",
+      "bytes": 196360
+    },
+    "qa-build.json": {
+      "sha256": "ec2e794d2b00441db6fab5fc01b70b6143d28b0a1639f913a2d0a0dfb4eb793a",
+      "bytes": 294
+    }
+  },
+  "referenceNote": "User reference images visible in conversation, original bytes unavailable in workspace; comparison is semantic, not pixelwise."
+}
