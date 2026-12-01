@@ -9,6 +9,8 @@ export async function auditSquishBench({
   httpErrors,
   desktop,
 }) {
+  assert(new URL(page.url()).searchParams.has("squishTest"),
+    "Bench capture requires CHICHI_PROFILE_QUERY=squishTest=1");
   if (process.env.CHICHI_SQUISH_NATIVE_SLIME) {
     const { auditSquishNativeSlime } = await import("./audit-squish-native-slime.mjs");
     return auditSquishNativeSlime({ page, review, errors, httpErrors, desktop });
