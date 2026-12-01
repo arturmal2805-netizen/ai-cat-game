@@ -182,8 +182,8 @@ export async function auditRelease({
       p = t.getWorldPosition(new q.THREE.Vector3());
     q.squishReviewMaterial = id;
     q.oceanReviewCamera = {
-      eye: [p.x + 7, p.y + 6, p.z + 10],
-      target: [p.x, p.y + 3, p.z],
+      eye: id === "giant" ? [p.x + 16, p.y + 14, p.z + 23] : [p.x + 7, p.y + 6, p.z + 10],
+      target: [p.x, p.y + (id === "giant" ? 4 : 3), p.z],
       fov: 48,
       far: 20000,
     };
