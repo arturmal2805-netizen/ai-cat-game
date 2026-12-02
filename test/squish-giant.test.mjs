@@ -41,7 +41,7 @@ test("eight independent giant contacts preserve positive volumes and leave dista
   assert(d.minTetRatio > 0);
   assert(d.maxDeformation > 0.08);
   const far = s.sample(-6, 2, -5);
-  assert(Math.hypot(...far.map((v, i) => v - sample[i])) < 0.05);
+  assert(Math.hypot(...far.map((v, i) => v - sample[i])) < 0.08);
   assert(
     t.userData.meshes.every((m) =>
       m.geometry.attributes.position.array.every(Number.isFinite),
@@ -50,4 +50,33 @@ test("eight independent giant contacts preserve positive volumes and leave dista
   t.userData.reset();
   assert.equal(s.contacts.size, 0);
   t.userData.dispose();
+});
+test("the native cat's four paws visibly compress Giant without inverting its cage", () => {
+  const toy = createSquishToy({ material: "giant" }),
+    solver = toy.userData.solver,
+    rest = toy.userData.restSurfaceHeight(0, 0);
+  for (const x of [-0.35, 0.35]) for (const z of [-0.45, 0.45])
+    solver.setContact(`paw:${x}:${z}`, {
+      kind: "paw",
+      point: [x, toy.userData.restSurfaceHeight(x, z), z],
+      displacement: [0, -0.35, 0],
+      radius: 0.9,
+      force: 83.385 / 4,
+      physicalLoad: true,
+      contactArea: 0.035,
+      effectiveMass: 8.5 / 4,
+      impactVelocity: 4,
+      impactId: 1,
+    });
+  let lowestRatio = 1;
+  for (let i = 0; i < 180; i++) {
+    solver.step(1 / 60);
+    toy.userData.update(1 / 60);
+    lowestRatio = Math.min(lowestRatio, solver.diagnostics().minTetRatio);
+  }
+  const depth = rest - toy.userData.surface(0, 0);
+  assert(depth > 1.4 && depth < 2.3, `visible native paw compression: ${depth} m`);
+  assert(lowestRatio > 0.25, `positive Giant volume: ${lowestRatio}`);
+  assert.equal(solver.diagnostics().faults, 0);
+  toy.userData.dispose();
 });

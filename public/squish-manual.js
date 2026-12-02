@@ -16,6 +16,8 @@ export function createSquishManual({
     clock = 0,
     airborne = false,
     vy = 0,
+    launchToy = null,
+    supportToy = null,
     impact = 0,
     releasing = false,
     releaseVelocity = null,
@@ -50,7 +52,7 @@ export function createSquishManual({
         : { ride: true, crouch: Math.min(0.13, impact * 0.018) },
       squish:
         !airborne && ground?.toy
-          ? { toy: ground.toy, age: clock, state: "ManualWalk", impact }
+          ? { toy: ground.toy, age: clock, state: "ManualWalk", walking: !!frame?.walking, impact }
           : null,
     };
   }
@@ -91,11 +93,16 @@ export function createSquishManual({
         z: (to.z - state.z) / time,
       };
       airborne = true;
+      launchToy = null;
+      supportToy = null;
       vy = launch;
     }
     if (!airborne && pendingJump && !releasing) {
-      vy = 9.4;
+      const assist = !ground?.toy ? nav.jumpAssist?.(state) : null;
+      vy = assist?.velocity ?? 9.4;
       airborne = true;
+      launchToy = ground?.toy || assist?.toy || null;
+      supportToy = null;
       pendingJump = false;
     }
     const old = { ...state },
@@ -108,7 +115,7 @@ export function createSquishManual({
           ...state,
           [key]: state[key] + travel,
         },
-        hit = nav.ground(candidate, radius);
+        hit = airborne ? nav.airGround?.(candidate, radius) ?? nav.ground(candidate, radius) : nav.ground(candidate, radius);
       if (!hit) continue;
       if (airborne) {
         if (hit.y <= state.y + 0.08 || hit.toy === ground?.toy)
@@ -124,34 +131,47 @@ export function createSquishManual({
     // A vertical jump or an obstructed step stays at the same exact X/Z.
     // Reuse the already sampled deformed skin instead of raycasting it again.
     if (state.x !== old.x || state.z !== old.z)
-      ground = nav.ground(state, radius);
+      ground = airborne ? nav.airGround?.(state, radius) ?? nav.ground(state, radius) : nav.ground(state, radius);
     if (airborne) {
       const prior = state.y;
       state.y += vy * h - 0.5 * 9.81 * h * h;
       vy -= 9.81 * h;
+      // A strongly rebounding soft body can rise through paws during the
+      // ascending half of a jump. Keep the launch surface beneath the cat;
+      // the normal descending contact below still handles the landing.
+      if (vy > 0 && ground?.toy && ground.toy === launchToy && state.y < ground.y)
+        state.y = ground.y;
       if (
         ground &&
         vy <= 0 &&
         state.y <= ground.y &&
-        prior >= ground.y - 0.05
+        (prior >= ground.y - 0.05 || (launchToy && launchToy === ground.toy))
       ) {
         impact = -vy;
         state.y = ground.y;
         vy = 0;
         airborne = false;
         releaseVelocity = null;
+        supportToy = ground.toy;
+        launchToy = null;
       }
     } else if (ground) {
-      if (state.y - ground.y > 0.65) {
+      if (state.y - ground.y > 0.65 && (!supportToy || supportToy !== ground.toy)) {
         airborne = true;
+        supportToy = null;
         vy = 0;
-      } else state.y = ground.y;
+      } else {
+        state.y = ground.y;
+        supportToy = ground.toy;
+      }
     }
     if (!Number.isFinite(state.y) || state.y < floor - 3) {
       state = { ...old, y: ground?.y ?? floor };
       airborne = false;
       vy = 0;
       releaseVelocity = null;
+      launchToy = null;
+      supportToy = ground?.toy || null;
     }
     const moved = Math.hypot(state.x - old.x, state.z - old.z);
     if (moved > 0.00001) {
@@ -170,6 +190,8 @@ export function createSquishManual({
         releasing = false;
         releaseVelocity = null;
         airborne = false;
+        launchToy = null;
+        supportToy = null;
         accumulator = 0;
         return;
       }
@@ -213,6 +235,8 @@ export function createSquishManual({
       state = null;
       frame = null;
       airborne = false;
+      launchToy = null;
+      supportToy = null;
       vy = 0;
       impact = 0;
       accumulator = 0;

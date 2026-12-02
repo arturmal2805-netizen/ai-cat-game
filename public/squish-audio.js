@@ -1,4 +1,5 @@
-// Warehouse-only original procedural sounds. Muted by default; no connection to
+// Warehouse-only original procedural sounds. The engine starts muted; the
+// Warehouse opts in and unlocks on the player's first trusted gesture. No connection to
 // slide audio, saved settings, network assets or a global audio context.
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const finite = (value, fallback = 0) =>
@@ -13,6 +14,7 @@ const MATERIALS = new Set([
   "butter",
   "slime",
   "crunchy",
+  "giant",
 ]);
 
 // Fixed artistic voice recipes; gains are deliberately quiet. Times are seconds
@@ -87,6 +89,34 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     hz: 2400,
     endHz: 1750,
     bursts: 6,
+  }),
+  "giant-impact": Object.freeze({
+    source: "sine", duration: 0.7, attack: 0.008, gain: 0.065,
+    hz: 92, endHz: 38,
+  }),
+  "warehouse-step": Object.freeze({
+    source: "noise", duration: 0.13, attack: 0.004, gain: 0.033,
+    filter: "bandpass", hz: 670, endHz: 330,
+  }),
+  "warehouse-soft-step": Object.freeze({
+    source: "sine", duration: 0.17, attack: 0.008, gain: 0.024,
+    hz: 190, endHz: 78,
+  }),
+  "warehouse-jump": Object.freeze({
+    source: "triangle", duration: 0.24, attack: 0.009, gain: 0.024,
+    hz: 190, endHz: 315,
+  }),
+  "warehouse-land": Object.freeze({
+    source: "sine", duration: 0.32, attack: 0.005, gain: 0.065,
+    hz: 158, endHz: 48,
+  }),
+  "warehouse-entry": Object.freeze({
+    source: "triangle", duration: 0.55, attack: 0.025, gain: 0.028,
+    hz: 420, endHz: 620,
+  }),
+  "warehouse-submarine": Object.freeze({
+    source: "triangle", duration: 0.8, attack: 0.04, gain: 0.025,
+    hz: 112, endHz: 58,
   }),
 });
 
@@ -224,6 +254,8 @@ export function createSquishAudioEventSampler({
                 ? "cloud-rustle"
                 : material === "crunchy"
                   ? "crunchy-beads"
+                  : material === "giant"
+                    ? "giant-impact"
                   : material === "slime"
                     ? "slime-stretch"
                     : null;
@@ -358,7 +390,7 @@ export function createSquishAudioEventSampler({
   };
 }
 
-export function createSquishAudio(element, audioWindow = globalThis) {
+export function createSquishAudio(element, audioWindow = globalThis, { ambient = false } = {}) {
   const sampler = createSquishAudioEventSampler();
   // Fixed four-slot voice bookkeeping. Nodes are allocated only for an event;
   // disabled, hidden, suspended and unchanged static frames create no audio work.
@@ -370,6 +402,10 @@ export function createSquishAudio(element, audioWindow = globalThis) {
   }));
   let context = null,
     noise = null,
+    ambientSource = null,
+    ambientGain = null,
+    ambientHarmony = null,
+    ambientHarmonyGain = null,
     enabled = false,
     disposed = false,
     lastGesture = -Infinity;
@@ -398,6 +434,38 @@ export function createSquishAudio(element, audioWindow = globalThis) {
       } catch {}
       finish(voice);
     }
+  }
+  function stopAmbient() {
+    if (!ambientSource) return;
+    try { ambientSource.stop(); } catch {}
+    ambientSource.disconnect();
+    ambientGain?.disconnect();
+    try { ambientHarmony?.stop(); } catch {}
+    ambientHarmony?.disconnect();
+    ambientHarmonyGain?.disconnect();
+    ambientSource = ambientGain = null;
+    ambientHarmony = ambientHarmonyGain = null;
+  }
+  function startAmbient() {
+    if (!ambient || ambientSource || context?.state !== "running") return;
+    try {
+      ambientSource = context.createOscillator();
+      ambientGain = context.createGain();
+      ambientSource.type = "sine";
+      ambientSource.frequency.setValueAtTime(88, context.currentTime);
+      ambientGain.gain.setValueAtTime(0.006, context.currentTime);
+      ambientSource.connect(ambientGain);
+      ambientGain.connect(context.destination);
+      ambientSource.start();
+      ambientHarmony = context.createOscillator();
+      ambientHarmonyGain = context.createGain();
+      ambientHarmony.type = "sine";
+      ambientHarmony.frequency.setValueAtTime(132, context.currentTime);
+      ambientHarmonyGain.gain.setValueAtTime(0.0035, context.currentTime);
+      ambientHarmony.connect(ambientHarmonyGain);
+      ambientHarmonyGain.connect(context.destination);
+      ambientHarmony.start();
+    } catch { stopAmbient(); }
   }
   function unlock() {
     if (!enabled || disposed) return;
@@ -520,7 +588,7 @@ export function createSquishAudio(element, audioWindow = globalThis) {
       if (next === enabled) return enabled;
       enabled = next;
       sampler.reset();
-      if (!enabled) stopVoices();
+      if (!enabled) { stopVoices(); stopAmbient(); }
       else if (
         audioWindow.navigator?.userActivation?.isActive ||
         now() - lastGesture < 500
@@ -533,6 +601,7 @@ export function createSquishAudio(element, audioWindow = globalThis) {
       if (!visible) {
         if (wasVisible) {
           stopVoices();
+          stopAmbient();
           sampler.reset();
         }
         wasVisible = false;
@@ -540,8 +609,13 @@ export function createSquishAudio(element, audioWindow = globalThis) {
       }
       wasVisible = true;
       if (context?.state !== "running") return false;
+      startAmbient();
       const event = sampler.sample(dt, measurements, true);
       return event ? play(event) : false;
+    },
+    playCue(kind, intensity = 1) {
+      return enabled && !disposed && !audioWindow.document?.hidden
+        ? play({ kind, intensity: clamp(intensity, 0.05, 1) }) : false;
     },
     get enabled() {
       return enabled;
@@ -557,6 +631,7 @@ export function createSquishAudio(element, audioWindow = globalThis) {
         emitted: events,
         dropped,
         noiseBuffers: noise ? 1 : 0,
+        ambient: !!ambientSource,
         disposed,
       };
     },
@@ -565,6 +640,7 @@ export function createSquishAudio(element, audioWindow = globalThis) {
       disposed = true;
       enabled = false;
       stopVoices();
+      stopAmbient();
       sampler.reset();
       noise = null;
       element.removeEventListener("pointerdown", gesture, true);

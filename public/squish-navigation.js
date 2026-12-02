@@ -27,7 +27,7 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
     }
     return height;
   }
-  function query(p, radius = 0.6, from = null, { raw = false } = {}) {
+  function query(p, radius = 0.6, from = null, { raw = false, airborne = false } = {}) {
     if (!inside(p, radius)) return null;
     const interior = getInterior();
     if (!interior) return { biome: "autumn", y: floor, toy: null };
@@ -81,7 +81,7 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
     }
     // Feet may stand on the top; a capsule at floor level cannot intersect a side.
     if (!raw && edge > Math.max(y, p.y) + 0.65) return null;
-    if (!raw && Math.abs(p.y - y) > 0.65) return null;
+    if (!raw && !airborne && Math.abs(p.y - y) > 0.65) return null;
     return { biome: "autumn", y, toy };
   }
   function cameraClear(a, b) {
@@ -127,6 +127,20 @@ export function createSquishNavigation({ getInterior, floor, inside }) {
   return {
     support: query,
     ground: (p, radius = 0.6) => query(p, radius, null, { raw: true }),
+    airGround: (p, radius = 0.6) => query(p, radius, null, { raw: true, airborne: true }),
+    jumpAssist(p) {
+      const toys = getInterior()?.userData.toys || [];
+      for (const toy of toys) {
+        if (toy.userData.material !== "giant") continue;
+        toy.getWorldPosition(point);
+        const [width, , depth] = toy.userData.solver.size;
+        if (Math.abs(p.x - point.x) > width / 2 + 2.5 ||
+            Math.abs(p.z - point.z) > depth / 2 + 2.5) continue;
+        if (p.y >= point.y + 3) continue;
+        return { toy, velocity: 12.3 };
+      }
+      return null;
+    },
     cameraClear,
   };
 }

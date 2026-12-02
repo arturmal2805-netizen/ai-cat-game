@@ -9,6 +9,8 @@ export async function auditSquishBench({
   httpErrors,
   desktop,
 }) {
+  assert(new URL(page.url()).searchParams.has("squishTest"),
+    "Bench capture requires CHICHI_PROFILE_QUERY=squishTest=1");
   if (process.env.CHICHI_SQUISH_NATIVE_SLIME) {
     const { auditSquishNativeSlime } = await import("./audit-squish-native-slime.mjs");
     return auditSquishNativeSlime({ page, review, errors, httpErrors, desktop });
@@ -29,11 +31,12 @@ export async function auditSquishBench({
   });
   await page.waitForFunction(
     () => !!__lagoonQA.islands.get("autumn")?.userData.ocean?.warehouse,
+    null,
     { timeout: 240000 },
   );
   await activate(".warehouse-access");
   await activate("[data-warehouse-interior]");
-  await page.waitForFunction(() => !!__lagoonQA.warehouse().testScene, {
+  await page.waitForFunction(() => !!__lagoonQA.warehouse().testScene, null, {
     timeout: 180000,
   });
   await page.evaluate(() => {
@@ -153,6 +156,8 @@ export async function auditSquishBench({
     }
     console.log("SQUISH_BENCH_FOUR_STATES", material);
   }
+  if (errors.length || httpErrors.length)
+    console.error("SQUISH_BENCH_RESOURCE_ERRORS", JSON.stringify({ errors, httpErrors }));
   assert.deepEqual(errors, []);
   assert.deepEqual(httpErrors, []);
   await writeFile(

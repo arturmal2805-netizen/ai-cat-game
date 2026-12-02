@@ -32,7 +32,9 @@ function retainCrackChart() {
   if (crackChart) return crackChart;
   const width = 256,
     height = 256,
-    cells = 9,
+    // Large, irregular rind plates read as a broken butter crust. The former
+    // 9x chart tiled 3x2 produced a fine honeycomb even under one paw.
+    cells = 5,
     data = new Uint8Array(width * height * 4),
     hash = (x, y, k) => {
       const n =
@@ -125,7 +127,7 @@ export function createButterShell({ root, solver, body, attach }) {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <color_fragment>",
       `#include <color_fragment>
- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(3.,2.)).rg;float crack=cell.x*smoothstep(.09,.32,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.35,.15,.035),crack*.90);
+ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.10,.34,vButterDamage);if(vButterDamage>.8&&cell.y>.36&&cell.x<.45)discard;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.19,.045),crack*.9);
  `,
     );
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -141,7 +143,7 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v2-coverage";
+    "warehouse-strain-butter-shell-v4-readable-plates";
   const shell = attach(
     g,
     material,
@@ -163,6 +165,7 @@ export function createButterShell({ root, solver, body, attach }) {
       bevelSegments: 1,
     }),
     fm = new T.MeshStandardMaterial({ color: 0xffda92, roughness: 0.4 });
+  fg.scale(2, 2, 1.5);
   const fragments = new T.InstancedMesh(fg, fm, 24);
   fragments.name = "Butter physical rind fragment pool";
   fragments.castShadow = fragments.receiveShadow = true;
@@ -201,7 +204,7 @@ export function createButterShell({ root, solver, body, attach }) {
           x - patchPoints[k * 3],
           y - patchPoints[k * 3 + 1],
           z - patchPoints[k * 3 + 2],
-        ) < 0.18
+        ) < 0.32
       )
         return false;
     const f = pool.find((f) => !f.active);

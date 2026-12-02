@@ -104,7 +104,7 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     materialClass: "granular-filled-solid",
     // The former 42 N paw load made only a 0.16 m dent after ten seconds on
     // the 4 m QA body. Keep a firm granular skin but let sustained load move
-    // its 12 physical filler clusters far enough to read on screen.
+    // its physical filler clusters far enough to read on screen.
     effectiveStiffness: 120,
     creepRate: 0.2,
     creepTimeConstant: 8,
@@ -115,6 +115,16 @@ export const DYNAMIC_MATERIAL_PROFILES_V2 = Object.freeze({
     // The granular fill settles back over seconds after pressure is removed.
     shapeRecoverySpeed: 0.55,
     volumePreservation: 0.94,
+  }),
+  giant: profile("giant", {
+    // Four native paws share the cat's weight. Jelly fallback gave the 14 m
+    // hero only a shallow ~0.65 m centre dent, almost invisible in play.
+    effectiveStiffness: 9,
+    contactRadius: 1.8,
+    maximumCompression: 0.52,
+    maximumImmersion: 0.52,
+    reboundStrength: 0.42,
+    shapeRecoverySpeed: 2.5,
   }),
   "slime-soft": profile("slime-soft", {
     contactRadius: 0.8,

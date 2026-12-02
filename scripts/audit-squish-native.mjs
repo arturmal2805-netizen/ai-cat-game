@@ -22,6 +22,7 @@ export async function auditRelease({
   });
   await page.waitForFunction(
     () => !!__lagoonQA.islands.get("autumn")?.userData.ocean?.warehouse,
+    null,
     { timeout: 240000 },
   );
   await page.evaluate(async () => {
@@ -30,7 +31,7 @@ export async function auditRelease({
   });
   await activate(".warehouse-access");
   await activate("[data-warehouse-interior]");
-  await page.waitForFunction(() => !!__lagoonQA.warehouse().interior, {
+  await page.waitForFunction(() => !!__lagoonQA.warehouse().interior, null, {
     timeout: 180000,
   });
   await page.evaluate(() => {
@@ -181,8 +182,8 @@ export async function auditRelease({
       p = t.getWorldPosition(new q.THREE.Vector3());
     q.squishReviewMaterial = id;
     q.oceanReviewCamera = {
-      eye: [p.x + 7, p.y + 6, p.z + 10],
-      target: [p.x, p.y + 3, p.z],
+      eye: id === "giant" ? [p.x + 16, p.y + 14, p.z + 23] : [p.x + 7, p.y + 6, p.z + 10],
+      target: [p.x, p.y + (id === "giant" ? 4 : 3), p.z],
       fov: 48,
       far: 20000,
     };
@@ -213,6 +214,11 @@ export async function auditRelease({
         ground: (() => {
           const s = q.manualSurface(q.chichiCarrier.position, q.catRadius());
           return s ? { y: s.y, biome: s.biome } : null;
+        })(),
+        toySurface: (() => {
+          const toy = w.interior?.userData.toys.find(t => t.userData.material === q.squishReviewMaterial);
+          const p = q.chichiCarrier.position;
+          return toy?.userData.surface(p.x, p.z) ?? null;
         })(),
         phase: v?.phase,
         squish: v?.frame?.squish?.state,
@@ -493,6 +499,35 @@ export async function auditRelease({
     assert.equal(landed.manual, "chichi");
     assert(landed.contacts > 0, "manual actor actually loads soft surface");
     assert(landed.paws.every((p) => Math.abs(p.error) < 0.06));
+    if (process.env.CHICHI_SQUISH_REPEAT_JUMP && desktop) {
+      const repeated = [];
+      for (let jump = 0; jump < 2; jump++) {
+        await page.keyboard.down("Space");
+        await advance(3);
+        await page.keyboard.up("Space");
+        let apex = -Infinity, minimumClearance = Infinity, supported = false;
+        for (let i = 0; i < 18; i++) {
+          const state = await advance(10);
+          if (state.toySurface !== null) {
+            const clearance = state.position[1] - state.toySurface;
+            apex = Math.max(apex, clearance);
+            minimumClearance = Math.min(minimumClearance, clearance);
+          }
+          supported ||= state.paws.some((p) => p.contact);
+        }
+        const state = await advance(25);
+        const result = { jump: jump + 2, apex, minimumClearance,
+          supported, finalClearance: state.position[1] - state.toySurface,
+          pawContacts: state.paws.filter((p) => p.contact).length };
+        repeated.push(result);
+        await writeFile(join(review, "manual-repeated-jumps.json"), JSON.stringify(repeated, null, 2));
+        assert(apex > 1, "repeated jump clears the same soft surface");
+        assert(minimumClearance > -0.3, "repeated jump never tunnels through the toy");
+        assert(result.pawContacts > 0, "repeated jump finishes supported");
+      }
+      await writeFile(join(review, "manual-repeated-jumps.json"), JSON.stringify(repeated, null, 2));
+      await frame("manual-third-soft-landing");
+    }
     await activate(".warehouse-access");
     await activate("[data-warehouse-return]");
     let released = false;

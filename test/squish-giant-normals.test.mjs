@@ -12,8 +12,8 @@ test("giant rest/update/reset retains authored smooth UV normals and attribute i
   const hash = a => createHash("sha256").update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest("hex");
   assert.deepEqual(u.meshes.slice(0, 2).map((m, i) => [hash(u.sources[i]), m.geometry.index ? hash(m.geometry.index.array) : null]), [
     ["4675472a1b213c319e1c3ee8a80941523b640d2cbf9de0647555ebf8f88c8b32", "9b979be2c1ccc0f39043a886ebf23f5f9a41ed1ffa259941f7921582cd803c80"],
-    ["9f200942e716cde63772f0c9c72471f6df07c3ca458813060a289b1c3d2ca055", null],
-  ], "published giant body/ear positions and every index are unchanged");
+    ["e35ef351a8744cff586e0971d389766acdeffb469f711fa390873fbb373a18f2", null],
+  ], "authored giant body and smaller rounded ear positions remain stable");
   const snapshots = u.meshes.slice(0, 2).map(m => ({
     position: m.geometry.attributes.position,
     positionArray: m.geometry.attributes.position.array,
@@ -103,7 +103,9 @@ test("loaded giant skin keeps actual collision positions, transported normals an
         assert(Math.abs(normal.length() - 1) < 2e-7);
       }
     }
-    assert(u.surface(0, 2) > 5, "actual same CPU triangles still support the paw");
+    const surface = u.surface(0, 2);
+    assert(surface > 4 && surface < u.restSurfaceHeight(0, 2) - 1,
+      "actual CPU triangles support a paw with visibly deeper Giant compression");
   } finally { u.dispose(); }
   assert.equal(geometries, gs.size);
   assert.equal(materials, ms.size);
