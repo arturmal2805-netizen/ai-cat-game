@@ -49,7 +49,7 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   assert(rind.geometry.index.array.some((value, i, a) =>
     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
   const pieces = toy.children.filter((m) => m.name.startsWith("Butter detached actual rind cell"));
-  assert(pieces.length > 0 && pieces.length <= 12,
+  assert(pieces.length > 0 && pieces.length <= 8,
     "detached pieces are bounded real sections of the original rind");
   assert(pieces.every(m => m.geometry.attributes.position.count > 18),
     "each detached section contains actual shell triangles and edge walls");

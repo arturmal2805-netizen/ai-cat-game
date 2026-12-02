@@ -150,8 +150,8 @@ export function createWarehouseWorld({
   soundToggle.style.cssText='min-height:32px;font-size:12px';
   const asmrLevel=document.createElement('input');
   asmrLevel.type='range';asmrLevel.min='0';asmrLevel.max='1.5';asmrLevel.step='0.05';asmrLevel.value='0.9';
-  asmrLevel.dataset.squishAsmrVolume='';asmrLevel.setAttribute('aria-label','Гучність ASMR сквішів');
-  asmrLevel.title='Гучність ASMR сквішів';asmrLevel.style.cssText='width:108px;vertical-align:middle';
+  asmrLevel.dataset.squishAsmrVolume='';asmrLevel.setAttribute('aria-label','Гучність Butter ASMR');
+  asmrLevel.title='Гучність Butter ASMR';asmrLevel.style.cssText='width:108px;vertical-align:middle';
   asmrLevel.oninput=()=>materialAudio.setAsmrVolume(asmrLevel.value);
   panel.append(asmrLevel);
   const slimeMode=document.createElement('select');slimeMode.dataset.squishSlimeMode='';

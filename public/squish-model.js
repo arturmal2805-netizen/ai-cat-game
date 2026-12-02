@@ -49,7 +49,7 @@ export function squishSurfaceMaterial(type, { opticalThickness = 4.4 } = {}) {
           : ["slime", "crunchy"].includes(type)
             ? type === "crunchy" ? 0.5 : 0.68
             : 1,
-      depthWrite: !["jelly", "crunchy"].includes(type),
+      depthWrite: type !== "jelly",
     });
   // One front-surface colour pass. The original opaque shadow/picking geometry
   // stays intact; depth writes here would hide every actual internal bubble.
@@ -189,7 +189,7 @@ export function createSquishToy({
     body.setAttribute("color", new T.BufferAttribute(color, 3));
     meshes[0].material.vertexColors = true;
   }
-  if (material === "jelly" || material === "crunchy") meshes[0].renderOrder = 12;
+  if (material === "jelly") meshes[0].renderOrder = 12;
   if (!pad) {
     const earGeos = [];
     for (const side of [-1, 1]) {

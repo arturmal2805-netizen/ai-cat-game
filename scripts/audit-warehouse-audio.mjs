@@ -42,9 +42,24 @@ export async function auditWarehouseAudio({ page, review, errors, httpErrors, de
   const resumed = await step();
   assert.equal(resumed.enabled, true);
   assert.equal(resumed.ambient, true);
+  const materialCues = {};
+  for (const kind of ["butter-pressure", "butter-microcrack",
+    "butter-fracture", "butter-core", "butter-release"]) {
+    const selector = `[data-squish-test-action="sound-${kind}"]`;
+    if (!(await page.locator(selector).count())) continue;
+    const before = (await step()).emittedByKind[kind];
+    await activate(selector);
+    const after = await step();
+    assert(after.unlocked && after.asmrBus,
+      `${kind}: trusted browser gesture must reach a running ASMR WebAudio bus`);
+    assert(after.emittedByKind[kind] > before,
+      `${kind}: the browser must schedule an actual audio voice`);
+    materialCues[kind] = { before, after: after.emittedByKind[kind] };
+  }
   assert.deepEqual(errors, []);
   assert.deepEqual(httpErrors, []);
   await writeFile(join(review, "warehouse-audio-result.json"),
-    JSON.stringify({ passed: true, on, off, resumed, errors, httpErrors }, null, 2));
+    JSON.stringify({ passed: true, on, off, resumed, materialCues,
+      final: await step(), errors, httpErrors }, null, 2));
   console.log("WAREHOUSE_AUDIO_BROWSER_PASS");
 }

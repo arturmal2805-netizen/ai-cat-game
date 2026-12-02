@@ -154,8 +154,7 @@ export function createSquishTestScene({
     ["🔊 Microcrack", "butter-microcrack"],
     ["🔊 Shell snap", "butter-fracture"],
     ["🔊 Core squish", "butter-core"],
-    ["🔊 Release", "butter-release"],
-    ["🔊 Crunchy", "crunchy-beads"], ["🔊 Jelly", "jelly-impact"]])
+    ["🔊 Release", "butter-release"]])
     button(name, () => onAudioCue(kind), `sound-${kind}`);
   button("🔊 TEST BUTTER ASMR", () => {
     const win = container.ownerDocument.defaultView;

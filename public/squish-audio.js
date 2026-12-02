@@ -66,7 +66,7 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     filter: "bandpass",
     hz: 2400,
     endHz: 780,
-    bursts: 7,
+    bursts: 6,
     lowHz: 172, lowEndHz: 43, lowGain: 0.08,
     textureGain: 0.032, textureHz: 820, textureEndHz: 190,
   }),
@@ -116,7 +116,6 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     endHz: 1050,
     bursts: 10,
     lowHz: 148, lowEndHz: 51, lowGain: 0.052,
-    textureGain: 0.035, textureHz: 850, textureEndHz: 220,
   }),
   "giant-impact": Object.freeze({
     source: "sine", duration: 0.86, attack: 0.007, gain: 0.13,
@@ -285,6 +284,8 @@ export function createSquishAudioEventSampler({
                   ? "crunchy-beads"
                   : material === "giant"
                     ? "giant-impact"
+                  : material === "butter"
+                    ? "butter-pressure"
                   : material === "slime"
                     ? "slime-stretch"
                     : null;
@@ -301,8 +302,8 @@ export function createSquishAudioEventSampler({
         kind = detached > state.detached ? "butter-fracture" : "butter-microcrack";
         strength = clamp(0.2 + damage * 0.8, 0.2, 1);
         priority = 4;
-      } else if (material === "slime" && releasedCreep > 0.012) {
-        kind = "slime-release";
+      } else if ((material === "slime" || material === "butter") && releasedCreep > 0.012) {
+        kind = material === "butter" ? "butter-release" : "slime-release";
         strength = clamp(releasedCreep * 3, 0.15, 1);
         priority = 3;
         contactId = releasedId;
@@ -327,6 +328,8 @@ export function createSquishAudioEventSampler({
             ? "foam-pressure"
             : material === "cloud"
               ? "cloud-rustle"
+              : material === "butter"
+                ? "butter-core"
               : material === "slime"
                 ? "slime-stretch"
                 : null;
@@ -522,7 +525,7 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
     } catch {}
   }
   function effectOutput(kind) {
-    if (kind.startsWith("warehouse-")) return context.destination;
+    if (!kind.startsWith("butter-")) return context.destination;
     if (!asmrBus) {
       asmrBus = context.createGain();
       asmrBus.gain.setValueAtTime(asmrVolume, context.currentTime);
@@ -581,10 +584,15 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
       gain.linearRampToValueAtTime(peak, t + recipe.attack);
       if (recipe.bursts) {
         for (let i = 1; i < recipe.bursts; i++) {
-          const at = t + (duration * i) / recipe.bursts;
-          gain.linearRampToValueAtTime(peak * 0.12, at - 0.006);
+          // Deterministic timing/level variation keeps individual shell snaps
+          // and bead pops distinct without allocating another audio source.
+          const butterBurst = event.kind.startsWith("butter-");
+          const jitter = butterBurst ? Math.sin((events + 1) * 7.17 + i * 13.37) : 0,
+            at = t + duration * (i + jitter * 0.16) / recipe.bursts,
+            accent = butterBurst ? 0.58 + 0.42 * Math.abs(Math.sin(i * 3.47 + events)) : 1;
+          gain.linearRampToValueAtTime(peak * (butterBurst ? 0.09 : 0.12), at - 0.006);
           gain.linearRampToValueAtTime(
-            peak * (1 - (i / recipe.bursts) * 0.7),
+            peak * accent * (1 - (i / recipe.bursts) * (butterBurst ? 0.56 : 0.7)),
             at,
           );
         }

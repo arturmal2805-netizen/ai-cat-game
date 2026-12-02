@@ -155,7 +155,7 @@ export function createButterShell({ root, solver, body, attach }) {
   // Stable fracture cells are cut from the *rendered rind triangles*. Their
   // detached geometry is exactly the removed patch, rather than a chip prop.
   const pieceMaterial = new T.MeshPhysicalMaterial({
-    color: 0xffd995, roughness: 0.48, clearcoat: 0.12,
+    color: 0xffdfaa, roughness: 0.36, clearcoat: 0.2,
     side: T.DoubleSide,
   });
   const cells = Array.from({ length: 24 }, (_, id) => {
@@ -165,7 +165,7 @@ export function createButterShell({ root, solver, body, attach }) {
     return {
       id, x: Math.cos(angle) * ring, z: Math.sin(angle) * ring,
       triangles: [], neighbors: [], broken: false, active: false,
-      strain: 0, age: 0, mesh: null, sourceIds: [], sourceBack: [],
+      strain: 0, age: 0, mesh: null, sourceIds: [], sourceBack: [], sourceSide: [],
       anchorIds: [],
     };
   });
@@ -178,13 +178,15 @@ export function createButterShell({ root, solver, body, attach }) {
     const z = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
     // A paw breaks the crown. Keeping the cheeks and face in the continuous
     // rind prevents a single cell from becoming a giant hanging face slab.
-    if (y < 2.87 || Math.hypot(x, z) > 1.48) continue;
+    if (y < 2.96 || Math.hypot(x, z) > 1.48) continue;
     let nearest = cells[0], distance = Infinity;
     for (const cell of cells) {
       const d = (x - cell.x) ** 2 + (z - cell.z) ** 2;
       if (d < distance) { nearest = cell; distance = d; }
     }
-    nearest.triangles.push(tri);
+    // Leave continuous rind between failures. Nearest-cell assignment alone
+    // joins neighboring holes into a spiky annulus under the cat's paws.
+    if (distance < 0.23 ** 2) nearest.triangles.push(tri);
   }
   for (const cell of cells)
     cell.neighbors = cells.filter(other => other !== cell &&
@@ -207,11 +209,12 @@ export function createButterShell({ root, solver, body, attach }) {
   };
   function detach(cell) {
     if (cell.broken || !cell.triangles.length) return;
-    const points = [], edgeMap = new Map(), sourceIds = [], sourceBack = [], anchorIds = [];
+    const points = [], edgeMap = new Map(), sourceIds = [], sourceBack = [], sourceSide = [], anchorIds = [];
     let cx = 0, cy = 0, cz = 0, vertices = 0;
-    const face = (a, b, c, ids, backs) => {
+    const face = (a, b, c, ids, backs, side = false) => {
       points.push(...a, ...b, ...c);
       sourceIds.push(...ids); sourceBack.push(...backs);
+      sourceSide.push(side, side, side);
     };
     for (const tri of cell.triangles) {
       const offset = tri * 3;
@@ -236,8 +239,8 @@ export function createButterShell({ root, solver, body, attach }) {
     for (const edge of edgeMap.values()) {
       if (edge.count !== 1) continue;
       const a = at(edge.a), b = at(edge.b), ab = under(edge.a), bb = under(edge.b);
-      face(a, b, bb, [edge.a, edge.b, edge.b], [0, 0, 1]);
-      face(a, bb, ab, [edge.a, edge.b, edge.a], [0, 1, 1]);
+      face(a, b, bb, [edge.a, edge.b, edge.b], [0, 0, 1], true);
+      face(a, bb, ab, [edge.a, edge.b, edge.a], [0, 1, 1], true);
     }
     cx /= vertices; cy /= vertices; cz /= vertices;
     for (let k = 0; k < points.length; k += 3) {
@@ -245,16 +248,18 @@ export function createButterShell({ root, solver, body, attach }) {
     }
     const pieceGeometry = new T.BufferGeometry();
     pieceGeometry.setAttribute('position', new T.Float32BufferAttribute(points, 3));
-    pieceGeometry.computeVertexNormals();
+    pieceGeometry.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(points.length), 3));
     pieceGeometry.computeBoundingSphere();
     const piece = new T.Mesh(pieceGeometry, pieceMaterial);
     piece.name = `Butter detached actual rind cell ${cell.id}`;
-    piece.castShadow = piece.receiveShadow = true;
+    piece.castShadow = false;
+    piece.receiveShadow = true;
     piece.position.set(cx, cy, cz);
     root.add(piece);
     cell.mesh = piece;
     cell.sourceIds = sourceIds;
     cell.sourceBack = sourceBack;
+    cell.sourceSide = sourceSide;
     cell.anchorIds = anchorIds;
     cell.active = cell.broken = true;
     cell.age = 0;
@@ -290,7 +295,7 @@ export function createButterShell({ root, solver, body, attach }) {
       if (contacts.length) {
         let candidate = null, excess = 0;
         for (const cell of cells) {
-          if (detached >= 12 || cell.broken || !cell.triangles.length) continue;
+          if (detached >= 8 || cell.broken || !cell.triangles.length) continue;
           if (!contacts.some(contact =>
             Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.12))
             continue;
@@ -303,7 +308,7 @@ export function createButterShell({ root, solver, body, attach }) {
           }
           cell.strain = peak * 0.88 + (sum / count) * 0.12;
           const weakened = cell.neighbors.some(id => cells[id].broken);
-          const threshold = (weakened ? 0.79 : 0.86) + (cell.id % 3) * 0.025;
+          const threshold = (weakened ? 0.57 : 0.65) + (cell.id % 3) * 0.025;
           if (cell.strain - threshold > excess) {
             candidate = cell; excess = cell.strain - threshold;
           }
@@ -324,21 +329,39 @@ export function createButterShell({ root, solver, body, attach }) {
       }
       const inv = 1 / cell.anchorIds.length;
       cx *= inv; cy *= inv; cz *= inv;
-      const spread = 0.025 + Math.min(cell.age, 1) * 0.055;
+      const spread = 0.012 + Math.min(cell.age, 1) * 0.025;
       const radial = Math.hypot(cell.x, cell.z) || 1;
       cell.mesh.position.set(cx + cell.x / radial * spread,
-        cy - Math.min(cell.age, 1.5) * 0.018,
+        // The broken skin settles into the yielding core instead of sitting
+        // on top as paper-like spikes after the paw lifts.
+        cy - Math.min(cell.age, 1.5) * 0.06,
         cz + cell.z / radial * spread);
       const a = cell.mesh.geometry.attributes.position.array;
+      const normals = cell.mesh.geometry.attributes.normal.array;
       for (let i = 0; i < cell.sourceIds.length; i++) {
         const k = cell.sourceIds[i] * 3, j = i * 3,
           depth = cell.sourceBack[i] ? 0.055 : 0;
         a[j] = livePosition[k] - liveNormal[k] * depth - cx;
         a[j + 1] = livePosition[k + 1] - liveNormal[k + 1] * depth - cy;
         a[j + 2] = livePosition[k + 2] - liveNormal[k + 2] * depth - cz;
+        // Copy the continuous rind's smooth normals. Recomputing normals on
+        // unindexed triangles made each genuine small shell patch look like
+        // sharp folded cardboard after the cat stepped away.
+        if (cell.sourceSide[i]) {
+          const dx = livePosition[k] - cell.x, dz = livePosition[k + 2] - cell.z;
+          const invLength = 1 / (Math.hypot(dx, dz) || 1);
+          normals[j] = dx * invLength;
+          normals[j + 1] = 0;
+          normals[j + 2] = dz * invLength;
+        } else {
+          const direction = cell.sourceBack[i] ? -1 : 1;
+          normals[j] = liveNormal[k] * direction;
+          normals[j + 1] = liveNormal[k + 1] * direction;
+          normals[j + 2] = liveNormal[k + 2] * direction;
+        }
       }
       cell.mesh.geometry.attributes.position.needsUpdate = true;
-      cell.mesh.geometry.computeVertexNormals();
+      cell.mesh.geometry.attributes.normal.needsUpdate = true;
       cell.mesh.geometry.computeBoundingSphere();
     }
     return { damageVertices: cracked, detached, removedTriangles,
@@ -354,7 +377,7 @@ export function createButterShell({ root, solver, body, attach }) {
         }
         cell.mesh = null; cell.broken = cell.active = false;
         cell.strain = cell.age = 0;
-        cell.sourceIds = []; cell.sourceBack = []; cell.anchorIds = [];
+        cell.sourceIds = []; cell.sourceBack = []; cell.sourceSide = []; cell.anchorIds = [];
       }
       g.index.array.set(intactIndex);
       g.index.needsUpdate = true;

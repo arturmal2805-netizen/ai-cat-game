@@ -199,9 +199,9 @@ test("Butter only crinkles after actual shell crack evidence and threshold progr
   land(m, 200);
   m.solver.damage = 1;
   assert.equal(
-    sample.sample(0.5, [m]),
-    null,
-    "impact or coarse stress alone never invents fracture",
+    sample.sample(0.5, [m]).kind,
+    "butter-pressure",
+    "a real landing makes a soft compression sound without inventing fracture",
   );
   m.butter = { maxSurfaceDamage: 0.19, crackedVertices: 0, detached: 0 };
   assert.equal(sample.sample(0.5, [m]), null);
@@ -215,6 +215,20 @@ test("Butter only crinkles after actual shell crack evidence and threshold progr
   assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
   m.butter.detached = 1;
   assert.equal(sample.sample(0.5, [m]).kind, "butter-fracture");
+});
+
+test("Butter core and release sounds follow measured creep without inventing a fracture", () => {
+  const sample = createSquishAudioEventSampler(), m = measure("butter");
+  m.contacts = [{ id: "paw", accumulatedCreep: 0 }];
+  m.solver.contacts = 1;
+  sample.sample(0.1, [m]);
+  m.solver.accumulatedCreep = 0.08;
+  m.contacts[0].accumulatedCreep = 0.08;
+  assert.equal(sample.sample(0.5, [m]).kind, "butter-core");
+  assert.equal(sample.sample(0.5, [m]), null, "stationary load is silent");
+  m.contacts = [];
+  m.solver.contacts = 0;
+  assert.equal(sample.sample(0.5, [m]).kind, "butter-release");
 });
 
 test("Slime release tracks actual contact IDs and Crunchy uses actual filler collisions", () => {
@@ -418,10 +432,11 @@ test("every featured squish has its own audible material cue after a gesture", (
   const f = fakeAudio(), audio = createSquishAudio(f.element, f.audioWindow);
   audio.setEnabled(true);
   f.element.emit("pointerdown");
+  assert.equal(audio.setAsmrVolume(1.2), 1.2);
   for (const [kind, layers] of [
     ["butter-fracture", 3], ["butter-microcrack", 1],
     ["butter-pressure", 1], ["butter-core", 2], ["butter-release", 2],
-    ["crunchy-beads", 3],
+    ["crunchy-beads", 2],
     ["slime-stretch", 2], ["slime-release", 2],
     ["jelly-impact", 3], ["jelly-wobble", 2], ["giant-impact", 3],
   ]) {
@@ -432,5 +447,7 @@ test("every featured squish has its own audible material cue after a gesture", (
     f.endAll();
   }
   assert.equal(f.stats.buffers, 1, "all crackle and wet layers share one noise buffer");
+  assert.equal(audio.diagnostics.asmrBus, true);
+  assert.equal(audio.diagnostics.asmrVolume, 1.2);
   audio.dispose();
 });
