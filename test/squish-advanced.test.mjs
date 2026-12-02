@@ -22,6 +22,7 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   tick(toy, 60);
   assert(toy.userData.butter.diagnostics.crackedVertices > 0);
   assert.equal(toy.userData.butter.diagnostics.detached, 0);
+  assert.equal(toy.userData.butter.diagnostics.removedTriangles, 0);
   s.setContact("paw", {
     point: [0, 2.6, 1.9],
     displacement: [0, -0.2, -1],
@@ -30,8 +31,13 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   });
   tick(toy, 180);
   assert(toy.userData.butter.diagnostics.detached > 0);
+  assert(toy.userData.butter.diagnostics.removedTriangles > 0,
+    "fracture cuts real rind triangles and exposes the separate soft core");
+  const rind = toy.userData.meshes.find(m => m.name.includes("Butter rind"));
+  assert(rind.geometry.index.array.some((value, i, a) =>
+    i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
   const pool = toy.children.find((m) => m.isInstancedMesh);
-  assert(pool && pool.instanceMatrix.count === 24);
+  assert(pool && pool.instanceMatrix.count === 16);
   s.release("paw");
   tick(toy, 240);
   assert.equal(toy.userData.butter.diagnostics.activeFragments, 0);
@@ -43,6 +49,7 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   }
   toy.userData.reset();
   assert.equal(toy.userData.butter.diagnostics.detached, 0);
+  assert.equal(toy.userData.butter.diagnostics.removedTriangles, 0);
   const core = toy.userData.meshes[0].geometry.attributes.position.array,
     original = toy.userData.sources[0];
   assert.deepEqual(

@@ -95,6 +95,7 @@ export async function auditRelease({
         reviewHour: q.reviewHour,
         seed: 4419,
         nativePaws: q.warehouse().pawDiagnostics,
+        audio: q.warehouse().audioDiagnostics,
         contactMeasurements: q
           .warehouse()
           .measureSquish(q.squishReviewMaterial || "jelly"),
@@ -472,7 +473,17 @@ export async function auditRelease({
       await controlCdp.detach();
     }
     await advance(70);
-    await frame("manual-soft-surface-landing");
+    const landingFrame = await frame("manual-soft-surface-landing");
+    assert(landingFrame.audio.emitted > air.audio.emitted,
+      "landing on the material emits an audible Warehouse cue");
+    const landingCue = {
+      butter: "butter-pressure", crunchy: "crunchy-beads", jelly: "jelly-impact",
+      slime: "slime-stretch", giant: "giant-impact",
+    }[catMaterial];
+    if (landingCue) assert(
+      landingFrame.audio.emittedByKind[landingCue] > air.audio.emittedByKind[landingCue],
+      `landing on ${catMaterial} emits its own material sound`,
+    );
     const landed = await page.evaluate(() => {
       const q = __lagoonQA,
         w = q.warehouse(),

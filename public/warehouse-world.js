@@ -144,6 +144,7 @@ export function createWarehouseWorld({
     materialAudio.setEnabled(!materialAudio.enabled);
     soundToggle.textContent=materialAudio.enabled?'🔊 Звук Warehouse':'🔇 Звук Warehouse';
     soundToggle.setAttribute('aria-pressed',String(materialAudio.enabled));
+    if(materialAudio.enabled)materialAudio.playCue('warehouse-entry',1);
   },'squishSound');
   soundToggle.setAttribute('aria-pressed','true');
   soundToggle.style.cssText='min-height:32px;font-size:12px';
@@ -566,8 +567,12 @@ export function createWarehouseWorld({
           const manual=runtime.manual==='chichi',airborne=manual&&manualPhysics.airborne;
           if(!audioWasAirborne&&airborne)
             materialAudio.playCue('warehouse-jump',0.8);
-          if(audioWasAirborne&&!airborne&&!manualPhysics.frame?.squish?.toy)
-            materialAudio.playCue('warehouse-land',0.9);
+          if(audioWasAirborne&&!airborne){
+            const material=manualPhysics.frame?.squish?.toy?.userData.material;
+            const kind={jelly:'jelly-impact',slime:'slime-stretch',butter:'butter-pressure',
+              crunchy:'crunchy-beads',giant:'giant-impact',foam:'foam-pressure',cloud:'cloud-rustle'}[material]||'warehouse-land';
+            materialAudio.playCue(kind,1);
+          }
           audioWasAirborne=airborne;
           let walking=manual&&!!manualPhysics.frame?.walking;
           if(!walking)for(const id of runtime.visits.keys())
