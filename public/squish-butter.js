@@ -163,7 +163,7 @@ export function createButterShell({ root, solver, body, attach }) {
   shape.lineTo(-0.09, 0.09);
   shape.closePath();
   const fg = new T.ExtrudeGeometry(shape, {
-      depth: 0.035,
+      depth: 0.09,
       bevelEnabled: true,
       bevelSize: 0.008,
       bevelThickness: 0.006,
@@ -171,13 +171,13 @@ export function createButterShell({ root, solver, body, attach }) {
     }),
     fm = new T.MeshStandardMaterial({ color: 0xffda92, roughness: 0.4 });
   // Large pieces make a broken rind readable at the normal player camera.
-  fg.scale(2.8, 2.8, 2.8);
-  const fragments = new T.InstancedMesh(fg, fm, 24);
+  fg.scale(3.2, 3.2, 2.8);
+  const fragments = new T.InstancedMesh(fg, fm, 16);
   fragments.name = "Butter physical rind fragment pool";
   fragments.castShadow = fragments.receiveShadow = true;
   fragments.count = 0;
   root.add(fragments);
-  const pool = Array.from({ length: 24 }, () => ({
+  const pool = Array.from({ length: 16 }, () => ({
       active: false,
       position: new T.Vector3(),
       previous: new T.Vector3(),
@@ -193,7 +193,7 @@ export function createButterShell({ root, solver, body, attach }) {
     to = new T.Vector3(),
     delta = new T.Vector3(),
     ray = new T.Raycaster();
-  const patchPoints = new Float32Array(24 * 3);
+  const patchPoints = new Float32Array(16 * 3);
   let last = -1,
     clock = 0,
     detached = 0,
@@ -223,7 +223,7 @@ export function createButterShell({ root, solver, body, attach }) {
     if (changed) g.index.needsUpdate = true;
   }
   function spawn(i) {
-    if (detached >= 24 || rest[i * 3 + 1] < 1.45) return false;
+    if (detached >= 16 || rest[i * 3 + 1] < 1.45) return false;
     const source = shell.geometry.attributes.position,
       x = source.getX(i),
       y = source.getY(i),

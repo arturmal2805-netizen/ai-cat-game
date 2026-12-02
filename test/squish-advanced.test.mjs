@@ -37,7 +37,7 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   assert(rind.geometry.index.array.some((value, i, a) =>
     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
   const pool = toy.children.find((m) => m.isInstancedMesh);
-  assert(pool && pool.instanceMatrix.count === 24);
+  assert(pool && pool.instanceMatrix.count === 16);
   s.release("paw");
   tick(toy, 240);
   assert.equal(toy.userData.butter.diagnostics.activeFragments, 0);
