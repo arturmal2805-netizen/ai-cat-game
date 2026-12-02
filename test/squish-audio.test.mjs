@@ -207,12 +207,12 @@ test("Butter only crinkles after actual shell crack evidence and threshold progr
   assert.equal(sample.sample(0.5, [m]), null);
   m.butter.maxSurfaceDamage = 0.21;
   m.butter.crackedVertices = 3;
-  assert.equal(sample.sample(0.5, [m]).kind, "butter-fracture");
+  assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
   assert.equal(sample.sample(2, [m]), null, "same fracture cannot replay");
   m.butter.maxSurfaceDamage = 0.25;
   assert.equal(sample.sample(0.5, [m]), null, "minor damage jitter is silent");
   m.butter.maxSurfaceDamage = 0.4;
-  assert.equal(sample.sample(0.5, [m]).kind, "butter-fracture");
+  assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
   m.butter.detached = 1;
   assert.equal(sample.sample(0.5, [m]).kind, "butter-fracture");
 });
@@ -419,7 +419,9 @@ test("every featured squish has its own audible material cue after a gesture", (
   audio.setEnabled(true);
   f.element.emit("pointerdown");
   for (const [kind, layers] of [
-    ["butter-fracture", 2], ["crunchy-beads", 2],
+    ["butter-fracture", 3], ["butter-microcrack", 1],
+    ["butter-pressure", 1], ["butter-core", 2], ["butter-release", 2],
+    ["crunchy-beads", 3],
     ["slime-stretch", 2], ["slime-release", 2],
     ["jelly-impact", 3], ["jelly-wobble", 2], ["giant-impact", 3],
   ]) {

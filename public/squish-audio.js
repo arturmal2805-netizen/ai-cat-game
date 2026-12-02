@@ -68,10 +68,25 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     endHz: 780,
     bursts: 7,
     lowHz: 172, lowEndHz: 43, lowGain: 0.08,
+    textureGain: 0.032, textureHz: 820, textureEndHz: 190,
+  }),
+  "butter-microcrack": Object.freeze({
+    source: "noise", duration: 0.19, attack: 0.002, gain: 0.07,
+    filter: "bandpass", hz: 2800, endHz: 1050, bursts: 3,
   }),
   "butter-pressure": Object.freeze({
     source: "triangle", duration: 0.34, attack: 0.006, gain: 0.075,
     hz: 165, endHz: 56,
+  }),
+  "butter-core": Object.freeze({
+    source: "sine", duration: 0.44, attack: 0.014, gain: 0.082,
+    hz: 135, endHz: 48,
+    textureGain: 0.045, textureHz: 610, textureEndHz: 130,
+  }),
+  "butter-release": Object.freeze({
+    source: "triangle", duration: 0.35, attack: 0.025, gain: 0.048,
+    hz: 115, endHz: 66,
+    textureGain: 0.027, textureHz: 490, textureEndHz: 180,
   }),
   "slime-stretch": Object.freeze({
     source: "triangle",
@@ -101,6 +116,7 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     endHz: 1050,
     bursts: 10,
     lowHz: 148, lowEndHz: 51, lowGain: 0.052,
+    textureGain: 0.035, textureHz: 850, textureEndHz: 220,
   }),
   "giant-impact": Object.freeze({
     source: "sine", duration: 0.86, attack: 0.007, gain: 0.13,
@@ -282,7 +298,7 @@ export function createSquishAudioEventSampler({
             damage > 0.2 &&
             (state.cracked === 0 || damage - state.lastDamage >= 0.12)))
       ) {
-        kind = "butter-fracture";
+        kind = detached > state.detached ? "butter-fracture" : "butter-microcrack";
         strength = clamp(0.2 + damage * 0.8, 0.2, 1);
         priority = 4;
       } else if (material === "slime" && releasedCreep > 0.012) {
@@ -420,6 +436,8 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
   }));
   let context = null,
     noise = null,
+    asmrBus = null,
+    asmrVolume = 0.9,
     ambientSource = null,
     ambientGain = null,
     ambientHarmony = null,
@@ -503,6 +521,15 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
       if (context.state !== "running") context.resume()?.catch?.(() => {});
     } catch {}
   }
+  function effectOutput(kind) {
+    if (kind.startsWith("warehouse-")) return context.destination;
+    if (!asmrBus) {
+      asmrBus = context.createGain();
+      asmrBus.gain.setValueAtTime(asmrVolume, context.currentTime);
+      asmrBus.connect(context.destination);
+    }
+    return asmrBus;
+  }
   function gesture(event) {
     if (event?.isTrusted === false) return;
     lastGesture = now();
@@ -563,7 +590,8 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
         }
       }
       gain.exponentialRampToValueAtTime(0.00001, t + duration);
-      voice.gain.connect(context.destination);
+      const output = effectOutput(event.kind);
+      voice.gain.connect(output);
       if (recipe.source === "noise") {
         const source = context.createBufferSource();
         voice.source = source;
@@ -602,7 +630,7 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
         voice.secondaryGain.gain.linearRampToValueAtTime(recipe.lowGain * clamp(event.intensity, 0.05, 1), t + recipe.attack + 0.012);
         voice.secondaryGain.gain.exponentialRampToValueAtTime(0.00001, t + duration);
         voice.secondary.connect(voice.secondaryGain);
-        voice.secondaryGain.connect(context.destination);
+        voice.secondaryGain.connect(output);
       }
       if (recipe.textureGain) {
         voice.texture = context.createBufferSource();
@@ -618,7 +646,7 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
         voice.textureGain.gain.exponentialRampToValueAtTime(0.00001, t + duration);
         voice.texture.connect(voice.textureFilter);
         voice.textureFilter.connect(voice.textureGain);
-        voice.textureGain.connect(context.destination);
+        voice.textureGain.connect(output);
       }
       voice.source.onended = () => finish(voice);
       if (recipe.source === "noise") voice.source.start(t, ((events * 0.173) % 0.5));
@@ -649,6 +677,12 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
     }
   }
   return {
+    setAsmrVolume(value) {
+      asmrVolume = clamp(Number(value) || 0, 0, 1.5);
+      if (asmrBus && context?.state === "running")
+        asmrBus.gain.setValueAtTime(asmrVolume, context.currentTime);
+      return asmrVolume;
+    },
     setEnabled(value) {
       if (disposed) return false;
       const next = !!value;
@@ -699,6 +733,8 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
         emittedByKind: { ...emittedByKind },
         dropped,
         noiseBuffers: noise ? 1 : 0,
+        asmrVolume,
+        asmrBus: !!asmrBus,
         ambient: !!ambientSource,
         disposed,
       };
@@ -709,6 +745,8 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
       enabled = false;
       stopVoices();
       stopAmbient();
+      asmrBus?.disconnect();
+      asmrBus = null;
       sampler.reset();
       noise = null;
       element.removeEventListener("pointerdown", gesture, true);

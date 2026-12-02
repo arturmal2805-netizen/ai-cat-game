@@ -26,6 +26,7 @@ export function createSquishTestScene({
   container,
   environment,
   onCamera,
+  onAudioCue = () => false,
 }) {
   const root = new T.Group();
   root.name = "V19 developer test bench · temporary";
@@ -149,6 +150,19 @@ export function createSquishTestScene({
     button(name, () => setCameraPreset(name), "camera-" + name);
   button("▶ / Ⅱ", () => (playing = !playing), "play");
   button("↺", () => reset(), "reset");
+  for (const [name, kind] of [["🔊 Butter press", "butter-pressure"],
+    ["🔊 Microcrack", "butter-microcrack"],
+    ["🔊 Shell snap", "butter-fracture"],
+    ["🔊 Core squish", "butter-core"],
+    ["🔊 Release", "butter-release"],
+    ["🔊 Crunchy", "crunchy-beads"], ["🔊 Jelly", "jelly-impact"]])
+    button(name, () => onAudioCue(kind), `sound-${kind}`);
+  button("🔊 TEST BUTTER ASMR", () => {
+    const win = container.ownerDocument.defaultView;
+    ["butter-pressure", "butter-microcrack", "butter-fracture",
+      "butter-fracture", "butter-core", "butter-release"]
+      .forEach((kind, i) => win.setTimeout(() => onAudioCue(kind), i * 350));
+  }, "sound-butter-sequence");
   const status = document.createElement("span");
   panel.append(status);
   container.append(panel);

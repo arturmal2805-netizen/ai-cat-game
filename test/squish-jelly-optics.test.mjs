@@ -132,7 +132,8 @@ test("Jelly optical path distinguishes thin ears and composes with existing GPU 
     assert(shader.vertexShader.includes("transformed+=squishD;"));
     for (const type of ["foam", "cloud", "butter", "slime", "crunchy", "mochi", "giant"]) {
       const m = squishSurfaceMaterial(type);
-      assert.equal(m.depthWrite, true);
+      assert.equal(m.depthWrite, type !== "crunchy",
+        "dense Crunchy filler remains visible through the single translucent membrane");
       assert.equal(m.userData.squishJellyPath, undefined);
       assert.notEqual(m.customProgramCacheKey(), key);
       m.dispose();

@@ -20,6 +20,18 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
     force: 80,
   });
   tick(toy, 60);
+  const coreMesh = toy.userData.meshes[0],
+    shellMesh = toy.userData.meshes.find(m => m.name.includes("Butter rind")),
+    corePosition = coreMesh.geometry.attributes.position.array,
+    shellPosition = shellMesh.geometry.attributes.position.array,
+    coreNormal = coreMesh.geometry.attributes.normal.array;
+  for (const vertex of [110, 240, 520]) {
+    const k = vertex * 3;
+    for (let axis = 0; axis < 3; axis++)
+      assert(Math.abs(shellPosition[k + axis] - corePosition[k + axis] -
+        coreNormal[k + axis] * 0.08) < 1e-5,
+        "rind follows the currently compressed core instead of its rest pose");
+  }
   assert(toy.userData.butter.diagnostics.crackedVertices > 0);
   assert.equal(toy.userData.butter.diagnostics.detached, 0);
   assert.equal(toy.userData.butter.diagnostics.removedTriangles, 0);
@@ -36,17 +48,16 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   const rind = toy.userData.meshes.find(m => m.name.includes("Butter rind"));
   assert(rind.geometry.index.array.some((value, i, a) =>
     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
-  const pool = toy.children.find((m) => m.isInstancedMesh);
-  assert(pool && pool.instanceMatrix.count === 16);
+  const pieces = toy.children.filter((m) => m.name.startsWith("Butter detached actual rind cell"));
+  assert(pieces.length > 0 && pieces.length <= 12,
+    "detached pieces are bounded real sections of the original rind");
+  assert(pieces.every(m => m.geometry.attributes.position.count > 18),
+    "each detached section contains actual shell triangles and edge walls");
   s.release("paw");
   tick(toy, 240);
   assert.equal(toy.userData.butter.diagnostics.activeFragments, 0);
-  const matrix = new T.Matrix4();
-  for (let i = 0; i < pool.count; i++) {
-    pool.getMatrixAt(i, matrix);
-    assert(matrix.elements.every(Number.isFinite));
-    assert(matrix.elements[13] >= 0.024);
-  }
+  assert(pieces.every(m => m.position.toArray().every(Number.isFinite)));
+  assert(pieces.every(m => m.parent === toy), "broken rind persists after settling");
   toy.userData.reset();
   assert.equal(toy.userData.butter.diagnostics.detached, 0);
   assert.equal(toy.userData.butter.diagnostics.removedTriangles, 0);
