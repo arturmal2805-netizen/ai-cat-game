@@ -1,0 +1,18 @@
+[
+  {
+    "jump": 2,
+    "apex": 3.4168363927865926,
+    "minimumClearance": -0.015519314182654398,
+    "supported": true,
+    "finalClearance": -0.012596340672303086,
+    "pawContacts": 4
+  },
+  {
+    "jump": 3,
+    "apex": 3.5221072599421746,
+    "minimumClearance": -0.015515429731806307,
+    "supported": true,
+    "finalClearance": -0.01264321154536674,
+    "pawContacts": 4
+  }
+]

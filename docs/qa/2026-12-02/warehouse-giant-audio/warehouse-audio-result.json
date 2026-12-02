@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "on": {
+    "enabled": true,
+    "unlocked": true,
+    "activeVoices": 1,
+    "maxVoices": 4,
+    "emitted": 1,
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "ambient": true,
+    "disposed": false
+  },
+  "off": {
+    "enabled": false,
+    "unlocked": true,
+    "activeVoices": 0,
+    "maxVoices": 4,
+    "emitted": 1,
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "ambient": false,
+    "disposed": false
+  },
+  "resumed": {
+    "enabled": true,
+    "unlocked": true,
+    "activeVoices": 0,
+    "maxVoices": 4,
+    "emitted": 1,
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "ambient": true,
+    "disposed": false
+  },
+  "errors": [],
+  "httpErrors": []
+}
