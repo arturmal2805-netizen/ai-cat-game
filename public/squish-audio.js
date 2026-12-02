@@ -88,6 +88,11 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     hz: 115, endHz: 66,
     textureGain: 0.027, textureHz: 490, textureEndHz: 180,
   }),
+  "butter-fragment-shift": Object.freeze({
+    source: "noise", duration: 0.21, attack: 0.012, gain: 0.042,
+    filter: "lowpass", hz: 950, endHz: 260, bursts: 3,
+    lowHz: 95, lowEndHz: 42, lowGain: 0.026,
+  }),
   "slime-stretch": Object.freeze({
     source: "triangle",
     duration: 0.32,
@@ -204,6 +209,7 @@ export function createSquishAudioEventSampler({
       const damage = Math.max(0, finite(butter?.maxSurfaceDamage));
       const cracked = Math.max(0, finite(butter?.crackedVertices));
       const detached = Math.max(0, finite(butter?.detached));
+      const activeFragments = Math.max(0, finite(butter?.activeFragments));
       const crunchy = m.crunchy || m.effects?.crunchy;
       const collisions = Math.max(0, finite(crunchy?.collisions));
       const energy = Math.max(0, finite(crunchy?.energy));
@@ -224,6 +230,7 @@ export function createSquishAudioEventSampler({
           damage,
           cracked,
           detached,
+          activeFragments,
           collisions,
           lastCreep: creep,
           lastDamage: damage,
@@ -307,6 +314,11 @@ export function createSquishAudioEventSampler({
         strength = clamp(releasedCreep * 3, 0.15, 1);
         priority = 3;
         contactId = releasedId;
+      } else if (!kind && material === "butter" && detached > 0 &&
+        activeFragments < state.activeFragments) {
+        kind = "butter-fragment-shift";
+        strength = 0.45;
+        priority = 2;
       } else if (
         !kind &&
         material === "crunchy" &&
@@ -381,6 +393,7 @@ export function createSquishAudioEventSampler({
       state.damage = damage;
       state.cracked = cracked;
       state.detached = detached;
+      state.activeFragments = activeFragments;
       state.collisions = collisions;
       state.contactCount = contactCount;
       state.velocity = velocity;

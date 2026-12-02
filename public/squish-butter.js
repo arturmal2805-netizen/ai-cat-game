@@ -178,7 +178,7 @@ export function createButterShell({ root, solver, body, attach }) {
     const z = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
     // A paw breaks the crown. Keeping the cheeks and face in the continuous
     // rind prevents a single cell from becoming a giant hanging face slab.
-    if (y < 2.96 || Math.hypot(x, z) > 1.48) continue;
+    if (y < 2.5 || Math.hypot(x, z) > 1.55) continue;
     let nearest = cells[0], distance = Infinity;
     for (const cell of cells) {
       const d = (x - cell.x) ** 2 + (z - cell.z) ** 2;
@@ -294,8 +294,12 @@ export function createButterShell({ root, solver, body, attach }) {
       // contact cannot create a detached patch on its own.
       if (contacts.length) {
         let candidate = null, excess = 0;
+        const centralBreaks = cells.slice(0, 8).filter(cell => cell.broken).length;
         for (const cell of cells) {
           if (detached >= 8 || cell.broken || !cell.triangles.length) continue;
+          // Once the paw basin has opened, continue along strained outer
+          // crown cells so a real seam can be seen from the side as well.
+          if (centralBreaks >= 3 && cell.id < 8) continue;
           if (!contacts.some(contact =>
             Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.12))
             continue;
@@ -308,7 +312,9 @@ export function createButterShell({ root, solver, body, attach }) {
           }
           cell.strain = peak * 0.88 + (sum / count) * 0.12;
           const weakened = cell.neighbors.some(id => cells[id].broken);
-          const threshold = (weakened ? 0.57 : 0.65) + (cell.id % 3) * 0.025;
+          const rimWeakening = cell.id >= 16 ? 0.11 : cell.id >= 8 ? 0.05 : 0;
+          const threshold = (weakened ? 0.57 : 0.65) - rimWeakening +
+            (cell.id % 3) * 0.025;
           if (cell.strain - threshold > excess) {
             candidate = cell; excess = cell.strain - threshold;
           }
@@ -329,12 +335,13 @@ export function createButterShell({ root, solver, body, attach }) {
       }
       const inv = 1 / cell.anchorIds.length;
       cx *= inv; cy *= inv; cz *= inv;
-      const spread = 0.012 + Math.min(cell.age, 1) * 0.025;
+      const settle = Math.min(cell.age * 2.5, 1);
+      const spread = 0.012 + settle * 0.025;
       const radial = Math.hypot(cell.x, cell.z) || 1;
       cell.mesh.position.set(cx + cell.x / radial * spread,
         // The broken skin settles into the yielding core instead of sitting
         // on top as paper-like spikes after the paw lifts.
-        cy - Math.min(cell.age, 1.5) * 0.06,
+        cy - settle * 0.16,
         cz + cell.z / radial * spread);
       const a = cell.mesh.geometry.attributes.position.array;
       const normals = cell.mesh.geometry.attributes.normal.array;

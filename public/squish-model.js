@@ -516,7 +516,9 @@ export function createSquishToy({
     for (const e of effects) e.update(dt);
   };
   const { surfaceInfo, surface } = createSquishSurfaceProbe(
-    root, meshes.slice(0, pad ? 1 : 2), size,
+    // The Butter rind is breakable and sits 8 cm above its load-bearing core.
+    // Native paws must follow the real deformed core, including open seams.
+    root, meshes.slice(0, pad || material === "butter" ? 1 : 2), size,
   );
   root.userData = {
     ...root.userData,

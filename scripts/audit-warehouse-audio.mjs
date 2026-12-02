@@ -44,7 +44,7 @@ export async function auditWarehouseAudio({ page, review, errors, httpErrors, de
   assert.equal(resumed.ambient, true);
   const materialCues = {};
   for (const kind of ["butter-pressure", "butter-microcrack",
-    "butter-fracture", "butter-core", "butter-release"]) {
+    "butter-fracture", "butter-fragment-shift", "butter-core", "butter-release"]) {
     const selector = `[data-squish-test-action="sound-${kind}"]`;
     if (!(await page.locator(selector).count())) continue;
     const before = (await step()).emittedByKind[kind];

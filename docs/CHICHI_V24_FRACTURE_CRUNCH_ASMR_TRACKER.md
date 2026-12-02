@@ -1,5 +1,29 @@
 # V24 / V24.1: Squish materials and sound
 
+## V24.2 Butter physics checkpoint
+
+The native-only temporal scene exposed the core issue. Four real paws supplied
+83.385 N, but the old solver evaluated each ~20 N paw independently and
+averaged their deformation targets. The earlier four-state Butter bench also
+added a separate authored 125 N `test-pressure`, so it overstated native
+compression. That contact is removed. Butter now combines nearby paw stress in
+one continuous core while retaining the actual force on every paw. The support
+probe samples the deformed core rather than the breakable rind. A developer
+`BUTTER PHYSICS INSPECTOR` overlays the untouched surface and displays native
+paw force, solver and render displacement, collider, paw error and fractures.
+
+The first full neighboring-paw transfer produced 2.06 m depth at 10 s. A
+reduced transfer produced 1.67 m at 10 s with 0.99 m at 4 s and passed the
+native temporal gate across load and release; the intermediate stronger
+setting failed the 6 s paw-error gate and was discarded. A further outer-rim
+fracture pass is under visual audit. These are original-factory cat contacts,
+not a made-up carrier-height animation. The current result remains below the
+reference for rich rounded shell tears, so V24 is not fully finished.
+
+Butter sound now also includes a separate fragment-settle cue triggered when
+actual active fragments cease motion. Browser playback must be rechecked on
+the final build; a passed Node event test is not audible proof.
+
 Working branch: `codex/v24-material-rebuild`. This table records implementation and evidence separately. A successful unit test does not establish a visual or audible reference match.
 
 | Area | Status | Evidence / remaining work |

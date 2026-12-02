@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { createSquishToy } from "../public/squish-model.js";
+import { SquishSoftBody } from "../public/squish-soft-body.js";
 import { SlimeFilament } from "../public/squish-slime.js";
 const tick = (toy, n) => {
   for (let i = 0; i < n; i++) {
@@ -9,6 +10,23 @@ const tick = (toy, n) => {
     toy.userData.update(1 / 60);
   }
 };
+test("Butter's continuous core combines nearby native paw loads without inventing extra weight", () => {
+  const solver = new SquishSoftBody({ material: "butter" });
+  for (const [i, x, z] of [[0, -0.24, -0.24], [1, 0.24, -0.24],
+    [2, -0.24, 0.24], [3, 0.24, 0.24]])
+    solver.setContact(`cat:paw:${i}`, {
+      kind: "paw", point: [x, 2.2, z], force: 20,
+      physicalLoad: true, contactArea: 0.035, effectiveMass: 2.04,
+    });
+  solver.step(1 / 60);
+  const state = solver.diagnostics();
+  assert.equal(state.staticLoad, 80);
+  assert.equal(state.dynamicContacts.length, 4);
+  assert(state.dynamicContacts.every(c => c.effectiveCoreForce > 35 && c.effectiveCoreForce < 50),
+    "overlapping paw stress is combined in the shared Butter core");
+  assert(state.dynamicContacts.every(c => c.force === 20),
+    "each original paw keeps its measured support load");
+});
 test("actual butter rind accumulates local cracks and sheds bounded physical fragments above a separate core", () => {
   const toy = createSquishToy({ material: "butter" }),
     s = toy.userData.solver;
