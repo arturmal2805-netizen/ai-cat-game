@@ -154,13 +154,16 @@ export function createButterShell({ root, solver, body, attach }) {
   body.material.color.setHex(0xf3bd68);
   body.material.roughness = 0.54;
   const shape = new T.Shape();
-  shape.moveTo(-0.1, -0.055);
-  shape.lineTo(0.075, -0.08);
-  shape.lineTo(0.12, 0.035);
-  shape.lineTo(-0.025, 0.1);
+  // Broad, irregular flakes read as a crust breaking away. The old narrow
+  // polygons stood up as toothpicks after rotating in flight.
+  shape.moveTo(-0.11, -0.085);
+  shape.lineTo(0.075, -0.11);
+  shape.lineTo(0.13, -0.015);
+  shape.lineTo(0.075, 0.105);
+  shape.lineTo(-0.09, 0.09);
   shape.closePath();
   const fg = new T.ExtrudeGeometry(shape, {
-      depth: 0.025,
+      depth: 0.035,
       bevelEnabled: true,
       bevelSize: 0.008,
       bevelThickness: 0.006,
@@ -168,7 +171,7 @@ export function createButterShell({ root, solver, body, attach }) {
     }),
     fm = new T.MeshStandardMaterial({ color: 0xffda92, roughness: 0.4 });
   // Large pieces make a broken rind readable at the normal player camera.
-  fg.scale(3.5, 3.5, 2.2);
+  fg.scale(2.8, 2.8, 2.8);
   const fragments = new T.InstancedMesh(fg, fm, 24);
   fragments.name = "Butter physical rind fragment pool";
   fragments.castShadow = fragments.receiveShadow = true;
@@ -247,8 +250,9 @@ export function createButterShell({ root, solver, body, attach }) {
       .add(
         new T.Vector3(Math.sin(i * 1.7) * 0.42, 1.1, Math.cos(i * 2.3) * 0.42),
       );
-    f.rotation.set(i * 0.3, i * 0.13, i * 0.7);
-    f.spin.set(Math.sin(i) * 3, Math.cos(i) * 2, 0.4);
+    // Extrusion starts in XY; lie the flake against the top of the rind.
+    f.rotation.set(-Math.PI / 2 + Math.sin(i) * 0.12, i * 0.13, i * 0.09);
+    f.spin.set(Math.sin(i) * 1.6, Math.cos(i) * 1.5, 0.3);
     patchPoints[detached * 3] = x;
     patchPoints[detached * 3 + 1] = y;
     patchPoints[detached * 3 + 2] = z;
