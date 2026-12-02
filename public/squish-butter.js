@@ -99,7 +99,9 @@ export function createButterShell({ root, solver, body, attach }) {
     normal = g.attributes.normal,
     rest = pos.array.slice(),
     damage = new Float32Array(pos.count),
-    consumed = new Uint8Array(pos.count);
+    consumed = new Uint8Array(pos.count),
+    intactIndex = g.index.array.slice(),
+    cutTriangles = new Uint8Array(intactIndex.length / 3);
   g.setAttribute("butterRest", new T.BufferAttribute(rest, 3));
   g.setAttribute("squishDamage", new T.BufferAttribute(damage, 1));
   for (let i = 0; i < pos.count; i++)
@@ -143,7 +145,7 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v4-readable-plates";
+    "warehouse-strain-butter-shell-v5-open-fracture";
   const shell = attach(
     g,
     material,
@@ -165,7 +167,8 @@ export function createButterShell({ root, solver, body, attach }) {
       bevelSegments: 1,
     }),
     fm = new T.MeshStandardMaterial({ color: 0xffda92, roughness: 0.4 });
-  fg.scale(2, 2, 1.5);
+  // Large pieces make a broken rind readable at the normal player camera.
+  fg.scale(3.5, 3.5, 2.2);
   const fragments = new T.InstancedMesh(fg, fm, 24);
   fragments.name = "Butter physical rind fragment pool";
   fragments.castShadow = fragments.receiveShadow = true;
@@ -191,9 +194,33 @@ export function createButterShell({ root, solver, body, attach }) {
   let last = -1,
     clock = 0,
     detached = 0,
-    cracked = 0;
+    cracked = 0,
+    removedTriangles = 0;
+  function cutRind(vertex) {
+    const cx = rest[vertex * 3], cy = rest[vertex * 3 + 1], cz = rest[vertex * 3 + 2],
+      indices = g.index.array;
+    let changed = false;
+    for (let tri = 0; tri < cutTriangles.length; tri++) {
+      if (cutTriangles[tri]) continue;
+      const offset = tri * 3,
+        a = intactIndex[offset] * 3,
+        b = intactIndex[offset + 1] * 3,
+        c = intactIndex[offset + 2] * 3,
+        x = (rest[a] + rest[b] + rest[c]) / 3 - cx,
+        y = (rest[a + 1] + rest[b + 1] + rest[c + 1]) / 3 - cy,
+        z = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3 - cz;
+      if (x * x + y * y + z * z > 0.52 * 0.52) continue;
+      // Degenerate the actual rind triangle in place. The orange core below
+      // stays intact and the fragment becomes its own moving rigid piece.
+      indices[offset] = indices[offset + 1] = indices[offset + 2] = intactIndex[offset];
+      cutTriangles[tri] = 1;
+      removedTriangles++;
+      changed = true;
+    }
+    if (changed) g.index.needsUpdate = true;
+  }
   function spawn(i) {
-    if (detached >= 24) return false;
+    if (detached >= 24 || rest[i * 3 + 1] < 1.45) return false;
     const source = shell.geometry.attributes.position,
       x = source.getX(i),
       y = source.getY(i),
@@ -216,9 +243,9 @@ export function createButterShell({ root, solver, body, attach }) {
     f.position.addScaledVector(n, 0.035);
     f.velocity
       .copy(n)
-      .multiplyScalar(0.4)
+      .multiplyScalar(0.95)
       .add(
-        new T.Vector3(Math.sin(i * 1.7) * 0.2, 0.45, Math.cos(i * 2.3) * 0.2),
+        new T.Vector3(Math.sin(i * 1.7) * 0.42, 1.1, Math.cos(i * 2.3) * 0.42),
       );
     f.rotation.set(i * 0.3, i * 0.13, i * 0.7);
     f.spin.set(Math.sin(i) * 3, Math.cos(i) * 2, 0.4);
@@ -226,6 +253,7 @@ export function createButterShell({ root, solver, body, attach }) {
     patchPoints[detached * 3 + 1] = y;
     patchPoints[detached * 3 + 2] = z;
     detached++;
+    cutRind(i);
     return true;
   }
   function update(dt) {
@@ -306,6 +334,7 @@ export function createButterShell({ root, solver, body, attach }) {
     return {
       damageVertices: cracked,
       detached,
+      removedTriangles,
       activeFragments: pool.filter((f) => f.active).length,
     };
   }
@@ -315,6 +344,10 @@ export function createButterShell({ root, solver, body, attach }) {
       consumed.fill(0);
       for (const f of pool) f.active = false;
       fragments.count = 0;
+      g.index.array.set(intactIndex);
+      g.index.needsUpdate = true;
+      cutTriangles.fill(0);
+      removedTriangles = 0;
       last = -1;
       cracked = detached = 0;
     },
@@ -323,6 +356,7 @@ export function createButterShell({ root, solver, body, attach }) {
         crackedVertices: cracked,
         maxSurfaceDamage: Math.max(...damage),
         detached,
+        removedTriangles,
         activeFragments: pool.filter((f) => f.active).length,
       };
     },

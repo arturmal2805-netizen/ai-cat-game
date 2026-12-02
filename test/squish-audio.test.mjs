@@ -302,7 +302,7 @@ test("audio defaults to mute and needs a trusted gesture; idle updates allocate 
   );
   land(m);
   assert.equal(audio.update(0.4, [m]), true);
-  assert.equal(f.stats.started, 1);
+  assert.equal(f.stats.started, 2, "Jelly impact has a bright boing and a soft bass body");
   const nodeCount = f.stats.nodes;
   for (let i = 0; i < 600; i++) assert.equal(audio.update(1 / 60, [m]), false);
   assert.equal(f.stats.nodes, nodeCount);
@@ -311,7 +311,7 @@ test("audio defaults to mute and needs a trusted gesture; idle updates allocate 
   assert.equal(audio.diagnostics.activeVoices, 0);
   land(m);
   assert.equal(audio.update(0.4, [m]), false);
-  assert.equal(f.stats.started, 1);
+  assert.equal(f.stats.started, 2);
   audio.dispose();
   assert.equal(f.stats.closed, 1);
   assert.equal(f.listeners.size, 0);
@@ -355,7 +355,7 @@ test("noise buffer is deterministic and shared; voice cap and complete disposal 
     bounded.update(0.5, [jelly]);
   }
   assert.equal(bounded.diagnostics.activeVoices, 4);
-  assert.equal(v.stats.started, 4);
+  assert.equal(v.stats.started, 8, "four bounded voices each own two sound layers");
   assert.equal(bounded.diagnostics.dropped, 3);
   bounded.dispose();
   assert.equal(bounded.diagnostics.activeVoices, 0);
@@ -384,7 +384,7 @@ test("hidden and re-enabled audio stops voices and baselines stale events withou
   land(m);
   audio.update(1, [m], false);
   assert.equal(audio.update(0.1, [m], true), false);
-  assert.equal(f.stats.started, 1);
+  assert.equal(f.stats.started, 2);
   audio.setEnabled(false);
   land(m);
   audio.setEnabled(true);

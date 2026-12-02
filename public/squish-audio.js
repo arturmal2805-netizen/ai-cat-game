@@ -22,17 +22,18 @@ const MATERIALS = new Set([
 export const SQUISH_AUDIO_EVENTS = Object.freeze({
   "jelly-impact": Object.freeze({
     source: "sine",
-    duration: 0.64,
+    duration: 0.78,
     attack: 0.008,
-    gain: 0.034,
-    hz: 205,
-    endHz: 62,
+    gain: 0.105,
+    hz: 265,
+    endHz: 72,
+    lowHz: 95, lowEndHz: 44, lowGain: 0.032,
   }),
   "jelly-wobble": Object.freeze({
     source: "sine",
     duration: 0.4,
     attack: 0.012,
-    gain: 0.012,
+    gain: 0.045,
     hz: 108,
     endHz: 76,
   }),
@@ -56,19 +57,24 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
   }),
   "butter-fracture": Object.freeze({
     source: "noise",
-    duration: 0.21,
-    attack: 0.003,
-    gain: 0.019,
+    duration: 0.38,
+    attack: 0.001,
+    gain: 0.13,
     filter: "bandpass",
-    hz: 950,
-    endHz: 1650,
-    bursts: 4,
+    hz: 2400,
+    endHz: 780,
+    bursts: 7,
+    lowHz: 172, lowEndHz: 43, lowGain: 0.08,
+  }),
+  "butter-pressure": Object.freeze({
+    source: "triangle", duration: 0.34, attack: 0.006, gain: 0.075,
+    hz: 165, endHz: 56,
   }),
   "slime-stretch": Object.freeze({
     source: "triangle",
     duration: 0.32,
     attack: 0.045,
-    gain: 0.014,
+    gain: 0.055,
     hz: 83,
     endHz: 49,
   }),
@@ -76,23 +82,24 @@ export const SQUISH_AUDIO_EVENTS = Object.freeze({
     source: "triangle",
     duration: 0.19,
     attack: 0.004,
-    gain: 0.025,
+    gain: 0.075,
     hz: 155,
     endHz: 43,
   }),
   "crunchy-beads": Object.freeze({
     source: "noise",
-    duration: 0.18,
-    attack: 0.002,
-    gain: 0.018,
-    filter: "highpass",
-    hz: 2400,
-    endHz: 1750,
-    bursts: 6,
+    duration: 0.42,
+    attack: 0.001,
+    gain: 0.115,
+    filter: "bandpass",
+    hz: 3100,
+    endHz: 1050,
+    bursts: 10,
+    lowHz: 148, lowEndHz: 51, lowGain: 0.052,
   }),
   "giant-impact": Object.freeze({
-    source: "sine", duration: 0.7, attack: 0.008, gain: 0.065,
-    hz: 92, endHz: 38,
+    source: "sine", duration: 0.86, attack: 0.007, gain: 0.13,
+    hz: 128, endHz: 38, lowHz: 64, lowEndHz: 32, lowGain: 0.055,
   }),
   "warehouse-step": Object.freeze({
     source: "noise", duration: 0.13, attack: 0.004, gain: 0.033,
@@ -399,6 +406,8 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
     source: null,
     filter: null,
     gain: null,
+    secondary: null,
+    secondaryGain: null,
   }));
   let context = null,
     noise = null,
@@ -422,7 +431,9 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
     }
     voice.filter?.disconnect();
     voice.gain?.disconnect();
-    voice.source = voice.filter = voice.gain = null;
+    voice.secondary?.disconnect();
+    voice.secondaryGain?.disconnect();
+    voice.source = voice.filter = voice.gain = voice.secondary = voice.secondaryGain = null;
   }
   function stopVoices() {
     for (const voice of voices) {
@@ -432,6 +443,7 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
       try {
         source.stop();
       } catch {}
+      try { voice.secondary?.stop(); } catch {}
       finish(voice);
     }
   }
@@ -565,9 +577,26 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
         );
         source.connect(voice.gain);
       }
+      if (recipe.lowHz) {
+        voice.secondary = context.createOscillator();
+        voice.secondaryGain = context.createGain();
+        voice.secondary.type = "triangle";
+        voice.secondary.frequency.setValueAtTime(recipe.lowHz, t);
+        voice.secondary.frequency.exponentialRampToValueAtTime(recipe.lowEndHz, t + duration);
+        voice.secondaryGain.gain.setValueAtTime(0.00001, t);
+        voice.secondaryGain.gain.linearRampToValueAtTime(recipe.lowGain * clamp(event.intensity, 0.05, 1), t + recipe.attack + 0.012);
+        voice.secondaryGain.gain.exponentialRampToValueAtTime(0.00001, t + duration);
+        voice.secondary.connect(voice.secondaryGain);
+        voice.secondaryGain.connect(context.destination);
+      }
       voice.source.onended = () => finish(voice);
-      voice.source.start(t);
+      if (recipe.source === "noise") voice.source.start(t, ((events * 0.173) % 0.5));
+      else voice.source.start(t);
       voice.source.stop(t + duration + 0.01);
+      if (voice.secondary) {
+        voice.secondary.start(t);
+        voice.secondary.stop(t + duration + 0.01);
+      }
       events++;
       return true;
     } catch {
@@ -577,6 +606,7 @@ export function createSquishAudio(element, audioWindow = globalThis, { ambient =
           voice.source.stop();
         } catch {}
       }
+      try { voice.secondary?.stop(); } catch {}
       finish(voice);
       return false;
     }
