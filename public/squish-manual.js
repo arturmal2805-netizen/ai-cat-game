@@ -136,6 +136,11 @@ export function createSquishManual({
       const prior = state.y;
       state.y += vy * h - 0.5 * 9.81 * h * h;
       vy -= 9.81 * h;
+      // A strongly rebounding soft body can rise through paws during the
+      // ascending half of a jump. Keep the launch surface beneath the cat;
+      // the normal descending contact below still handles the landing.
+      if (vy > 0 && ground?.toy && ground.toy === launchToy && state.y < ground.y)
+        state.y = ground.y;
       if (
         ground &&
         vy <= 0 &&

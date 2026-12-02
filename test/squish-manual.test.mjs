@@ -118,6 +118,22 @@ test("three jumps stay on a rebounding squish instead of passing through its mov
     assert(Math.abs(actor.position.y - surface) < 1e-6);
   }
 });
+test("a rising Giant surface does not pass through Chichi during ascent", () => {
+  const toy = { userData: { material: "giant" } };
+  let height = 1;
+  const actor = { position: new T.Vector3(0, height, 0), yaw: 0 };
+  const nav = { ground: () => ({ y: height, toy }), support: () => ({ y: height, toy }) };
+  const manual = createSquishManual({ getActor: () => actor, getNavigation: () => nav,
+    isActive: () => true, getRadius: () => 0.3, floor: 0 });
+  manual.transport({ forward: 0, side: 0, heading: 0, jump: true });
+  manual.update(1 / 60);
+  actor.position.copy(manual.frame.position);
+  height += 0.8;
+  manual.transport({ forward: 0, side: 0, heading: 0, jump: false });
+  manual.update(1 / 60);
+  assert(manual.airborne);
+  assert(manual.frame.position.y >= height, "ascending paws remain above the rebounding skin");
+});
 test("Chichi can jump from the Warehouse floor onto Giant and load its actual skin", () => {
   const interior = new T.Group(), toy = createSquishToy({ material: "giant" });
   interior.add(toy);
