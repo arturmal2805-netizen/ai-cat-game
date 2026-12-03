@@ -1,0 +1,8 @@
+{
+  "sha256": "b891255d6c0c7c589622f8658e8ed7ed1128453e19a3308ee27bb5afb2ef6e21",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "f106ae868951265580e7f4bb79f5619a9c9710cf",
+  "dirty": " M public/index.html\n M public/squish-butter.js\n M test/squish-advanced.test.mjs\n?? docs/qa/2026-12-03/butter-final-review/\n?? docs/qa/2026-12-03/butter-smooth-cut/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

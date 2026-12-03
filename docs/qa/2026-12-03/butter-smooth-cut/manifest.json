@@ -1,0 +1,53 @@
+{
+  "status": "tested working visual improvement; artistic reference not yet approved",
+  "date": "2026-12-03",
+  "baseCommit": "f106ae868951265580e7f4bb79f5619a9c9710cf",
+  "sourceOverlay": "source-HEAD.patch",
+  "sourceOverlaySHA256": "cf29dce3c4eba320cd96252aac0228e6881610d468a0f065198ad33d963511f8",
+  "dirtyAtCapture": " M public/index.html\n M public/squish-butter.js\n M test/squish-advanced.test.mjs\n?? docs/qa/2026-12-03/butter-final-review/\n?? docs/qa/2026-12-03/butter-smooth-cut/\n",
+  "qaBundle": "qa-app.js.gz",
+  "qaBundleSHA256": "b891255d6c0c7c589622f8658e8ed7ed1128453e19a3308ee27bb5afb2ef6e21",
+  "runtime": {
+    "node": "v22.23.5",
+    "browser": "Chromium 156.0.8078.79",
+    "renderer": "Chromium SwiftShader",
+    "viewport": "2124x1360",
+    "location": "existing Warehouse developer Butter bench",
+    "camera": [
+      "fixed front",
+      "fixed side"
+    ],
+    "fixedStepSeconds": 0.016666666666666666,
+    "seed": 4419,
+    "loadSeconds": 10,
+    "releaseCaptured": true
+  },
+  "results": {
+    "temporalPassed": true,
+    "frameCount": 13,
+    "browserErrors": 0,
+    "httpErrors": 0,
+    "nativePawsInContact": 4,
+    "nativePawTotalForceN": 83.385,
+    "maxPawSurfaceErrorM": 5.684341886080802e-14,
+    "meanContactDepthM": 1.6731762638401013,
+    "detachedPlates": 5,
+    "removedRindTriangles": 807
+  },
+  "filesSHA256": {
+    "source-HEAD.patch": "cf29dce3c4eba320cd96252aac0228e6881610d468a0f065198ad33d963511f8",
+    "temporal-result.json": "5a573f8b17b444a55d25af6581f76a696d6741ff627d6efe680f8a3bebec6255",
+    "temporal-butter-load-0s-front.png": "3ec9b5c0069575875b1e3c434f2ab02a8854f97cad24806dac903e3ebbc81361",
+    "temporal-butter-load-10s-front.png": "6ab42d365747e57931df010d3951592ad592ae35a15a1f690105abe26d080d9f",
+    "temporal-butter-load-10s-side.png": "5599afeab689e76b1aab3d3c69e91bc91ed1374790942f4470573f2e9a836230",
+    "temporal-butter-release-10s.png": "acd73fca75351a47bd4bb46f6000acb26cd81b185e0b777bdcd4eb0f6354abe1",
+    "temporal-butter-load-10s.json": "2c04ccf89659906107bbec88cb0d171b09d6331dc2cd06fb8cdf619601772691",
+    "qa-app.js.gz": "525d9497028fba373bb08381b80817f5df334af9a2666fa3ea5cd5dcfe3a2232"
+  },
+  "limitations": [
+    "developer bench, not complete production travel path",
+    "software renderer is not device FPS evidence",
+    "visual comparison below reference and awaits user review"
+  ],
+  "qaBundleCompressedSHA256": "525d9497028fba373bb08381b80817f5df334af9a2666fa3ea5cd5dcfe3a2232"
+}
