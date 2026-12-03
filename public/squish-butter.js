@@ -186,7 +186,7 @@ export function createButterShell({ root, solver, body, attach }) {
     }
     // Leave continuous rind between failures. Nearest-cell assignment alone
     // joins neighboring holes into a spiky annulus under the cat's paws.
-    if (distance < 0.23 ** 2) nearest.triangles.push(tri);
+    if (distance < 0.32 ** 2) nearest.triangles.push(tri);
   }
   for (const cell of cells)
     cell.neighbors = cells.filter(other => other !== cell &&
@@ -336,12 +336,12 @@ export function createButterShell({ root, solver, body, attach }) {
       const inv = 1 / cell.anchorIds.length;
       cx *= inv; cy *= inv; cz *= inv;
       const settle = Math.min(cell.age * 2.5, 1);
-      const spread = 0.012 + settle * 0.025;
+      const spread = 0.012 + settle * 0.085;
       const radial = Math.hypot(cell.x, cell.z) || 1;
       cell.mesh.position.set(cx + cell.x / radial * spread,
         // The broken skin settles into the yielding core instead of sitting
         // on top as paper-like spikes after the paw lifts.
-        cy - settle * 0.16,
+        cy - settle * 0.21,
         cz + cell.z / radial * spread);
       const a = cell.mesh.geometry.attributes.position.array;
       const normals = cell.mesh.geometry.attributes.normal.array;
@@ -395,6 +395,7 @@ export function createButterShell({ root, solver, body, attach }) {
       return { crackedVertices: cracked, maxSurfaceDamage: Math.max(...damage),
         detached, removedTriangles, brokenLinks,
         fractureCells: cells.length,
+        brokenCellIds: cells.filter(cell => cell.broken).map(cell => cell.id),
         activeFragments: cells.filter(cell => cell.active).length };
     },
     dispose() {

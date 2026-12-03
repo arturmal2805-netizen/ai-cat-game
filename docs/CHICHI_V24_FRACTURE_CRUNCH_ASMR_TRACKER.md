@@ -16,13 +16,14 @@ The first full neighboring-paw transfer produced 2.06 m depth at 10 s. A
 reduced transfer produced 1.67 m at 10 s with 0.99 m at 4 s and passed the
 native temporal gate across load and release; the intermediate stronger
 setting failed the 6 s paw-error gate and was discarded. A further outer-rim
-fracture pass is under visual audit. These are original-factory cat contacts,
+fracture pass enlarged the actual removed rind patches and separated them farther at rest. These are original-factory cat contacts,
 not a made-up carrier-height animation. The current result remains below the
 reference for rich rounded shell tears, so V24 is not fully finished.
 
-Butter sound now also includes a separate fragment-settle cue triggered when
-actual active fragments cease motion. Browser playback must be rechecked on
-the final build; a passed Node event test is not audible proof.
+Butter sound includes a separate fragment-settle cue triggered when actual
+active fragments cease motion. The final Chromium audio audit passed all six
+Butter cues on the dedicated ASMR bus with zero dropped voices; this verifies
+playback routing, not the subjective quality of the synthesized sound.
 
 Working branch: `codex/v24-material-rebuild`. This table records implementation and evidence separately. A successful unit test does not establish a visual or audible reference match.
 
@@ -38,9 +39,9 @@ Working branch: `codex/v24-material-rebuild`. This table records implementation 
 | Jelly volume and wobble | IN PROGRESS | Deferred from the V24.1 Butter release. The prior working solver remains; a more aggressive experimental wave failed native contact QA and was reverted. |
 | Butter ASMR | IMPLEMENTED | Distinct procedural press, microcrack, shell snap, core and release cues; physical fracture event triggers the main crack. Subjective audio quality requires listening. |
 | Butter ASMR audio bus and controls | IMPLEMENTED | Separate WebAudio gain bus with Warehouse Butter volume slider and developer audition buttons. Other material audio remains on its original path. |
-| Browser audio verification | VERIFIED | Chromium trusted gesture unlocked WebAudio; press, microcrack, snap, core and release each scheduled a voice on the Butter ASMR bus, zero dropped. `warehouse-audio-result.json` in the V24.1 audio QA capture. This proves the playback graph, not a subjective listening grade. |
-| Screenshot/reference comparison | IN PROGRESS | Butter V24.1 screenshot exposed rigid shell and oversized fragments; geometry was revised, fresh screenshot pending. |
+| Browser audio verification | VERIFIED | Final Chromium audit emitted all six Butter cues (including fragment shift) on the ASMR bus, zero dropped. Source capture: `/tmp/chichi-v242-final-audio/warehouse-audio-result.json`. This proves playback routing, not a subjective listening grade. |
+| Screenshot/reference comparison | IN PROGRESS | Native 6 s screenshot shows a broad basin and actual shell cuts. The rounded, richly fractured reference finish is still unmet. |
 | Performance | IN PROGRESS | Bounded fracture cells, one Crunchy instanced draw, sleeping filler. Browser and device FPS must be remeasured. |
-| Publication | NOT STARTED | Release only after regression, visual and audio audit; verify Pages workflow and deployed bytes. |
+| Publication | PENDING | Local build and focused tests passed. CI shard 1 failed on the previous checkpoint; its specific cause is under investigation before merging. |
 
 The latest user reference shows a rounded Butter body with a broad soft basin and local shell tears, a dense granular Crunchy interior, and a glossy Jelly wave. The previous browser renders had a rigid Butter cap and large polygonal pieces; those are the specific rejected comparison frames.
