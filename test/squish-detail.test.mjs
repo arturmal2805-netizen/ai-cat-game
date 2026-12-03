@@ -63,9 +63,40 @@ test("crunchy fillers shift under local load, sleep without uploads and reset ex
   }
   assert(f.positions.some((v, i) => Math.abs(v - initial[i]) > 0.02));
   assert(f.diagnostics.finite);
-  assert.equal(f.mesh.count, 288);
+  assert(f.diagnostics.collisions > 0, "moving packs still drive Crunchy ASMR");
+  assert.equal(f.mesh.count, 960);
+  // The visible filling must stay within the real deforming skin, not merely
+  // within a static bounding box. Check rest and loaded poses by raycasting
+  // from the cage centre through every actual bead instance.
+  const skin = toy.userData.meshes[0],
+    ray = new T.Raycaster(),
+    matrix = new T.Matrix4(),
+    bead = new T.Vector3(),
+    centre = new T.Vector3(),
+    direction = new T.Vector3(),
+    savedSide = skin.material.side;
+  skin.material.side = T.DoubleSide;
+  const verifyContained = () => {
+    const y = s.size[1] * 0.38,
+      mapped = s.sample(0, y, 0, new Float64Array(3));
+    centre.set(...mapped);
+    for (let i = 0; i < f.mesh.count; i++) {
+      f.mesh.getMatrixAt(i, matrix);
+      bead.setFromMatrixPosition(matrix);
+      direction.copy(bead).sub(centre);
+      const distance = direction.length();
+      ray.set(centre, direction.normalize());
+      const hit = ray.intersectObject(skin, false)[0];
+      assert(hit, `skin ray missing for bead ${i}`);
+      assert(hit.distance > distance + 0.1,
+        `bead ${i} escaped skin: ${distance} vs ${hit.distance}`);
+    }
+  };
+  verifyContained();
   toy.userData.reset();
   assert.deepEqual(f.positions, initial);
+  verifyContained();
+  skin.material.side = savedSide;
   toy.userData.dispose();
 });
 test("foam imprint changes actual CPU picked mesh and reset restores it", () => {

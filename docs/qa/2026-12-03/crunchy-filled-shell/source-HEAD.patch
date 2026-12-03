@@ -1,0 +1,259 @@
+diff --git a/docs/project-memory/CURRENT.md b/docs/project-memory/CURRENT.md
+index 911f9ee8..8795b97c 100644
+--- a/docs/project-memory/CURRENT.md
++++ b/docs/project-memory/CURRENT.md
+@@ -1,5 +1,21 @@
+ # Текущий статус
+ 
++## Активная работа: наполнение Crunchy, 2026-12-03
++
++База: опубликованный `main` **cb2440a61a83acdac98f49e1cec7becd1e7315b7**,
++workflow **47065322786** SUCCESS. Ветка `codex/crunchy-filled-shell` в
++`/workspace/chichi-squish-contact-fix`. Запрос игрока: больше шариков внутри
++Crunchy; видимые шарики снаружи убрать. Исправление размещает 960 шариков
++вместо 288 внутри эллипсоидальной оболочки, привязывает каждый к той же
++объёмной деформации, что и кожа, и ограничивает инерционное смещение. Один
++instanced draw; облегчённая сетка шариков и отключены их отдельные тени.
++Проверены все 960 инстансов по реальной поверхности в покое и под нагрузкой;
++17/17 профильных тестов Node22 и сборка прошли. Браузерный стенд четыре
++состояния Crunchy прошёл на SwiftShader; кадры и точный dirty-overlay —
++`docs/qa/2026-12-03/crunchy-filled-shell/`. Кадры визуально чище, но не
++подтверждают FPS на устройстве игрока. До успешного merge и deploy/pages
++изменение остаётся неопубликованным.
++
+ ## Активная работа: V24.2 Butter core, shell и ASMR, 2026-12-03
+ 
+ Обновление V24.2: обнаружена основная причина слабой native-деформации:
+diff --git a/public/squish-crunchy.js b/public/squish-crunchy.js
+index c2ec58e1..ceaf4ff8 100644
+--- a/public/squish-crunchy.js
++++ b/public/squish-crunchy.js
+@@ -1,15 +1,17 @@
+ import * as T from "three";
+-// Eighteen inertial filler clusters carry 288 visible beads. No per-bead
+-// rigid body, per-frame allocation or scene reconstruction; one instanced draw.
++// Inertial filler packs carry beads bound INSIDE the same cage as the skin.
++// One instanced draw, without per-bead rigid bodies or per-frame allocations.
+ export function createCrunchyFiller({ root, solver }) {
+-  const count = 18,
+-    beadsPerCluster = 16,
++  const count = 40,
++    beadsPerCluster = 24,
++    beadCount = count * beadsPerCluster,
+     p = new Float64Array(count * 3),
+     v = new Float64Array(count * 3),
+     rest = new Float64Array(count * 3),
+     target = new Float64Array(count * 3),
++    beadRest = new Float64Array(beadCount * 3),
+     sample = new Float64Array(3),
+-    geometry = new T.SphereGeometry(1, 12, 8),
++    geometry = new T.SphereGeometry(1, 8, 6),
+     material = new T.MeshPhysicalMaterial({
+       color: 0xffffff,
+       roughness: 0.18,
+@@ -18,25 +20,47 @@ export function createCrunchyFiller({ root, solver }) {
+       emissive: 0x642d8b,
+       emissiveIntensity: 0.12,
+     }),
+-    mesh = new T.InstancedMesh(geometry, material, count * beadsPerCluster),
++    mesh = new T.InstancedMesh(geometry, material, beadCount),
+     dummy = new T.Object3D();
+-  mesh.name = "Crunchy filler · 18 physical clusters / 288 beads";
++  mesh.name = `Crunchy filler · ${count} physical packs / ${beadCount} contained beads`;
+   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+-  mesh.castShadow = true;
++  mesh.castShadow = false;
+   const beadColors = [0xb64dff, 0xee7dd6, 0x9777ff, 0x82d7f6, 0xe9a7ff];
+-  for (let i = 0; i < count * beadsPerCluster; i++)
++  for (let i = 0; i < beadCount; i++)
+     mesh.setColorAt(i, new T.Color(beadColors[(i * 7 + Math.floor(i / beadsPerCluster)) % beadColors.length]));
+   root.add(mesh);
+-  const [sx, sy, sz] = solver.size;
++  const [sx, sy, sz] = solver.size,
++    rx = sx * 0.49,
++    ry = sy * 0.37,
++    rz = sz * 0.49,
++    cy = sy * 0.38,
++    golden = 2.399963229728653,
++    beadRadius = 0.115;
+   for (let i = 0; i < count; i++) {
+-    const angle = i * 2.399963,
+-      radius = 0.25 + Math.sqrt((i % 9) / 8) * sx * 0.36;
+-    rest[i * 3] = Math.cos(angle) * radius;
+-    // Fill the upper crown too: beads kept below half height cannot show
+-    // displacement around a paw standing on the actual ~3.3 m surface.
+-    rest[i * 3 + 1] = 0.85 + (Math.floor(i / 6) / 2) * sy * 0.43;
+-    rest[i * 3 + 2] = Math.sin(angle) * radius * 0.8;
++    const latitude = 1 - 2 * (i + 0.5) / count,
++      radial = Math.cbrt(((i * 17) % count + 0.5) / count) * 0.82,
++      planar = Math.sqrt(1 - latitude * latitude) * radial,
++      q = i * 3;
++    rest[q] = Math.cos(i * golden) * planar * rx;
++    rest[q + 1] = cy + latitude * radial * ry;
++    rest[q + 2] = Math.sin(i * golden) * planar * rz;
++    for (let b = 0; b < beadsPerCluster; b++) {
++      const j = (i * beadsPerCluster + b) * 3,
++        h = 1 - 2 * (b + 0.5) / beadsPerCluster,
++        r = 0.09 + Math.cbrt(((b * 7) % beadsPerCluster + 0.5) / beadsPerCluster) * 0.23,
++        a = (b + i * 0.618) * golden,
++        horizontal = Math.sqrt(1 - h * h) * r,
++        x = rest[q] + Math.cos(a) * horizontal,
++        y = rest[q + 1] + h * r,
++        z = rest[q + 2] + Math.sin(a) * horizontal,
++        norm = Math.hypot(x / rx, (y - cy) / ry, z / rz),
++        fit = Math.min(1, 0.86 / (norm || 1));
++      beadRest[j] = x * fit;
++      beadRest[j + 1] = cy + (y - cy) * fit;
++      beadRest[j + 2] = z * fit;
++    }
+   }
++  mesh.boundingSphere = new T.Sphere(new T.Vector3(0, cy, 0), Math.max(sx, sy, sz) * 1.2);
+   let revision = -1,
+     accumulator = 0,
+     sleeping = false,
+@@ -44,25 +68,32 @@ export function createCrunchyFiller({ root, solver }) {
+     collisions = 0,
+     uploads = 0;
+   function draw() {
+-    for (let i = 0; i < count; i++)
++    for (let i = 0; i < count; i++) {
++      const q = i * 3,
++        dx = p[q] - target[q],
++        dy = p[q + 1] - target[q + 1],
++        dz = p[q + 2] - target[q + 2],
++        lag = Math.hypot(dx, dy, dz),
++        retain = Math.min(1, 0.06 / (lag || 1));
+       for (let b = 0; b < beadsPerCluster; b++) {
+-        const a = b * 2.399963,
+-          r = 0.18 + ((b % 4) / 3) * 0.28;
++        const j = (i * beadsPerCluster + b) * 3;
++        solver.sample(beadRest[j], beadRest[j + 1], beadRest[j + 2], sample);
+         dummy.position.set(
+-          p[i * 3] + Math.cos(a) * r,
+-          p[i * 3 + 1] + ((b % 5) - 2) * 0.12,
+-          p[i * 3 + 2] + Math.sin(a) * r,
++          sample[0] + dx * retain,
++          sample[1] + dy * retain,
++          sample[2] + dz * retain,
+         );
+-        dummy.scale.setScalar(0.12 + (b % 4) * 0.015);
++        dummy.scale.setScalar(beadRadius);
+         dummy.updateMatrix();
+         mesh.setMatrixAt(i * beadsPerCluster + b, dummy.matrix);
+       }
++    }
+     mesh.instanceMatrix.needsUpdate = true;
+-    mesh.computeBoundingSphere();
+     uploads++;
+   }
+   function reset() {
+     p.set(rest);
++    target.set(rest);
+     v.fill(0);
+     energy = 0;
+     collisions = 0;
+@@ -82,16 +113,6 @@ export function createCrunchyFiller({ root, solver }) {
+         const q = i * 3;
+         solver.sample(rest[q], rest[q + 1], rest[q + 2], sample);
+         target.set(sample, q);
+-        for (const c of solver.contacts.values()) {
+-          const dx = rest[q] - c.point[0],
+-            dz = rest[q + 2] - c.point[2],
+-            dy = rest[q + 1] - c.point[1],
+-            d = Math.hypot(dx, dy, dz),
+-            w = Math.max(0, 1 - d / (c.radius * 1.8)),
+-            planar = Math.hypot(dx, dz) || 1;
+-          target[q] += (dx / planar) * w * 0.5;
+-          target[q + 2] += (dz / planar) * w * 0.5;
+-        }
+       }
+     accumulator += Math.min(0.1, Math.max(0, dt));
+     let steps = 0;
+@@ -113,20 +134,15 @@ export function createCrunchyFiller({ root, solver }) {
+             dy = p[b + 1] - p[a + 1],
+             dz = p[b + 2] - p[a + 2],
+             d = Math.hypot(dx, dy, dz);
+-          if (d > 1e-7 && d < 0.36) {
+-            const push = ((0.36 - d) * 0.5) / d;
+-            p[a] -= dx * push;
+-            p[a + 1] -= dy * push;
+-            p[a + 2] -= dz * push;
+-            p[b] += dx * push;
+-            p[b + 1] += dy * push;
+-            p[b + 2] += dz * push;
++          if (d > 1e-7 && d < 0.6) {
++            // Report real pack contacts to audio without ejecting beads from
++            // the shell. The cage carries all visible positions.
+             collisions++;
+           }
+         }
+     }
+     sleeping = !solver.contacts.size && energy < 1e-6;
+-    if (steps) draw();
++    if (steps || changed) draw();
+   }
+   return {
+     update,
+@@ -134,7 +150,7 @@ export function createCrunchyFiller({ root, solver }) {
+     get diagnostics() {
+       return {
+         clusters: count,
+-        beads: count * beadsPerCluster,
++        beads: beadCount,
+         energy,
+         collisions,
+         uploads,
+@@ -144,6 +160,7 @@ export function createCrunchyFiller({ root, solver }) {
+     },
+     positions: p,
+     rest,
++    beadRest,
+     mesh,
+     dispose() {
+       geometry.dispose();
+diff --git a/test/squish-detail.test.mjs b/test/squish-detail.test.mjs
+index 50622cd6..8dbdee17 100644
+--- a/test/squish-detail.test.mjs
++++ b/test/squish-detail.test.mjs
+@@ -63,9 +63,40 @@ test("crunchy fillers shift under local load, sleep without uploads and reset ex
+   }
+   assert(f.positions.some((v, i) => Math.abs(v - initial[i]) > 0.02));
+   assert(f.diagnostics.finite);
+-  assert.equal(f.mesh.count, 288);
++  assert(f.diagnostics.collisions > 0, "moving packs still drive Crunchy ASMR");
++  assert.equal(f.mesh.count, 960);
++  // The visible filling must stay within the real deforming skin, not merely
++  // within a static bounding box. Check rest and loaded poses by raycasting
++  // from the cage centre through every actual bead instance.
++  const skin = toy.userData.meshes[0],
++    ray = new T.Raycaster(),
++    matrix = new T.Matrix4(),
++    bead = new T.Vector3(),
++    centre = new T.Vector3(),
++    direction = new T.Vector3(),
++    savedSide = skin.material.side;
++  skin.material.side = T.DoubleSide;
++  const verifyContained = () => {
++    const y = s.size[1] * 0.38,
++      mapped = s.sample(0, y, 0, new Float64Array(3));
++    centre.set(...mapped);
++    for (let i = 0; i < f.mesh.count; i++) {
++      f.mesh.getMatrixAt(i, matrix);
++      bead.setFromMatrixPosition(matrix);
++      direction.copy(bead).sub(centre);
++      const distance = direction.length();
++      ray.set(centre, direction.normalize());
++      const hit = ray.intersectObject(skin, false)[0];
++      assert(hit, `skin ray missing for bead ${i}`);
++      assert(hit.distance > distance + 0.1,
++        `bead ${i} escaped skin: ${distance} vs ${hit.distance}`);
++    }
++  };
++  verifyContained();
+   toy.userData.reset();
+   assert.deepEqual(f.positions, initial);
++  verifyContained();
++  skin.material.side = savedSide;
+   toy.userData.dispose();
+ });
+ test("foam imprint changes actual CPU picked mesh and reset restores it", () => {

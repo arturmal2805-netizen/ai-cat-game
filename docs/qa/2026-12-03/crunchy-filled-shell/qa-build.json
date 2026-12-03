@@ -1,0 +1,8 @@
+{
+  "sha256": "e1c12bfb5494b0094a0323e948c2c12525e5ed643cb5b8636a8c6c89ecf559c8",
+  "baseline": null,
+  "node": "v24.22.1",
+  "head": "cb2440a61a83acdac98f49e1cec7becd1e7315b7",
+  "dirty": " M docs/project-memory/CURRENT.md\n M public/squish-crunchy.js\n M test/squish-detail.test.mjs\n?? docs/qa/2026-12-03/crunchy-filled-shell/\n",
+  "sourceOverlay": "source-HEAD.patch"
+}
