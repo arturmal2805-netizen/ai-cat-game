@@ -1,5 +1,14 @@
 # V24 / V24.1: Squish materials and sound
 
+## 2026-12-03 Butter visual pass
+
+The latest Butter branch opens five broad, thick shell plates from real source
+rind cuts, smooths the hole contour, and keeps the original deforming core as
+Chichi's paw collider. Native Chromium load/release to 10 s and 24 focused
+Node22 tests passed. Exact build, source overlay, frames and metrics are under
+`docs/qa/2026-12-03/butter-smooth-cut/`. The screenshot is a working improvement
+but still falls short of the user's high-detail reference; art approval is open.
+
 ## V24.2 Butter physics checkpoint
 
 The native-only temporal scene exposed the core issue. Four real paws supplied

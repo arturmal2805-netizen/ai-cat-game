@@ -66,11 +66,11 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   const rind = toy.userData.meshes.find(m => m.name.includes("Butter rind"));
   assert(rind.geometry.index.array.some((value, i, a) =>
     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
-  const pieces = toy.children.filter((m) => m.name.startsWith("Butter detached actual rind cell"));
+  const pieces = toy.children.filter((m) => m.name.startsWith("Butter opened shell plate"));
   assert(pieces.length > 0 && pieces.length <= 8,
-    "detached pieces are bounded real sections of the original rind");
+    "detached plates are bounded geometry driven by the cut rind");
   assert(pieces.every(m => m.geometry.attributes.position.count > 18),
-    "each detached section contains actual shell triangles and edge walls");
+    "each detached plate has a thick surface that follows the soft core");
   s.release("paw");
   tick(toy, 240);
   assert.equal(toy.userData.butter.diagnostics.activeFragments, 0);
