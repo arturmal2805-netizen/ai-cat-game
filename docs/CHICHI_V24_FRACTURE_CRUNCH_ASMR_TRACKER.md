@@ -42,6 +42,6 @@ Working branch: `codex/v24-material-rebuild`. This table records implementation 
 | Browser audio verification | VERIFIED | Final Chromium audit emitted all six Butter cues (including fragment shift) on the ASMR bus, zero dropped. Source capture: `/tmp/chichi-v242-final-audio/warehouse-audio-result.json`. This proves playback routing, not a subjective listening grade. |
 | Screenshot/reference comparison | IN PROGRESS | Native 6 s screenshot shows a broad basin and actual shell cuts. The rounded, richly fractured reference finish is still unmet. |
 | Performance | IN PROGRESS | Bounded fracture cells, one Crunchy instanced draw, sleeping filler. Browser and device FPS must be remeasured. |
-| Publication | PENDING | Local build and focused tests passed. CI shard 1 failed on the previous checkpoint; its specific cause is under investigation before merging. |
+| Publication | PENDING | Local build and focused tests passed. CI shard 1 exposed an outdated Butter collision expectation in `squish-surface-probe.test.mjs`; its updated core-collider assertion passes locally. Re-run CI before merging. |
 
 The latest user reference shows a rounded Butter body with a broad soft basin and local shell tears, a dense granular Crunchy interior, and a glossy Jelly wave. The previous browser renders had a rigid Butter cap and large polygonal pieces; those are the specific rejected comparison frames.

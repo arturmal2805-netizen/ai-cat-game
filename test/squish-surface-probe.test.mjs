@@ -33,7 +33,10 @@ test("indexed paw surface matches rendered ray triangles before and after physic
         for (let i = 0; i < 90; i++) {
           const x = toy.position.x + Math.sin(i * 2.321) * 2.1;
           const z = toy.position.z + Math.cos(i * 1.928) * 1.9;
-          const expected = raycastHeight(toy, x, z, material === "foam");
+          // Butter's breakable rind is cosmetic to collision: its core carries
+          // the paws even after rind triangles detach.
+          const expected = raycastHeight(toy, x, z,
+            material === "foam" || material === "butter");
           const actual = toy.userData.surfaceInfo(x, z);
           assert.equal(!!actual, !!expected, `${material} stage ${stage} point ${i}`);
           assert.equal(toy.userData.surface(x, z), actual?.y ?? null);
