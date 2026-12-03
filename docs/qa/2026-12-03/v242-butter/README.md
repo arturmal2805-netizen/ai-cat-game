@@ -13,6 +13,7 @@ reference. Full release validation and visual polish remain open.
 
 The subsequent complete temporal browser audit passed all Butter load and
 release checkpoints through 10 s with all four native paws and no solver
-faults. Its final front frame and JSON are saved alongside this note. The
-render still lacks the large opened shell and creamy fracture detail of the
-reference.
+faults. The final front and side frames show physically removed rind triangles,
+offset fragments and a separate thick edge at each cut. The rendered gaps are
+now visible from the fixed side camera. The render still lacks the large,
+rounded shell plates and creamy fracture detail of the reference.

@@ -128,7 +128,7 @@ export function createButterShell({ root, solver, body, attach }) {
     shader.fragmentShader = shader.fragmentShader.replace(
       "#include <color_fragment>",
       `#include <color_fragment>
- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.10,.34,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.19,.045),crack*.9);
+ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.10,.34,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.19,.045),crack*.22);
  `,
     );
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -144,7 +144,7 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v6-real-cells";
+    "warehouse-strain-butter-shell-v7-geometric-edges";
   const shell = attach(
     g,
     material,
@@ -158,14 +158,21 @@ export function createButterShell({ root, solver, body, attach }) {
     color: 0xffdfaa, roughness: 0.36, clearcoat: 0.2,
     side: T.DoubleSide,
   });
+  const exposedEdgeMaterial = new T.MeshStandardMaterial({
+    color: 0xd59a55, roughness: 0.78, side: T.DoubleSide,
+  });
+  const innerEdgeMaterial = new T.MeshStandardMaterial({
+    color: 0xe9b97c, roughness: 0.78, side: T.DoubleSide,
+  });
   const cells = Array.from({ length: 24 }, (_, id) => {
     const band = Math.floor(id / 8);
-    const ring = [0.38, 0.86, 1.30][band];
+    const ring = [0.38, 0.86, 1.48][band];
     const angle = ((id % 8) + band * 0.34) * Math.PI / 4;
     return {
       id, x: Math.cos(angle) * ring, z: Math.sin(angle) * ring,
       triangles: [], neighbors: [], broken: false, active: false,
-      strain: 0, age: 0, mesh: null, sourceIds: [], sourceBack: [], sourceSide: [],
+      strain: 0, age: 0, mesh: null, edgeMesh: null,
+      edgeIds: [], edgeDepth: [], sourceIds: [], sourceBack: [], sourceSide: [],
       anchorIds: [],
     };
   });
@@ -178,7 +185,7 @@ export function createButterShell({ root, solver, body, attach }) {
     const z = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
     // A paw breaks the crown. Keeping the cheeks and face in the continuous
     // rind prevents a single cell from becoming a giant hanging face slab.
-    if (y < 2.5 || Math.hypot(x, z) > 1.55) continue;
+    if (y < 2.25 || Math.hypot(x, z) > 1.72) continue;
     let nearest = cells[0], distance = Infinity;
     for (const cell of cells) {
       const d = (x - cell.x) ** 2 + (z - cell.z) ** 2;
@@ -186,7 +193,8 @@ export function createButterShell({ root, solver, body, attach }) {
     }
     // Leave continuous rind between failures. Nearest-cell assignment alone
     // joins neighboring holes into a spiky annulus under the cat's paws.
-    if (distance < 0.32 ** 2) nearest.triangles.push(tri);
+    const patchRadius = nearest.id >= 16 ? 0.48 : 0.32;
+    if (distance < patchRadius ** 2) nearest.triangles.push(tri);
   }
   for (const cell of cells)
     cell.neighbors = cells.filter(other => other !== cell &&
@@ -210,6 +218,7 @@ export function createButterShell({ root, solver, body, attach }) {
   function detach(cell) {
     if (cell.broken || !cell.triangles.length) return;
     const points = [], edgeMap = new Map(), sourceIds = [], sourceBack = [], sourceSide = [], anchorIds = [];
+    const edgePoints = [], edgeIds = [], edgeDepth = [];
     let cx = 0, cy = 0, cz = 0, vertices = 0;
     const face = (a, b, c, ids, backs, side = false) => {
       points.push(...a, ...b, ...c);
@@ -241,7 +250,24 @@ export function createButterShell({ root, solver, body, attach }) {
       const a = at(edge.a), b = at(edge.b), ab = under(edge.a), bb = under(edge.b);
       face(a, b, bb, [edge.a, edge.b, edge.b], [0, 0, 1], true);
       face(a, bb, ab, [edge.a, edge.b, edge.a], [0, 1, 1], true);
+      // The intact rind gets a separate, physical thickness at the freshly
+      // exposed perimeter. A flat dark texture cannot produce this side wall.
+      const edgeWall = (point, id, depth) => {
+        edgePoints.push(...point); edgeIds.push(id); edgeDepth.push(depth);
+      };
+      const deepA = a.map((v, k) => v - liveNormal[edge.a * 3 + k] * 0.12);
+      const deepB = b.map((v, k) => v - liveNormal[edge.b * 3 + k] * 0.12);
+      edgeWall(a, edge.a, 0); edgeWall(b, edge.b, 0); edgeWall(deepB, edge.b, 0.12);
+      edgeWall(a, edge.a, 0); edgeWall(deepB, edge.b, 0.12); edgeWall(deepA, edge.a, 0.12);
     }
+    const edgeGeometry = new T.BufferGeometry();
+    edgeGeometry.setAttribute('position', new T.Float32BufferAttribute(edgePoints, 3));
+    edgeGeometry.computeVertexNormals();
+    const edgeMesh = new T.Mesh(edgeGeometry,
+      cell.id >= 16 ? exposedEdgeMaterial : innerEdgeMaterial);
+    edgeMesh.name = `Butter exposed real rind edge ${cell.id}`;
+    edgeMesh.receiveShadow = true;
+    root.add(edgeMesh);
     cx /= vertices; cy /= vertices; cz /= vertices;
     for (let k = 0; k < points.length; k += 3) {
       points[k] -= cx; points[k + 1] -= cy; points[k + 2] -= cz;
@@ -257,6 +283,9 @@ export function createButterShell({ root, solver, body, attach }) {
     piece.position.set(cx, cy, cz);
     root.add(piece);
     cell.mesh = piece;
+    cell.edgeMesh = edgeMesh;
+    cell.edgeIds = edgeIds;
+    cell.edgeDepth = edgeDepth;
     cell.sourceIds = sourceIds;
     cell.sourceBack = sourceBack;
     cell.sourceSide = sourceSide;
@@ -295,13 +324,14 @@ export function createButterShell({ root, solver, body, attach }) {
       if (contacts.length) {
         let candidate = null, excess = 0;
         const centralBreaks = cells.slice(0, 8).filter(cell => cell.broken).length;
+        const outerBreaks = cells.slice(16).filter(cell => cell.broken).length;
         for (const cell of cells) {
           if (detached >= 8 || cell.broken || !cell.triangles.length) continue;
           // Once the paw basin has opened, continue along strained outer
           // crown cells so a real seam can be seen from the side as well.
-          if (centralBreaks >= 3 && cell.id < 8) continue;
+          if (centralBreaks >= 3 && outerBreaks < 2 && cell.id < 16) continue;
           if (!contacts.some(contact =>
-            Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.12))
+            Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.35))
             continue;
           let peak = 0, sum = 0, count = 0;
           for (const tri of cell.triangles) {
@@ -312,7 +342,7 @@ export function createButterShell({ root, solver, body, attach }) {
           }
           cell.strain = peak * 0.88 + (sum / count) * 0.12;
           const weakened = cell.neighbors.some(id => cells[id].broken);
-          const rimWeakening = cell.id >= 16 ? 0.11 : cell.id >= 8 ? 0.05 : 0;
+          const rimWeakening = cell.id >= 16 ? 0.33 : cell.id >= 8 ? 0.05 : 0;
           const threshold = (weakened ? 0.57 : 0.65) - rimWeakening +
             (cell.id % 3) * 0.025;
           if (cell.strain - threshold > excess) {
@@ -336,13 +366,25 @@ export function createButterShell({ root, solver, body, attach }) {
       const inv = 1 / cell.anchorIds.length;
       cx *= inv; cy *= inv; cz *= inv;
       const settle = Math.min(cell.age * 2.5, 1);
-      const spread = 0.012 + settle * 0.085;
+      const spread = 0.012 + settle * (cell.id >= 16 ? 0.36 : 0.17);
       const radial = Math.hypot(cell.x, cell.z) || 1;
-      cell.mesh.position.set(cx + cell.x / radial * spread,
+      cell.mesh.position.set(cx - cell.z / radial * spread,
         // The broken skin settles into the yielding core instead of sitting
         // on top as paper-like spikes after the paw lifts.
-        cy - settle * 0.21,
-        cz + cell.z / radial * spread);
+        cy - settle * 0.26,
+        cz + cell.x / radial * spread);
+      cell.mesh.rotation.set(settle * (cell.z / radial) * 0.12,
+        0, -settle * (cell.x / radial) * 0.12);
+      const wallPositions = cell.edgeMesh.geometry.attributes.position.array;
+      for (let i = 0; i < cell.edgeIds.length; i++) {
+        const k = cell.edgeIds[i] * 3, j = i * 3;
+        wallPositions[j] = livePosition[k] - liveNormal[k] * cell.edgeDepth[i];
+        wallPositions[j + 1] = livePosition[k + 1] - liveNormal[k + 1] * cell.edgeDepth[i];
+        wallPositions[j + 2] = livePosition[k + 2] - liveNormal[k + 2] * cell.edgeDepth[i];
+      }
+      cell.edgeMesh.geometry.attributes.position.needsUpdate = true;
+      cell.edgeMesh.geometry.computeVertexNormals();
+      cell.edgeMesh.geometry.computeBoundingSphere();
       const a = cell.mesh.geometry.attributes.position.array;
       const normals = cell.mesh.geometry.attributes.normal.array;
       for (let i = 0; i < cell.sourceIds.length; i++) {
@@ -382,9 +424,14 @@ export function createButterShell({ root, solver, body, attach }) {
           cell.mesh.geometry.dispose();
           root.remove(cell.mesh);
         }
-        cell.mesh = null; cell.broken = cell.active = false;
+        if (cell.edgeMesh) {
+          cell.edgeMesh.geometry.dispose();
+          root.remove(cell.edgeMesh);
+        }
+        cell.mesh = cell.edgeMesh = null; cell.broken = cell.active = false;
         cell.strain = cell.age = 0;
         cell.sourceIds = []; cell.sourceBack = []; cell.sourceSide = []; cell.anchorIds = [];
+        cell.edgeIds = []; cell.edgeDepth = [];
       }
       g.index.array.set(intactIndex);
       g.index.needsUpdate = true;
@@ -403,8 +450,12 @@ export function createButterShell({ root, solver, body, attach }) {
         if (!cell.mesh) continue;
         cell.mesh.geometry.dispose();
         root.remove(cell.mesh);
+        cell.edgeMesh?.geometry.dispose();
+        if (cell.edgeMesh) root.remove(cell.edgeMesh);
       }
       pieceMaterial.dispose();
+      exposedEdgeMaterial.dispose();
+      innerEdgeMaterial.dispose();
       releaseCrackChart();
     },
   };

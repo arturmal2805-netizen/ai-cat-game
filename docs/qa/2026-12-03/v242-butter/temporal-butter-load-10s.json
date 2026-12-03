@@ -117,7 +117,7 @@
         "materialClass": "retarded-compressible-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 5,
-        "colliderGeometry": "f7ad81e6-b0d0-4258-b5cb-8b6e89f714ba",
+        "colliderGeometry": "fd7ecf56-3929-401b-afde-9c4fb3188b98",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -172,7 +172,7 @@
         "materialClass": "elastic-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 5,
-        "colliderGeometry": "9d0b1960-0202-4e22-8dc1-537141a41d50",
+        "colliderGeometry": "1e1ab5b7-14ac-4db4-8a3b-a56c5ed09cc6",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -227,7 +227,7 @@
         "materialClass": "viscoplastic-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 5,
-        "colliderGeometry": "61388222-d239-4ff8-b140-ba0400869e36",
+        "colliderGeometry": "85ae8a36-820e-4ea2-ba6e-042a82a9a045",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -293,7 +293,7 @@
             "penetration": 0.2263448180771661,
             "depth": 1.6453048745757215,
             "compressionRatio": 0.5039039835120828,
-            "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+            "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
             "kind": "paw",
             "twist": 0,
             "targetCompressionRatio": 0.075,
@@ -333,7 +333,7 @@
             "penetration": 0.1690287231672869,
             "depth": 1.697861222309795,
             "compressionRatio": 0.5208457519051415,
-            "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+            "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
             "kind": "paw",
             "twist": 0,
             "targetCompressionRatio": 0.075,
@@ -373,7 +373,7 @@
             "penetration": 0.20144334516675144,
             "depth": 1.671956639030797,
             "compressionRatio": 0.5118869235502368,
-            "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+            "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
             "kind": "paw",
             "twist": 0,
             "targetCompressionRatio": 0.075,
@@ -413,7 +413,7 @@
             "penetration": 0.19304639269535073,
             "depth": 1.6775823194440918,
             "compressionRatio": 0.5140542925550593,
-            "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+            "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
             "kind": "paw",
             "twist": 0,
             "targetCompressionRatio": 0.075,
@@ -443,7 +443,7 @@
         "materialClass": "elastoplastic-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 604,
-        "colliderGeometry": "8c0d43a3-74ce-4b84-a266-052356a203e8",
+        "colliderGeometry": "5c298fbb-1b3e-4463-9b8c-4f7ab34fd223",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -464,7 +464,7 @@
             {
               "id": "v22-temporal-native:paw:0",
               "catId": "v22-temporal-native",
-              "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+              "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
               "activeState": "active",
               "limbId": "paw:0",
               "force": 20.14836089573378,
@@ -487,7 +487,7 @@
             {
               "id": "v22-temporal-native:paw:1",
               "catId": "v22-temporal-native",
-              "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+              "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
               "activeState": "active",
               "limbId": "paw:1",
               "force": 21.178171752134904,
@@ -510,7 +510,7 @@
             {
               "id": "v22-temporal-native:paw:2",
               "catId": "v22-temporal-native",
-              "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+              "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
               "activeState": "active",
               "limbId": "paw:2",
               "force": 20.561947035914688,
@@ -533,7 +533,7 @@
             {
               "id": "v22-temporal-native:paw:3",
               "catId": "v22-temporal-native",
-              "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+              "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
               "activeState": "active",
               "limbId": "paw:3",
               "force": 21.496520316216635,
@@ -563,7 +563,7 @@
           "damage": 1,
           "faults": 0,
           "limitedSteps": 0,
-          "lastPhysicsMs": 1.5,
+          "lastPhysicsMs": 1.399999976158142,
           "droppedTime": 0
         },
         "lod": "HERO",
@@ -591,7 +591,7 @@
         "materialClass": "retarded-compressible-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 5,
-        "colliderGeometry": "9acd5918-4b59-4998-a0bb-fdd20f9c83f0",
+        "colliderGeometry": "32bfa210-b5db-4030-9ff4-8a6653b4115b",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -646,7 +646,7 @@
         "materialClass": "granular-filled-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 5,
-        "colliderGeometry": "acae971a-ff89-4fd6-8c7b-bfc18923b3eb",
+        "colliderGeometry": "054c6269-9b73-4aaf-ab26-bb47ab3f774a",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -714,7 +714,7 @@
         "penetration": 0.2263448180771661,
         "depth": 1.6453048745757215,
         "compressionRatio": 0.5039039835120828,
-        "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+        "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
         "kind": "paw",
         "twist": 0,
         "targetCompressionRatio": 0.075,
@@ -754,7 +754,7 @@
         "penetration": 0.1690287231672869,
         "depth": 1.697861222309795,
         "compressionRatio": 0.5208457519051415,
-        "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+        "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
         "kind": "paw",
         "twist": 0,
         "targetCompressionRatio": 0.075,
@@ -794,7 +794,7 @@
         "penetration": 0.20144334516675144,
         "depth": 1.671956639030797,
         "compressionRatio": 0.5118869235502368,
-        "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+        "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
         "kind": "paw",
         "twist": 0,
         "targetCompressionRatio": 0.075,
@@ -834,7 +834,7 @@
         "penetration": 0.19304639269535073,
         "depth": 1.6775823194440918,
         "compressionRatio": 0.5140542925550593,
-        "collider": "d5c3f0c2-0f8b-4fe4-be5e-614e48a722e2",
+        "collider": "29b3f6da-919a-4c8c-888d-aa46428fa60e",
         "kind": "paw",
         "twist": 0,
         "targetCompressionRatio": 0.075,
@@ -864,7 +864,7 @@
     "materialClass": "elastoplastic-solid",
     "timestep": 0.016666666666666666,
     "meshVersion": 604,
-    "colliderGeometry": "8c0d43a3-74ce-4b84-a266-052356a203e8",
+    "colliderGeometry": "5c298fbb-1b3e-4463-9b8c-4f7ab34fd223",
     "colliderFollowsRender": true,
     "recoveryActive": false,
     "solver": {
@@ -885,7 +885,7 @@
         {
           "id": "v22-temporal-native:paw:0",
           "catId": "v22-temporal-native",
-          "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+          "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
           "activeState": "active",
           "limbId": "paw:0",
           "force": 20.14836089573378,
@@ -908,7 +908,7 @@
         {
           "id": "v22-temporal-native:paw:1",
           "catId": "v22-temporal-native",
-          "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+          "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
           "activeState": "active",
           "limbId": "paw:1",
           "force": 21.178171752134904,
@@ -931,7 +931,7 @@
         {
           "id": "v22-temporal-native:paw:2",
           "catId": "v22-temporal-native",
-          "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+          "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
           "activeState": "active",
           "limbId": "paw:2",
           "force": 20.561947035914688,
@@ -954,7 +954,7 @@
         {
           "id": "v22-temporal-native:paw:3",
           "catId": "v22-temporal-native",
-          "squishId": "8c357136-6933-435d-ae55-3b1fb59a318b",
+          "squishId": "331c8786-bb22-4050-a4e5-29ef4f2be140",
           "activeState": "active",
           "limbId": "paw:3",
           "force": 21.496520316216635,
@@ -984,7 +984,7 @@
       "damage": 1,
       "faults": 0,
       "limitedSteps": 0,
-      "lastPhysicsMs": 1.5,
+      "lastPhysicsMs": 1.399999976158142,
       "droppedTime": 0
     },
     "lod": "HERO",
@@ -996,18 +996,18 @@
       "crackedVertices": 1302,
       "maxSurfaceDamage": 1,
       "detached": 8,
-      "removedTriangles": 341,
-      "brokenLinks": 6,
+      "removedTriangles": 384,
+      "brokenLinks": 8,
       "fractureCells": 24,
       "brokenCellIds": [
         0,
+        1,
+        3,
         4,
         6,
-        9,
-        12,
-        13,
-        14,
-        15
+        7,
+        17,
+        21
       ],
       "activeFragments": 0
     },
@@ -1038,7 +1038,7 @@
     "after": []
   },
   "contextLost": false,
-  "renderReadbackMs": 3169.2000000476837,
+  "renderReadbackMs": 2289.7000000476837,
   "objectPosition": [
     3070,
     -449.948,
@@ -1064,8 +1064,8 @@
     "toneMapping": 4,
     "info": {
       "frame": 32,
-      "calls": 155,
-      "triangles": 2062905,
+      "calls": 163,
+      "triangles": 2063541,
       "points": 0,
       "lines": 0
     }
