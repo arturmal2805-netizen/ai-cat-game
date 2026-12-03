@@ -1,0 +1,17 @@
+diff --git a/public/squish-crunchy.js b/public/squish-crunchy.js
+index ceaf4ff8..e02ed91a 100644
+--- a/public/squish-crunchy.js
++++ b/public/squish-crunchy.js
+@@ -12,11 +12,10 @@ export function createCrunchyFiller({ root, solver }) {
+     beadRest = new Float64Array(beadCount * 3),
+     sample = new Float64Array(3),
+     geometry = new T.SphereGeometry(1, 8, 6),
+-    material = new T.MeshPhysicalMaterial({
++    material = new T.MeshStandardMaterial({
+       color: 0xffffff,
+       roughness: 0.18,
+       metalness: 0.12,
+-      clearcoat: 1,
+       emissive: 0x642d8b,
+       emissiveIntensity: 0.12,
+     }),
