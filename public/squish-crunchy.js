@@ -12,11 +12,10 @@ export function createCrunchyFiller({ root, solver }) {
     beadRest = new Float64Array(beadCount * 3),
     sample = new Float64Array(3),
     geometry = new T.SphereGeometry(1, 8, 6),
-    material = new T.MeshPhysicalMaterial({
+    material = new T.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.18,
       metalness: 0.12,
-      clearcoat: 1,
       emissive: 0x642d8b,
       emissiveIntensity: 0.12,
     }),

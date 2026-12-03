@@ -1,4 +1,1 @@
- M docs/project-memory/CURRENT.md
  M public/squish-crunchy.js
- M test/squish-detail.test.mjs
-?? docs/qa/2026-12-03/crunchy-filled-shell/

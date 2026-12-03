@@ -1,8 +1,8 @@
 {
-  "sha256": "e1c12bfb5494b0094a0323e948c2c12525e5ed643cb5b8636a8c6c89ecf559c8",
+  "sha256": "201bd63d0ab92967e3ed3d7e70bc77ec72f295c910c6ee5f177f3b07897573b8",
   "baseline": null,
   "node": "v24.22.1",
-  "head": "cb2440a61a83acdac98f49e1cec7becd1e7315b7",
-  "dirty": " M docs/project-memory/CURRENT.md\n M public/squish-crunchy.js\n M test/squish-detail.test.mjs\n?? docs/qa/2026-12-03/crunchy-filled-shell/\n",
+  "head": "4296aa3fd4f429381777ad003cc6119b7087afd0",
+  "dirty": " M public/squish-crunchy.js\n",
   "sourceOverlay": "source-HEAD.patch"
 }

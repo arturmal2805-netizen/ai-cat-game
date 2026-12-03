@@ -1,5 +1,5 @@
 {
-  "renderFinishMs": 2940,
+  "renderFinishMs": 2480.2999999998137,
   "bench": {
     "seed": 4419,
     "fixedStep": 0.016666666666666666,
@@ -40,7 +40,7 @@
         "materialClass": "retarded-compressible-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 4,
-        "colliderGeometry": "b9fe26f8-f4e1-4b96-880e-35012cb12766",
+        "colliderGeometry": "7b325579-0537-44bc-a67a-13055097c5cb",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -95,7 +95,7 @@
         "materialClass": "elastic-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 4,
-        "colliderGeometry": "88c4ea62-5693-43ac-b154-3b8edfe166fb",
+        "colliderGeometry": "fea8a1c6-12ae-4408-adf9-39b52b4a0c95",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -150,7 +150,7 @@
         "materialClass": "viscoplastic-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 4,
-        "colliderGeometry": "ea078977-b13f-4d49-ab9d-2de8a6e43615",
+        "colliderGeometry": "18f988d8-a1e4-4f63-95db-80fff76a794d",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -205,7 +205,7 @@
         "materialClass": "elastoplastic-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 4,
-        "colliderGeometry": "7e9f1a15-c4c9-48af-815d-f9592ff5dc0b",
+        "colliderGeometry": "88e1e417-9681-4e3e-b269-79ea2428c2d4",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -260,7 +260,7 @@
         "materialClass": "retarded-compressible-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 4,
-        "colliderGeometry": "e836d289-381a-442b-8cfd-9015d62b7fbe",
+        "colliderGeometry": "8de9b275-0ed8-45bb-bf93-9aec93fbf139",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
@@ -315,7 +315,7 @@
         "materialClass": "granular-filled-solid",
         "timestep": 0.016666666666666666,
         "meshVersion": 4,
-        "colliderGeometry": "4bb10e1d-8f08-4c81-bf50-09bb8c04f280",
+        "colliderGeometry": "4ad1328b-4598-42cf-acbe-e4e132ee5731",
         "colliderFollowsRender": true,
         "recoveryActive": false,
         "solver": {
