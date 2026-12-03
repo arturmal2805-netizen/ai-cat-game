@@ -326,14 +326,34 @@ export class SquishSoftBody {
     const d = this.dynamicProfile,
       o = this.original;
     this.dynamicInfluence.fill(0);
+    // A continuous Butter core feels the overlapping load of all planted
+    // paws. Previously each 20 N paw solved a separate depth and the cage
+    // averaged those targets, so an 83 N cat depressed it like one paw.
+    // Keep each true contact force intact for weight, IK and diagnostics.
+    const butterPaws = d.materialId === "butter"
+      ? [...this.contacts.values()].filter(c => c.physicalLoad && c.kind === "paw")
+      : null;
     for (const c of this.contacts.values()) {
       if (!c.physicalLoad) continue;
       const state = c.dynamic;
       if (!state.contactDuration) state.contactStartTime = this.time;
       state.contactDuration += dt;
+      let coreForce = c.force;
+      if (butterPaws?.includes(c)) {
+        for (const other of butterPaws) {
+          if (other === c) continue;
+          const dx = c.point[0] - other.point[0], dz = c.point[2] - other.point[2];
+          // Each paw contributes part of its stress to neighboring tissue;
+          // the remaining force stays local beneath its own pad. This bounds
+          // four-paw compression without counting the cat's weight twice.
+          coreForce += other.force * 0.4 *
+            Math.exp(-(dx * dx + dz * dz) / (2 * 1.35 ** 2));
+        }
+      }
+      state.effectiveCoreForce = coreForce;
       const load = materialLoadDepth(
         d,
-        c.force,
+        coreForce,
         Math.max(0.001, c.point[1]),
         c.contactArea,
         c.submergedArea,

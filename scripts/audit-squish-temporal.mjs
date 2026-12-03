@@ -267,6 +267,8 @@ export async function auditSquishTemporal({
         q.manualStepping = false;
       }
     }, material);
+    if (material === "butter" && process.env.CHICHI_BUTTER_INSPECTOR)
+      await activate('[data-squish-test-action="butter-physics-inspector"]');
     const loaded = [];
     let previous = 0;
     for (const time of times) {

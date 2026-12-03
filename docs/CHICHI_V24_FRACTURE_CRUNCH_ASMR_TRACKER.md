@@ -1,0 +1,47 @@
+# V24 / V24.1: Squish materials and sound
+
+## V24.2 Butter physics checkpoint
+
+The native-only temporal scene exposed the core issue. Four real paws supplied
+83.385 N, but the old solver evaluated each ~20 N paw independently and
+averaged their deformation targets. The earlier four-state Butter bench also
+added a separate authored 125 N `test-pressure`, so it overstated native
+compression. That contact is removed. Butter now combines nearby paw stress in
+one continuous core while retaining the actual force on every paw. The support
+probe samples the deformed core rather than the breakable rind. A developer
+`BUTTER PHYSICS INSPECTOR` overlays the untouched surface and displays native
+paw force, solver and render displacement, collider, paw error and fractures.
+
+The first full neighboring-paw transfer produced 2.06 m depth at 10 s. A
+reduced transfer produced 1.67 m at 10 s with 0.99 m at 4 s and passed the
+native temporal gate across load and release; the intermediate stronger
+setting failed the 6 s paw-error gate and was discarded. A further outer-rim
+fracture pass enlarged the actual removed rind patches and separated them farther at rest. These are original-factory cat contacts,
+not a made-up carrier-height animation. The current result remains below the
+reference for rich rounded shell tears, so V24 is not fully finished.
+
+Butter sound includes a separate fragment-settle cue triggered when actual
+active fragments cease motion. The final Chromium audio audit passed all six
+Butter cues on the dedicated ASMR bus with zero dropped voices; this verifies
+playback routing, not the subjective quality of the synthesized sound.
+
+Working branch: `codex/v24-material-rebuild`. This table records implementation and evidence separately. A successful unit test does not establish a visual or audible reference match.
+
+| Area | Status | Evidence / remaining work |
+| --- | --- | --- |
+| Butter soft core compression | IN PROGRESS | Constitutive profile now permits wider, deeper time dependent compression. In the four paw browser bench at 4.9 s, mean contact depth reached 0.696 m and maximum visible vertex displacement 0.808 m; the final appearance remains under reference review. |
+| Butter shell attachment | IMPLEMENTED | Rind vertex positions and normals follow the current deformed core each solver revision; focused test checks the actual mesh buffers. |
+| Localized shell damage | IMPLEMENTED | Damage comes from the physical cage and contact proximity, with 24 candidate crown cells and a cap of 8 detached patches. |
+| Real crack opening | VERIFIED TECHNICALLY | Original rind triangles are removed from the indexed render geometry, exposing a separate soft core. Dynamic wall meshes give the remaining rind physical thickness; the fixed side camera now sees opened perimeter gaps at 10 s. Final shape quality remains below reference. |
+| Fragment separation and settling | IN PROGRESS | Small sections are built from the exact removed triangles and remain attached to the moving core with limited seam separation. Inspect under repeated native contacts for visible artifacts. |
+| Butter cat support | VERIFIED | The post tuning four paw browser bench retained all four native paw contacts at 4.9 s with zero support error and no solver faults. |
+| Crunchy filler | IN PROGRESS | Deferred from the V24.1 Butter release. An experimental 432 bead pass is saved separately at commit `47f52bf4` on `codex/v24-crunchy-draft`; the release keeps the previous 288 bead implementation. |
+| Jelly volume and wobble | IN PROGRESS | Deferred from the V24.1 Butter release. The prior working solver remains; a more aggressive experimental wave failed native contact QA and was reverted. |
+| Butter ASMR | IMPLEMENTED | Distinct procedural press, microcrack, shell snap, core and release cues; physical fracture event triggers the main crack. Subjective audio quality requires listening. |
+| Butter ASMR audio bus and controls | IMPLEMENTED | Separate WebAudio gain bus with Warehouse Butter volume slider and developer audition buttons. Other material audio remains on its original path. |
+| Browser audio verification | VERIFIED | Final Chromium audit emitted all six Butter cues (including fragment shift) on the ASMR bus, zero dropped. Source capture: `/tmp/chichi-v242-final-audio/warehouse-audio-result.json`. This proves playback routing, not a subjective listening grade. |
+| Screenshot/reference comparison | IN PROGRESS | Final fixed front and side frames in `docs/qa/2026-12-03/v242-butter/` show real cut edges. The shell still lacks the reference's rounded, creamy plate breaks. |
+| Performance | IN PROGRESS | Bounded fracture cells, one Crunchy instanced draw, sleeping filler. Browser and device FPS must be remeasured. |
+| Publication | PENDING | Local build and focused tests passed. CI shard 1 exposed an outdated Butter collision expectation in `squish-surface-probe.test.mjs`; its updated core-collider assertion passes locally. Re-run CI before merging. |
+
+The latest user reference shows a rounded Butter body with a broad soft basin and local shell tears, a dense granular Crunchy interior, and a glossy Jelly wave. The previous browser renders had a rigid Butter cap and large polygonal pieces; those are the specific rejected comparison frames.

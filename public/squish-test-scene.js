@@ -26,6 +26,7 @@ export function createSquishTestScene({
   container,
   environment,
   onCamera,
+  onAudioCue = () => false,
 }) {
   const root = new T.Group();
   root.name = "V19 developer test bench · temporary";
@@ -83,6 +84,24 @@ export function createSquishTestScene({
   debugNodes.frustumCulled = debugContacts.frustumCulled = false;
   debugNodes.renderOrder = debugContacts.renderOrder = 100;
   root.add(debugNodes, debugContacts);
+  const butterToy = toys.find(toy => toy.userData.material === "butter");
+  const originalButter = new T.Mesh(
+    butterToy.userData.meshes[0].geometry.clone(),
+    new T.MeshBasicMaterial({ color: 0x5eeaff, wireframe: true,
+      transparent: true, opacity: 0.32, depthWrite: false }),
+  );
+  originalButter.name = "BUTTER PHYSICS INSPECTOR · original core surface";
+  originalButter.visible = false;
+  butterToy.add(originalButter);
+  const loadGeometry = new T.BufferGeometry();
+  loadGeometry.setAttribute("position", new T.Float32BufferAttribute(new Float32Array(16 * 6), 3));
+  loadGeometry.setDrawRange(0, 0);
+  const loadVectors = new T.LineSegments(loadGeometry,
+    new T.LineBasicMaterial({ color: 0xff6262, depthTest: false }));
+  loadVectors.name = "BUTTER PHYSICS INSPECTOR · real paw load vectors";
+  loadVectors.frustumCulled = false;
+  loadVectors.visible = false;
+  root.add(loadVectors);
   function refreshNativeWorld() {
     // updateWorldMatrix alone skips SkinnedMesh.updateMatrixWorld's attached
     // bindMatrixInverse refresh. CPU picking must match the next native draw.
@@ -102,6 +121,12 @@ export function createSquishTestScene({
   const label = document.createElement("strong");
   label.textContent = "V19 · тест фізики (тимчасовий стенд)";
   panel.append(label);
+  const inspectorStatus = document.createElement("span");
+  inspectorStatus.dataset.butterPhysicsInspector = "";
+  inspectorStatus.hidden = true;
+  panel.append(inspectorStatus);
+  let butterInspector = false;
+  let inspectorMetrics = null;
   let selected = "foam",
     cameraPreset = "full",
     time = 0,
@@ -113,11 +138,14 @@ export function createSquishTestScene({
   let cameraView = null;
   function updateDebug() {
     debugNodes.count = debugContacts.count = 0;
-    if (cameraPreset !== "debug") return;
+    originalButter.visible = butterInspector && selected === "butter";
+    loadVectors.visible = originalButter.visible;
+    inspectorStatus.hidden = !originalButter.visible;
+    if (cameraPreset !== "debug" && !originalButter.visible) return;
     const toy = selectedToy(),
       solver = toy.userData.solver,
       x = toy.position.x;
-    for (let i = 0; i < solver.count; i++) {
+    for (let i = 0; cameraPreset === "debug" && i < solver.count; i++) {
       debugDummy.position.set(x + solver.position[i * 3],
         solver.position[i * 3 + 1], solver.position[i * 3 + 2]);
       debugDummy.scale.setScalar(1);
@@ -125,15 +153,57 @@ export function createSquishTestScene({
       debugNodes.setMatrixAt(i, debugDummy.matrix);
     }
     debugNodes.count = solver.count;
+    if (cameraPreset !== "debug") debugNodes.count = 0;
     debugNodes.instanceMatrix.needsUpdate = true;
-    for (const contact of solver.contacts.values()) {
+    const native = originalButter.visible
+      ? contacts.diagnostics.filter(p => p.material === "butter") : [];
+    let vectorCount = 0;
+    const vectorPositions = loadGeometry.attributes.position.array;
+    const markerContacts = originalButter.visible
+      ? native.map(p => ({ force: p.force,
+        point: root.worldToLocal(new T.Vector3(...p.point)).toArray(), physicalLoad: true }))
+      : [...solver.contacts.values()];
+    for (const contact of markerContacts) {
       if (debugContacts.count >= 16) break;
-      debugDummy.position.set(x + contact.point[0], contact.point[1], contact.point[2]);
+      debugDummy.position.set((originalButter.visible ? 0 : x) + contact.point[0],
+        contact.point[1], contact.point[2]);
       debugDummy.scale.setScalar(2.5);
       debugDummy.updateMatrix();
       debugContacts.setMatrixAt(debugContacts.count++, debugDummy.matrix);
+      if (originalButter.visible && contact.physicalLoad && vectorCount < 16) {
+        const i = vectorCount++ * 6;
+        vectorPositions.set([debugDummy.position.x, contact.point[1], contact.point[2],
+          debugDummy.position.x, contact.point[1] - contact.force / 60,
+          contact.point[2]], i);
+      }
     }
     debugContacts.instanceMatrix.needsUpdate = true;
+    loadGeometry.setDrawRange(0, vectorCount * 2);
+    loadGeometry.attributes.position.needsUpdate = true;
+    if (originalButter.visible) {
+      const current = toy.userData.meshes[0].geometry.attributes.position.array;
+      const rest = toy.userData.sources[0];
+      let renderDisplacement = 0;
+      for (let i = 0; i < current.length; i += 3)
+        renderDisplacement = Math.max(renderDisplacement,
+          Math.hypot(current[i] - rest[i], current[i + 1] - rest[i + 1],
+            current[i + 2] - rest[i + 2]));
+      const nativeLoad = native.reduce((sum, p) => sum + p.force, 0);
+      const pawError = Math.max(0, ...native.map(p => Math.abs(p.error)));
+      const solverState = solver.diagnostics();
+      const coreCollider = native.length > 0 && native.every(p =>
+        toy.userData.surfaceInfo(p.point[0], p.point[2])?.collider ===
+        toy.userData.meshes[0].uuid);
+      inspectorMetrics = { nativePaws: native.length, nativeLoad,
+        solverLoad: solverState.staticLoad,
+        solverDisplacement: solverState.maxDeformation,
+        renderDisplacement, pawError,
+        coreCollider, fracture: toy.userData.butter?.diagnostics };
+      inspectorStatus.textContent = `Butter physics · лапи ${native.length} · ${nativeLoad.toFixed(1)} Н ` +
+        `· solver ${inspectorMetrics.solverDisplacement.toFixed(2)} м ` +
+        `· mesh ${renderDisplacement.toFixed(2)} м ` +
+        `· похибка лап ${pawError.toFixed(3)} м · оболонка ${inspectorMetrics.fracture?.detached ?? 0}`;
+    }
   }
   const button = (text, action, key) => {
     const b = document.createElement("button");
@@ -149,6 +219,23 @@ export function createSquishTestScene({
     button(name, () => setCameraPreset(name), "camera-" + name);
   button("▶ / Ⅱ", () => (playing = !playing), "play");
   button("↺", () => reset(), "reset");
+  button("BUTTER PHYSICS INSPECTOR", () => {
+    butterInspector = !butterInspector;
+    updateDebug();
+  }, "butter-physics-inspector");
+  for (const [name, kind] of [["🔊 Butter press", "butter-pressure"],
+    ["🔊 Microcrack", "butter-microcrack"],
+    ["🔊 Shell snap", "butter-fracture"],
+    ["🔊 Fragment settle", "butter-fragment-shift"],
+    ["🔊 Core squish", "butter-core"],
+    ["🔊 Release", "butter-release"]])
+    button(name, () => onAudioCue(kind), `sound-${kind}`);
+  button("🔊 TEST BUTTER ASMR", () => {
+    const win = container.ownerDocument.defaultView;
+    ["butter-pressure", "butter-microcrack", "butter-fracture",
+      "butter-fragment-shift", "butter-core", "butter-release"]
+      .forEach((kind, i) => win.setTimeout(() => onAudioCue(kind), i * 350));
+  }, "sound-butter-sequence");
   const status = document.createElement("span");
   panel.append(status);
   container.append(panel);
@@ -333,16 +420,9 @@ export function createSquishTestScene({
       });
       acting = { state: twist ? "SquishTwist" : "SlimeStretch", blend: 1 };
     } else s.release("test-grip");
-    if (selected === "butter" && time >= 1 && time < 5) {
-      s.setContact("test-pressure", {
-        kind: "press",
-        point: [0, 3.1, 0.45],
-        displacement: [0.15, -Math.min(0.95, (time - 1) * 0.3), 0.08],
-        force: 125,
-        radius: 1.25,
-        duration: time - 1,
-      });
-    } else s.release("test-pressure");
+    // Butter's validation must show the actual cat load. The former extra
+    // 125 N test-pressure hid failures in the native paw → solver chain.
+    if (selected === "butter") s.release("test-pressure");
     if (time >= 5) {
       // One native model physically leaves along a true gravity arc. It never
       // writes a teleport into player state; this is an isolated test actor.
@@ -462,6 +542,7 @@ export function createSquishTestScene({
           : null,
         nativeSlime: nativeSlime ? { ...nativeSlime } : null,
         nativePaws: contacts.diagnostics,
+        butterInspector: inspectorMetrics,
         nativeActor:
           "original createCat factory; isolated temporary test actor, not player replacement",
         materials: toys.map(measureSquish),
@@ -476,6 +557,10 @@ export function createSquishTestScene({
       debugGeometry.dispose();
       debugNodeMaterial.dispose();
       debugContactMaterial.dispose();
+      originalButter.geometry.dispose();
+      originalButter.material.dispose();
+      loadGeometry.dispose();
+      loadVectors.material.dispose();
       root.removeFromParent();
       panel.remove();
     },

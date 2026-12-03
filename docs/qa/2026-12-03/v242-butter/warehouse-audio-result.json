@@ -1,0 +1,171 @@
+{
+  "passed": true,
+  "on": {
+    "enabled": true,
+    "unlocked": true,
+    "activeVoices": 1,
+    "maxVoices": 4,
+    "emitted": 1,
+    "emittedByKind": {
+      "jelly-impact": 0,
+      "jelly-wobble": 0,
+      "foam-pressure": 0,
+      "cloud-rustle": 0,
+      "butter-fracture": 0,
+      "butter-microcrack": 0,
+      "butter-pressure": 0,
+      "butter-core": 0,
+      "butter-release": 0,
+      "butter-fragment-shift": 0,
+      "slime-stretch": 0,
+      "slime-release": 0,
+      "crunchy-beads": 0,
+      "giant-impact": 0,
+      "warehouse-step": 0,
+      "warehouse-soft-step": 0,
+      "warehouse-jump": 0,
+      "warehouse-land": 0,
+      "warehouse-entry": 1,
+      "warehouse-submarine": 0
+    },
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "asmrVolume": 0.9,
+    "asmrBus": false,
+    "ambient": true,
+    "disposed": false
+  },
+  "off": {
+    "enabled": false,
+    "unlocked": true,
+    "activeVoices": 0,
+    "maxVoices": 4,
+    "emitted": 1,
+    "emittedByKind": {
+      "jelly-impact": 0,
+      "jelly-wobble": 0,
+      "foam-pressure": 0,
+      "cloud-rustle": 0,
+      "butter-fracture": 0,
+      "butter-microcrack": 0,
+      "butter-pressure": 0,
+      "butter-core": 0,
+      "butter-release": 0,
+      "butter-fragment-shift": 0,
+      "slime-stretch": 0,
+      "slime-release": 0,
+      "crunchy-beads": 0,
+      "giant-impact": 0,
+      "warehouse-step": 0,
+      "warehouse-soft-step": 0,
+      "warehouse-jump": 0,
+      "warehouse-land": 0,
+      "warehouse-entry": 1,
+      "warehouse-submarine": 0
+    },
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "asmrVolume": 0.9,
+    "asmrBus": false,
+    "ambient": false,
+    "disposed": false
+  },
+  "resumed": {
+    "enabled": true,
+    "unlocked": true,
+    "activeVoices": 1,
+    "maxVoices": 4,
+    "emitted": 2,
+    "emittedByKind": {
+      "jelly-impact": 0,
+      "jelly-wobble": 0,
+      "foam-pressure": 0,
+      "cloud-rustle": 0,
+      "butter-fracture": 0,
+      "butter-microcrack": 0,
+      "butter-pressure": 0,
+      "butter-core": 0,
+      "butter-release": 0,
+      "butter-fragment-shift": 0,
+      "slime-stretch": 0,
+      "slime-release": 0,
+      "crunchy-beads": 0,
+      "giant-impact": 0,
+      "warehouse-step": 0,
+      "warehouse-soft-step": 0,
+      "warehouse-jump": 0,
+      "warehouse-land": 0,
+      "warehouse-entry": 2,
+      "warehouse-submarine": 0
+    },
+    "dropped": 0,
+    "noiseBuffers": 0,
+    "asmrVolume": 0.9,
+    "asmrBus": false,
+    "ambient": true,
+    "disposed": false
+  },
+  "materialCues": {
+    "butter-pressure": {
+      "before": 0,
+      "after": 1
+    },
+    "butter-microcrack": {
+      "before": 0,
+      "after": 1
+    },
+    "butter-fracture": {
+      "before": 0,
+      "after": 1
+    },
+    "butter-fragment-shift": {
+      "before": 0,
+      "after": 1
+    },
+    "butter-core": {
+      "before": 0,
+      "after": 1
+    },
+    "butter-release": {
+      "before": 0,
+      "after": 1
+    }
+  },
+  "final": {
+    "enabled": true,
+    "unlocked": true,
+    "activeVoices": 2,
+    "maxVoices": 4,
+    "emitted": 8,
+    "emittedByKind": {
+      "jelly-impact": 0,
+      "jelly-wobble": 0,
+      "foam-pressure": 0,
+      "cloud-rustle": 0,
+      "butter-fracture": 1,
+      "butter-microcrack": 1,
+      "butter-pressure": 1,
+      "butter-core": 1,
+      "butter-release": 1,
+      "butter-fragment-shift": 1,
+      "slime-stretch": 0,
+      "slime-release": 0,
+      "crunchy-beads": 0,
+      "giant-impact": 0,
+      "warehouse-step": 0,
+      "warehouse-soft-step": 0,
+      "warehouse-jump": 0,
+      "warehouse-land": 0,
+      "warehouse-entry": 2,
+      "warehouse-submarine": 0
+    },
+    "dropped": 0,
+    "noiseBuffers": 1,
+    "asmrVolume": 0.9,
+    "asmrBus": true,
+    "ambient": true,
+    "disposed": false
+  },
+  "errors": [],
+  "httpErrors": []
+}

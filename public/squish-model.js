@@ -156,8 +156,8 @@ export function createSquishToy({
       ? new T.BoxGeometry(size[0], size[1], size[2], 64, 10, 64)
       : new T.SphereGeometry(
           1,
-          ["jelly", "slime", "foam"].includes(material) ? 96 : 48,
-          ["jelly", "slime", "foam"].includes(material) ? 64 : 32,
+          ["jelly", "slime", "foam"].includes(material) ? 96 : material === "butter" ? 64 : 48,
+          ["jelly", "slime", "foam"].includes(material) ? 64 : material === "butter" ? 40 : 32,
         );
   if (pad) {
     const a = body.attributes.position,
@@ -516,7 +516,9 @@ export function createSquishToy({
     for (const e of effects) e.update(dt);
   };
   const { surfaceInfo, surface } = createSquishSurfaceProbe(
-    root, meshes.slice(0, pad ? 1 : 2), size,
+    // The Butter rind is breakable and sits 8 cm above its load-bearing core.
+    // Native paws must follow the real deformed core, including open seams.
+    root, meshes.slice(0, pad || material === "butter" ? 1 : 2), size,
   );
   root.userData = {
     ...root.userData,
