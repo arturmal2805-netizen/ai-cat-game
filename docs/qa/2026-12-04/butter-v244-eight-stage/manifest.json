@@ -1,0 +1,154 @@
+{
+  "status": "native eight-stage developer bench passed; artistic reference approval pending",
+  "date": "2026-12-04",
+  "testName": "ButterV24_4_EightStageTest",
+  "baseCommit": "4c5b3d43fe1eaceddc3f007c36f07d7eb3f4c2c5",
+  "branch": "codex/butter-progressive-v243",
+  "qaBundleSHA256": "c8c687335ddb0a9e1520dcf67e9905248933d183718d03b56acf4b793da59e34",
+  "runtime": {
+    "node": "v22.23.5",
+    "browser": "Chromium SwiftShader",
+    "fixedStepSeconds": 0.016666666666666666,
+    "location": "existing Warehouse Butter developer bench",
+    "camera": [
+      "top",
+      "default"
+    ]
+  },
+  "results": {
+    "eightStagesObserved": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "frameCount": 17,
+    "browserErrors": 0,
+    "httpErrors": 0,
+    "keyFrames": {
+      "temporal-butter-intact-0s": {
+        "stage": 1,
+        "detached": 0,
+        "removedTriangles": 0,
+        "nativeContacts": 0,
+        "drawCalls": 363
+      },
+      "temporal-butter-load-0p2s": {
+        "stage": 2,
+        "detached": 0,
+        "removedTriangles": 0,
+        "nativeContacts": 4,
+        "drawCalls": 147
+      },
+      "temporal-butter-load-1s": {
+        "stage": 3,
+        "detached": 0,
+        "removedTriangles": 0,
+        "nativeContacts": 4,
+        "drawCalls": 147
+      },
+      "temporal-butter-load-2s": {
+        "stage": 4,
+        "detached": 0,
+        "removedTriangles": 0,
+        "nativeContacts": 4,
+        "drawCalls": 147
+      },
+      "temporal-butter-load-2p5s": {
+        "stage": 5,
+        "detached": 1,
+        "removedTriangles": 22,
+        "nativeContacts": 4,
+        "drawCalls": 149
+      },
+      "temporal-butter-load-3s": {
+        "stage": 6,
+        "detached": 2,
+        "removedTriangles": 46,
+        "nativeContacts": 4,
+        "drawCalls": 151
+      },
+      "temporal-butter-load-4s": {
+        "stage": 6,
+        "detached": 3,
+        "removedTriangles": 70,
+        "nativeContacts": 4,
+        "drawCalls": 153
+      },
+      "temporal-butter-load-6s": {
+        "stage": 7,
+        "detached": 6,
+        "removedTriangles": 148,
+        "nativeContacts": 4,
+        "drawCalls": 159
+      },
+      "temporal-butter-load-10s": {
+        "stage": 7,
+        "detached": 6,
+        "removedTriangles": 148,
+        "nativeContacts": 4,
+        "drawCalls": 159
+      },
+      "temporal-butter-release-2s": {
+        "stage": 8,
+        "detached": 6,
+        "removedTriangles": 148,
+        "nativeContacts": 0,
+        "drawCalls": 159
+      },
+      "temporal-butter-release-10s": {
+        "stage": 8,
+        "detached": 6,
+        "removedTriangles": 148,
+        "nativeContacts": 0,
+        "drawCalls": 159
+      }
+    }
+  },
+  "filesSHA256": {
+    "temporal-result.json": "785771f4afc70cd54220466feae78ed1d7cf685d840efa480e6283f1ca2fd2e7",
+    "temporal-butter-load-3s.json": "8986c179c0459913987024cf294c5657b354afb3b5ed52057c1b268f1be7172e",
+    "temporal-butter-intact-0s-top.json": "38236807375088971158cbccae7c942cbf16f2a471c1b3b1986ac4931bfe6319",
+    "temporal-board.html": "8a9efbbdc374171a92986db9b8fcb21ed696126bd8181eedc6e169aee8f133e8",
+    "temporal-butter-load-3s.png": "b3b95a189aef99450244ba70788ad7422ec763e0d0b8bf35e9408514153d6788",
+    "temporal-butter-intact-0s-top.png": "905217b351a7422cef4970a0c12bc6389e0bbf6204be768f1d096d558c1295d4",
+    "temporal-butter-release-2s.json": "18588cff4acea7531cf5fbd3c83575a80912ca78f65ddc4f76df923faa8eefad",
+    "temporal-butter-load-2s.json": "b92a945c62a8b19147ed79ae58843a2a7a4120762e294104ea8e66b461c5f7b3",
+    "temporal-butter-load-1s.json": "724077d47c6062fb322f385121514716c968d114f34d53873ad8be51ca7da748",
+    "temporal-butter-intact-0s.json": "83b04a44060a99f1fff7fe1585aca62be150bf1c745fbd6f8091e60554752836",
+    "temporal-butter-load-10s-top.json": "68ab5f5a1952b1909cbd328513adfd296cc9f301c7afd1a02800bc84df3ee986",
+    "temporal-butter-load-0p2s.json": "728f55611ce4e9d7c0118c21817e51b56b28d997831c56ea734cf8ea34cf928f",
+    "temporal-butter-load-10s.json": "992286ee625ebd85a42985c82813331b527c344956113b97922389b0936c5ee3",
+    "temporal-butter-load-2p5s.json": "5e24bc151deb28323258ec28551ef43b4b245a39be38e1877eeb269ef794ace4",
+    "temporal-butter-load-0p2s.png": "524d656710d4b1bd46a0b519f4dff1028201b855bca43b56f4227ae6f0895c00",
+    "qa-build.json": "76a17049e72ac3097b3fcf15b3b910b39fef7a692318cf2871646836b36d13c3",
+    "temporal-butter-load-2s.png": "020fd4aa48a289b9ea620aab92a88e854128b8a99739b259e528be6b65d35808",
+    "temporal-butter-load-2p5s.png": "337e877cbe44f170c6670ab4c599a17e659c0bd8563387fb9225a0e3e618f467",
+    "temporal-butter-load-10s-top.png": "a77e76b9f696544d94be3c56afc58bd4dca1084f9f90ed45fa6fd10cfa9cffc8",
+    "source-cached.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "temporal-butter-intact-0s.png": "9c48ea668dd77ce6a3888904bfd8680d57c2e1a3fdfca652ecc50a4ad12a5483",
+    "temporal-butter-release-2s.png": "aa2378c73722c2f5b665844ab0a4777a8fd1e8dd22ed8dc9b3fa963ce27961de",
+    "temporal-butter-load-6s.png": "c09319c01a302993ede73a1a5181b43aed5c1b2f6045a6db34e33d5e8c917138",
+    "temporal-butter-load-10s.png": "502452492c837ea01c5c063032049baae299072614ffd6e3d296ac16870f1ed5",
+    "temporal-butter-load-4s.json": "fa0120b75d27cd1bbaf1c457308003fa6660c394420e828025b87abe120a2731",
+    "qa-app.js.gz": "672378ffe9e5a80bf9908c2e6fb2d36a13245d02be48e9d99220ee4e86815a79",
+    "source-HEAD.patch": "c3705a0cd36760b389d1d620e07f79d6a9c7e641489559040207bfa224a1c902",
+    "temporal-curves.json": "eb609e12c53070624690e9dfb3e40dff06e6d819e169d92fab8d85a9827f1c8a",
+    "temporal-butter-release-10s.png": "234444a201ab0f0693aa7ae6dabb3186643aaf01e6a46164c304833a945ab059",
+    "temporal-butter-load-1s.png": "f18d8cbc68509973869f31a677536db567b68669112f98eed2400a1df2c21379",
+    "temporal-butter-release-10s.json": "f85440a2e1616dbcf8583b788c13b9a432742dbb81ffdd955e2c562fdfb38c45",
+    "temporal-butter-load-4s.png": "6d181fed1f1b08acd19673bc65ae3cdffd7d926eca6c568f3855e21168781959",
+    "temporal-butter-load-6s.json": "3d70f34e7d11253a9d0ee6651459617422e6a72fbb7709c9dfe38335dddb791b",
+    "source-files.json": "5b5dc9c7888840b3819f980d3e1b5602cf3900ebe0207fa6a9a082ffb73f013f",
+    "source-status.txt": "448c596aea2f2542b64be160f5284772f0c325c4fa3dc4be6b8b6870d51b3580"
+  },
+  "limitations": [
+    "SwiftShader is not player-device FPS",
+    "Concept reference is illustrative; no 1:1 match or visual approval claimed",
+    "Full production travel and subjective ASMR listening remain open"
+  ]
+}

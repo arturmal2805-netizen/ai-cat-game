@@ -1,0 +1,491 @@
+diff --git a/docs/CHICHI_V24_FRACTURE_CRUNCH_ASMR_TRACKER.md b/docs/CHICHI_V24_FRACTURE_CRUNCH_ASMR_TRACKER.md
+index 1d05cbae..82543493 100644
+--- a/docs/CHICHI_V24_FRACTURE_CRUNCH_ASMR_TRACKER.md
++++ b/docs/CHICHI_V24_FRACTURE_CRUNCH_ASMR_TRACKER.md
+@@ -1,5 +1,21 @@
+ # V24 / V24.1: Squish materials and sound
+ 
++## 2026-12-04 Butter V24.4 eight-stage correction
++
++The user's latest eight-stage reference supersedes the prior wide-plate look.
++Butter now cuts eight small precomputed crown regions, at most six under one
++load; each patch spans 9.2% of the 5 m body diameter and lifts less than 4%
++of it in the native bench. Damage comes from actual cage strain, so 2 s of
++four-paw load shows compression and fine cracks without a plate; 4 s has three
++opened regions and 6 s has six. Each opening ramps with local damage and
++partially settles on release. Cut source triangles expose the existing soft
++core; the core continues supporting Chichi. Microcrack audio now requires a
++new measured damage increment and a contact, and main fracture audio requires
++actual detached geometry. The final rounded edge native bench and profile
++tests pass, while CI and publication are still pending. The screenshot does
++not yet match the rich surface detail of the concept image; no 1:1 claim is
++made.
++
+ ## 2026-12-04 Butter wide bowl increment
+ 
+ The new user comparison called out shallow visual compression, narrow flat
+diff --git a/docs/project-memory/CURRENT.md b/docs/project-memory/CURRENT.md
+index a24387e8..e54982a6 100644
+--- a/docs/project-memory/CURRENT.md
++++ b/docs/project-memory/CURRENT.md
+@@ -1,5 +1,25 @@
+ # Текущий статус
+ 
++## Butter V24.4: небольшие последовательные разломы, 2026-12-04
++
++Ветка `codex/butter-progressive-v243` от опубликованного `main`
++`4c5b3d43fe1eaceddc3f007c36f07d7eb3f4c2c5` заменяет большие плиты Butter
++на восемь небольших исходных участков корки. При нагрузке физический damage
++сначала даёт мелкие трещины, затем отрывает не более шести участков по одному;
++края поднимаются постепенно по измеренному повреждению и частично оседают
++после ухода Чичи. Реальные треугольники оболочки вырезаются, сердцевина
++остаётся опорой лап. Длина участков — 9,2% диаметра Butter, подъём
++не выше 4%; это ближе к запросу на небольшие пелюстки, но ещё не означает
++визуальное совпадение с художественным референсом.
++
++Node22 профильные тесты и финальный нативный временной прогон прошли. При 2 с
++нагрузки сегментов нет, при 4 с открыто три, при 6 с — шесть; 4 лапы
++сохраняют опору, WebGL ошибок нет. Последний проход сгладил зубчатый край
++отверстий и прошёл повторную native QA. Проверить финальные кадры, затем сохранить
++точные исходники/кадры и провести CI, deploy и Pages перед статусом
++«опубликовано». Сравнение 1:1 и оценка ASMR на устройстве игрока остаются
++открытыми.
++
+ ## Butter: широкая чаша и объёмный край, 2026-12-04
+ 
+ По новому пользовательскому сравнению «сейчас / как должно быть» на базе
+diff --git a/public/index.html b/public/index.html
+index 7013d168..a58d29f1 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -713,6 +713,6 @@
+       </div>
+     </dialog>
+     <div id="toast" role="status" aria-live="polite" hidden></div>
+-    <script type="module" src="./dist/app.js?v=4c076dc0fa2ac3b8"></script>
++    <script type="module" src="./dist/app.js?v=0af1d6ecbf8a3451"></script>
+   </body>
+ </html>
+diff --git a/public/squish-audio.js b/public/squish-audio.js
+index 517c0556..44133495 100644
+--- a/public/squish-audio.js
++++ b/public/squish-audio.js
+@@ -302,9 +302,8 @@ export function createSquishAudioEventSampler({
+       if (
+         material === "butter" &&
+         (detached > state.detached ||
+-          (cracked > 0 &&
+-            damage > 0.2 &&
+-            (state.cracked === 0 || damage - state.lastDamage >= 0.12)))
++          (contactCount > 0 && damage >= 0.06 &&
++            damage - state.lastDamage >= 0.06))
+       ) {
+         kind = detached > state.detached ? "butter-fracture" : "butter-microcrack";
+         strength = clamp(0.2 + damage * 0.8, 0.2, 1);
+diff --git a/public/squish-butter.js b/public/squish-butter.js
+index 935fca5b..0b361b0b 100644
+--- a/public/squish-butter.js
++++ b/public/squish-butter.js
+@@ -92,9 +92,11 @@ function releaseCrackChart() {
+     chartOwners = 0;
+   }
+ }
+-const BUTTER_SECTORS = 6;
++// Eight small, precomputed crown patches. Their radial length is about 9% of
++// the Butter diameter and their lift is capped below 5% of that diameter.
++const BUTTER_SECTORS = 8;
+ const SECTOR_ANGLE = Math.PI * 2 / BUTTER_SECTORS;
+-const crackGLSL = `varying float vButterDamage; varying vec2 vButterUV;varying vec3 vButterRest;uniform sampler2D uButterCracks;uniform float uButterOpen[6];`;
++const crackGLSL = `varying float vButterDamage; varying vec2 vButterUV;varying vec3 vButterRest;uniform sampler2D uButterCracks;uniform float uButterOpen[8];`;
+ export function createButterShell({ root, solver, body, attach }) {
+   const g = body.geometry.clone(),
+     pos = g.attributes.position,
+@@ -133,11 +135,13 @@ export function createButterShell({ root, solver, body, attach }) {
+       "#include <color_fragment>",
+       `#include <color_fragment>
+  float angle=atan(vButterRest.z,vButterRest.x);if(angle<0.)angle+=6.2831853;
+- int sector=int(floor(angle/1.04719755));float opened=0.;
+- for(int n=0;n<6;n++){if(n==sector)opened=uButterOpen[n];}
++ int sector=int(floor(angle/0.78539816));float opened=0.;
++ for(int n=0;n<8;n++){if(n==sector)opened=uButterOpen[n];}
+  float radius=length(vButterRest.xz);
+- if(opened>.5&&vButterRest.y>2.1&&radius>.16&&radius<1.86&&abs(angle-(float(sector)+.5)*1.04719755)<.51)discard;
+- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.10,.34,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.43,.16),crack*.12);
++ float q=(radius-.85)/.285;
++ float halfWidth=.045+.255*sqrt(max(0.,1.-q*q*q*q));
++ if(opened>.5&&vButterRest.y>2.02&&abs(q)<1.&&abs(angle-(float(sector)+.5)*.78539816)<halfWidth)discard;
++ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.018,.19,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.43,.16),crack*.17);
+  `,
+     );
+     shader.fragmentShader = shader.fragmentShader.replace(
+@@ -153,7 +157,7 @@ export function createButterShell({ root, solver, body, attach }) {
+     );
+   };
+   material.customProgramCacheKey = () =>
+-    "warehouse-strain-butter-shell-v15-wide-petals";
++    "warehouse-strain-butter-shell-v18-rounded-patches";
+   const shell = attach(
+     g,
+     material,
+@@ -196,7 +200,8 @@ export function createButterShell({ root, solver, body, attach }) {
+     return {
+       id, x: Math.cos(angle) * 0.95, z: Math.sin(angle) * 0.95,
+       triangles: [], neighbors: [], broken: false, active: false,
+-      strain: 0, age: 0, mesh: null, plate: null, anchorIds: [],
++      strain: 0, age: 0, openAmount: 0, mesh: null, plate: null, anchorIds: [],
++      maxLift: 0,
+     };
+   });
+   for (let tri = 0; tri < cutTriangles.length; tri++) {
+@@ -206,29 +211,30 @@ export function createButterShell({ root, solver, body, attach }) {
+     const y = (rest[a + 1] + rest[b + 1] + rest[c + 1]) / 3;
+     const x = (rest[a] + rest[b] + rest[c]) / 3;
+     const z = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
+-    // A paw breaks the crown. Keeping the cheeks and face in the continuous
+-    // rind prevents a single cell from becoming a giant hanging face slab.
+-    if (y < 2.1 || Math.hypot(x, z) > 1.86) continue;
++    // Only the compressed crown can tear. The ears, cheeks and face remain
++    // continuous and the source triangles are removed only where a patch lifts.
++    if (y < 2.1) continue;
+     const radius = Math.hypot(x, z);
+-    if (radius < 0.16) continue;
++    if (radius < 0.62 || radius > 1.08) continue;
+     const angle = (Math.atan2(z, x) + Math.PI * 2) % (Math.PI * 2);
+     const sector = Math.floor(angle / SECTOR_ANGLE);
+     const center = (sector + 0.5) * SECTOR_ANGLE;
+-    // Wide rounded crown plates run from the paw basin to the outer rim.
+-    // Actual source triangles are cut out, so the opening reveals the core.
+-    if (Math.abs(angle - center) < 0.49) cells[sector].triangles.push(tri);
++    const t = (radius - 0.62) / 0.46;
++    const halfWidth = 0.035 + 0.205 *
++      Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 4));
++    if (Math.abs(angle - center) < halfWidth) cells[sector].triangles.push(tri);
+   }
+   for (const cell of cells)
+     cell.neighbors = cells.filter(other => other !== cell &&
+       Math.hypot(cell.x - other.x, cell.z - other.z) < 1.12).map(other => other.id);
+   let last = -1, cracked = 0, detached = 0, removedTriangles = 0,
+-    brokenLinks = 0;
++    brokenLinks = 0, fractureCooldown = 0;
+   const livePosition = g.attributes.position.array;
+   const liveNormal = g.attributes.normal.array;
+   const bodyPosition = body.geometry.attributes.position.array;
+   const bodyNormal = body.geometry.attributes.normal.array;
+   function smoothPlate(cell) {
+-    const rows = 16, columns = 16, width = columns + 1,
++    const rows = 10, columns = 10, width = columns + 1,
+       count = (rows + 1) * width,
+       restPoints = new Float32Array(count * 3),
+       restNormals = new Float32Array(count * 3),
+@@ -243,9 +249,10 @@ export function createButterShell({ root, solver, body, attach }) {
+         const side = Math.abs(column / columns * 2 - 1),
+           // Rounded corners keep the opened pieces from reading as sharp
+           // triangles. The crown is still cut from its original indexed mesh.
+-          radius = 0.48 + 1.40 * t - 0.14 * Math.pow(side, 4) * t * t,
+-          theta = angle + (column / columns - 0.5) *
+-            (0.88 + 0.14 * Math.sin(Math.PI * t)),
++          radius = 0.62 + 0.46 * t - 0.035 * Math.pow(side, 4) * t * t,
++          halfWidth = 0.035 + 0.205 *
++            Math.sqrt(Math.max(0, 1 - (2 * t - 1) ** 4)),
++          theta = angle + (column / columns - 0.5) * 2 * halfWidth,
+           x = radius * Math.cos(theta), z = radius * Math.sin(theta),
+           y = centerY + ry * Math.sqrt(Math.max(0.04,
+             1 - x * x / (rx * rx) - z * z / (rz * rz))),
+@@ -289,8 +296,14 @@ export function createButterShell({ root, solver, body, attach }) {
+     geometry.setIndex(indices);
+     geometry.addGroup(0, upperIndexCount, 0);
+     geometry.addGroup(upperIndexCount, indices.length - upperIndexCount, 1);
++    let maxSpan = 0;
++    for (let i = 0; i < count; i++)
++      for (let j = i + 1; j < count; j++)
++        maxSpan = Math.max(maxSpan, Math.hypot(
++          restPoints[i * 3] - restPoints[j * 3],
++          restPoints[i * 3 + 2] - restPoints[j * 3 + 2]));
+     return { geometry, restPoints, restNormals, count, rows, columns, width,
+-      boundary };
++      boundary, maxLengthRatio: maxSpan / Math.max(sx, sz) };
+   }
+   function detach(cell) {
+     if (cell.broken || !cell.triangles.length) return;
+@@ -327,12 +340,15 @@ export function createButterShell({ root, solver, body, attach }) {
+     cell.anchorIds = anchorIds;
+     cell.active = cell.broken = true;
+     cell.age = 0;
++    cell.openAmount = 0;
+     brokenLinks += cell.neighbors.filter(id => cells[id].broken).length;
+     detached++;
+     g.index.needsUpdate = true;
+   }
+   function update(dt) {
+     cracked = 0;
++    const h = Math.min(Math.max(dt, 0), 0.05);
++    fractureCooldown = Math.max(0, fractureCooldown - h);
+     const geometryDirty = last !== solver.revision;
+     if (geometryDirty) {
+       last = solver.revision;
+@@ -349,7 +365,7 @@ export function createButterShell({ root, solver, body, attach }) {
+           // A broken plate lifts the adjoining rind away from the creamy
+           // core. This is actual displaced geometry; the core remains the
+           // collision surface that supports all four paws.
+-          open = Math.max(open, (1 - T.MathUtils.smoothstep(distance, 0.42, 1.32)) * 0.38);
++          open = Math.max(open, (1 - T.MathUtils.smoothstep(distance, 0.22, 0.65)) * 0.07);
+         }
+         for (let k = 0; k < 3; k++) {
+           livePosition[i + k] = bodyPosition[i + k] + bodyNormal[i + k] * (0.08 + open);
+@@ -371,9 +387,10 @@ export function createButterShell({ root, solver, body, attach }) {
+       if (contacts.length) {
+         let candidate = null, excess = 0;
+         for (const cell of cells) {
+-          if (detached >= 5 || cell.broken || !cell.triangles.length) continue;
++          if (detached >= 6 || fractureCooldown > 0 || cell.broken ||
++              !cell.triangles.length) continue;
+           if (!contacts.some(contact =>
+-            Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.35))
++            Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.45))
+             continue;
+           let peak = 0, sum = 0, count = 0;
+           for (const tri of cell.triangles) {
+@@ -384,16 +401,21 @@ export function createButterShell({ root, solver, body, attach }) {
+           }
+           cell.strain = peak * 0.88 + (sum / count) * 0.12;
+           const weakened = cell.neighbors.some(id => cells[id].broken);
+-          const threshold = (weakened ? 0.55 : 0.62) +
+-            (cell.id % 3) * 0.025;
++          const threshold = (weakened ? 0.29 : 0.32) +
++            (cell.id % 3) * 0.018;
+           if (cell.strain - threshold > excess) {
+             candidate = cell; excess = cell.strain - threshold;
+           }
+         }
+-        if (candidate) detach(candidate);
++        if (candidate) {
++          detach(candidate);
++          // One physical tear at a time. Further tears need continuing
++          // measured strain *and* a short propagation interval; the entire
++          // crown no longer explodes in the first eligible solver frame.
++          fractureCooldown = 0.72;
++        }
+       }
+     }
+-    const h = Math.min(Math.max(dt, 0), 0.05);
+     for (const cell of cells) {
+       if (!cell.mesh) continue;
+       if (cell.active) cell.age += h;
+@@ -406,13 +428,23 @@ export function createButterShell({ root, solver, body, attach }) {
+       }
+       const inv = 1 / cell.anchorIds.length;
+       cx *= inv; cy *= inv; cz *= inv;
+-      const settle = Math.min(cell.age * 2.5, 1);
++      // A released edge follows the measured local shell damage. Once the
++      // pressure leaves it relaxes toward a partially open residual crease.
++      let localDamage = cell.strain;
++      for (const id of cell.anchorIds)
++        localDamage = Math.max(localDamage, damage[id]);
++      const targetOpen = solver.contacts.size ?
++        T.MathUtils.clamp(localDamage * 1.5, 0.4, 1) : 0.25;
++      cell.openAmount += (targetOpen - cell.openAmount) *
++        (1 - Math.exp(-h * 2.1));
++      const settle = cell.openAmount;
+       const radial = Math.hypot(cell.x, cell.z) || 1;
+       cell.mesh.position.set(cx, cy, cz);
+       cell.mesh.rotation.set(0, 0, 0);
+       const platePositions = cell.mesh.geometry.attributes.position.array;
+       const point = [0, 0, 0];
+       const center = [cx, cy, cz];
++      cell.maxLift = 0;
+       for (let i = 0; i < cell.plate.count; i++) {
+         const k = i * 3;
+         solver.sample(cell.plate.restPoints[k], cell.plate.restPoints[k + 1],
+@@ -423,19 +455,18 @@ export function createButterShell({ root, solver, body, attach }) {
+           side = Math.abs(column / cell.plate.columns * 2 - 1),
+           // Open the outer lip up and away while the inner edge follows the
+           // depressed core. This creates a bowl, not flat wedges on a sphere.
+-          spread = settle * (0.24 + 0.67 * t),
+-          curl = settle * (-0.17 * (1 - t) ** 2 + 0.57 * t * t +
+-            0.16 * (1 - side * side) * Math.sin(Math.PI * t)),
+-          // Broad convex rind with a thick broken cross-section, rather than
+-          // a sheet whose fracture exists only as a dark drawn line.
++          spread = settle * (0.015 + 0.09 * t),
++          curl = settle * (-0.012 * (1 - t) ** 2 + 0.11 * t * t +
++            0.025 * (1 - side * side) * Math.sin(Math.PI * t)),
+           belly = (1 - side * side) * Math.sin(Math.PI * t),
+-          thickness = 0.34 + 0.18 * t + 0.22 * belly,
+-          skin = 0.18 + 0.11 * t + 0.18 * belly;
++          thickness = 0.055 + 0.012 * t + 0.025 * belly,
++          skin = 0.075 + 0.015 * t + 0.02 * belly;
+         for (let axis = 0; axis < 3; axis++) {
+           const outward = axis === 0 ? cell.x / radial :
+             axis === 2 ? cell.z / radial : 0;
+           const top = point[axis] + cell.plate.restNormals[k + axis] * skin +
+             outward * spread + (axis === 1 ? curl : 0);
++          if (axis === 1) cell.maxLift = Math.max(cell.maxLift, top - point[1]);
+           platePositions[k + axis] = top - center[axis];
+           platePositions[(i + cell.plate.count) * 3 + axis] = top -
+             cell.plate.restNormals[k + axis] * thickness - center[axis];
+@@ -448,7 +479,7 @@ export function createButterShell({ root, solver, body, attach }) {
+           platePositions[edge + axis] =
+             (platePositions[k + axis] +
+               platePositions[(cell.plate.count + vertex) * 3 + axis]) * 0.5 +
+-            cell.plate.restNormals[k + axis] * 0.14;
++            cell.plate.restNormals[k + axis] * 0.012;
+         }
+       }
+       cell.mesh.geometry.attributes.position.needsUpdate = true;
+@@ -467,7 +498,7 @@ export function createButterShell({ root, solver, body, attach }) {
+           root.remove(cell.mesh);
+         }
+         cell.mesh = null; cell.broken = cell.active = false;
+-        cell.strain = cell.age = 0;
++        cell.strain = cell.age = cell.openAmount = cell.maxLift = 0;
+         cell.anchorIds = []; cell.plate = null;
+       }
+       g.index.array.set(intactIndex);
+@@ -475,11 +506,23 @@ export function createButterShell({ root, solver, body, attach }) {
+       cutTriangles.fill(0);
+       opening.fill(0);
+       last = -1; cracked = detached = removedTriangles = brokenLinks = 0;
++      fractureCooldown = 0;
+     },
+     get diagnostics() {
+-      return { crackedVertices: cracked, maxSurfaceDamage: Math.max(...damage),
++      const maxSurfaceDamage = Math.max(...damage);
++      // Reporting only: fracture remains driven by contact and cage damage.
++      const stage = !solver.contacts.size ? (detached ? 8 : 1) :
++        detached >= 5 ? 7 : detached >= 2 ? 6 : detached ? 5 :
++          maxSurfaceDamage >= 0.2 ? 4 : maxSurfaceDamage >= 0.04 ? 3 : 2;
++      return { stage, crackedVertices: cracked, maxSurfaceDamage,
+         detached, removedTriangles, brokenLinks,
+         fractureCells: cells.length,
++        patchTriangleCounts: cells.map(cell => cell.triangles.length),
++        patchStrain: cells.map(cell => cell.strain),
++        patchLengthRatios: cells.filter(cell => cell.broken)
++          .map(cell => cell.plate.maxLengthRatio),
++        patchLiftRatios: cells.filter(cell => cell.broken)
++          .map(cell => cell.maxLift / Math.max(solver.size[0], solver.size[2])),
+         brokenCellIds: cells.filter(cell => cell.broken).map(cell => cell.id),
+         activeFragments: cells.filter(cell => cell.active).length };
+     },
+diff --git a/public/squish-test-scene.js b/public/squish-test-scene.js
+index 6533eeb1..b911a1e1 100644
+--- a/public/squish-test-scene.js
++++ b/public/squish-test-scene.js
+@@ -200,6 +200,7 @@ export function createSquishTestScene({
+         renderDisplacement, pawError,
+         coreCollider, fracture: toy.userData.butter?.diagnostics };
+       inspectorStatus.textContent = `Butter physics · лапи ${native.length} · ${nativeLoad.toFixed(1)} Н ` +
++        `· етап ${inspectorMetrics.fracture?.stage ?? 1}/8 ` +
+         `· solver ${inspectorMetrics.solverDisplacement.toFixed(2)} м ` +
+         `· mesh ${renderDisplacement.toFixed(2)} м ` +
+         `· похибка лап ${pawError.toFixed(3)} м · оболонка ${inspectorMetrics.fracture?.detached ?? 0}`;
+diff --git a/scripts/audit-squish-temporal.mjs b/scripts/audit-squish-temporal.mjs
+index ec92e614..72a0a960 100644
+--- a/scripts/audit-squish-temporal.mjs
++++ b/scripts/audit-squish-temporal.mjs
+@@ -66,7 +66,11 @@ export async function auditSquishTemporal({
+     "butter",
+     "cloud",
+   ];
+-  const times = [0, 0.2, 0.5, 1, 2, 4, 6, 10],
++  const eightStageButter = process.env.CHICHI_SQUISH_EIGHT_STAGE === "1" &&
++    materials.length === 1 && materials[0] === "butter";
++  const times = eightStageButter
++    ? [0, 0.2, 0.5, 1, 2, 2.5, 3, 3.5, 4, 6, 10]
++    : [0, 0.2, 0.5, 1, 2, 4, 6, 10],
+     all = [],
+     cameraSet = process.env.CHICHI_SQUISH_CAMERA_SET?.split(",").filter(Boolean) || [];
+   const advance = async (frames) => {
+@@ -183,7 +187,8 @@ export async function auditSquishTemporal({
+       JSON.stringify(frame, null, 2),
+     );
+     all.push(frame);
+-    if (cameraSet.length && ((phase === "load" && [0, 2, 10].includes(time)) ||
++    if (cameraSet.length && ((phase === "intact") ||
++        (phase === "load" && [0, 2, 10].includes(time)) ||
+         (phase === "release" && time === 2))) {
+       const beforeSteps = frame.bench.steps;
+       for (const preset of cameraSet) {
+@@ -247,6 +252,16 @@ export async function auditSquishTemporal({
+     return frame;
+   };
+   for (const material of materials) {
++    if (eightStageButter) {
++      await page.evaluate(() => {
++        const b = __lagoonQA.warehouse().testScene;
++        b.select("butter");
++        b.setCameraPreset("top");
++      });
++      const intact = await capture(material, 0, "intact");
++      assert.equal(intact.effects.butter.stage, 1,
++        "ButterV24_4_EightStageTest starts with an intact shell");
++    }
+     await page.evaluate((material) => {
+       const q = __lagoonQA,
+         b = q.warehouse().testScene;
+@@ -341,6 +356,11 @@ export async function auditSquishTemporal({
+         at10.measure.maxVertexDisplacement,
+       material + " actual mesh recovers after release",
+     );
++    if (eightStageButter) {
++      const stages = new Set(all.map(frame => frame.effects.butter?.stage));
++      assert.deepEqual([...stages].sort((a,b) => a-b), [1,2,3,4,5,6,7,8],
++        "ButterV24_4_EightStageTest observes all eight physical states");
++    }
+     console.log("SQUISH_V22_TEMPORAL_MATERIAL_PASS", material);
+   }
+   assert.deepEqual(errors, []);
+@@ -350,6 +370,7 @@ export async function auditSquishTemporal({
+     JSON.stringify(
+       {
+         passed: true,
++        testName: eightStageButter ? "ButterV24_4_EightStageTest" : undefined,
+         desktop,
+         frames: all,
+         errors,
+diff --git a/test/squish-advanced.test.mjs b/test/squish-advanced.test.mjs
+index 2dce301b..3fa6b703 100644
+--- a/test/squish-advanced.test.mjs
++++ b/test/squish-advanced.test.mjs
+@@ -63,6 +63,10 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
+   assert(toy.userData.butter.diagnostics.detached > 0);
+   assert(toy.userData.butter.diagnostics.removedTriangles > 0,
+     "fracture cuts real rind triangles and exposes the separate soft core");
++  assert(toy.userData.butter.diagnostics.patchLengthRatios.every(r => r < 0.14),
++    "opened Butter pieces stay small relative to the original body");
++  assert(toy.userData.butter.diagnostics.patchLiftRatios.every(r => r < 0.08),
++    "opened Butter edges stay low instead of becoming rigid spikes");
+   const rind = toy.userData.meshes.find(m => m.name.includes("Butter rind"));
+   assert(rind.geometry.index.array.some((value, i, a) =>
+     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
+diff --git a/test/squish-audio.test.mjs b/test/squish-audio.test.mjs
+index 7fc0b99b..58ea4120 100644
+--- a/test/squish-audio.test.mjs
++++ b/test/squish-audio.test.mjs
+@@ -195,6 +195,8 @@ test("slow pressure uses accumulated material creep changes; Foam and Cloud reta
+ test("Butter only crinkles after actual shell crack evidence and threshold progression", () => {
+   const sample = createSquishAudioEventSampler(),
+     m = measure("butter");
++  m.contacts = [{ id: "paw", accumulatedCreep: 0 }];
++  m.solver.contacts = 1;
+   sample.sample(0.1, [m]);
+   land(m, 200);
+   m.solver.damage = 1;
+@@ -203,15 +205,14 @@ test("Butter only crinkles after actual shell crack evidence and threshold progr
+     "butter-pressure",
+     "a real landing makes a soft compression sound without inventing fracture",
+   );
+-  m.butter = { maxSurfaceDamage: 0.19, crackedVertices: 0, detached: 0 };
++  m.butter = { maxSurfaceDamage: 0.04, crackedVertices: 0, detached: 0 };
+   assert.equal(sample.sample(0.5, [m]), null);
+-  m.butter.maxSurfaceDamage = 0.21;
+-  m.butter.crackedVertices = 3;
++  m.butter.maxSurfaceDamage = 0.08;
+   assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
+   assert.equal(sample.sample(2, [m]), null, "same fracture cannot replay");
+-  m.butter.maxSurfaceDamage = 0.25;
++  m.butter.maxSurfaceDamage = 0.12;
+   assert.equal(sample.sample(0.5, [m]), null, "minor damage jitter is silent");
+-  m.butter.maxSurfaceDamage = 0.4;
++  m.butter.maxSurfaceDamage = 0.22;
+   assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
+   m.butter.detached = 1;
+   m.butter.activeFragments = 1;

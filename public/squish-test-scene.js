@@ -200,6 +200,7 @@ export function createSquishTestScene({
         renderDisplacement, pawError,
         coreCollider, fracture: toy.userData.butter?.diagnostics };
       inspectorStatus.textContent = `Butter physics · лапи ${native.length} · ${nativeLoad.toFixed(1)} Н ` +
+        `· етап ${inspectorMetrics.fracture?.stage ?? 1}/8 ` +
         `· solver ${inspectorMetrics.solverDisplacement.toFixed(2)} м ` +
         `· mesh ${renderDisplacement.toFixed(2)} м ` +
         `· похибка лап ${pawError.toFixed(3)} м · оболонка ${inspectorMetrics.fracture?.detached ?? 0}`;

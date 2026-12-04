@@ -302,9 +302,8 @@ export function createSquishAudioEventSampler({
       if (
         material === "butter" &&
         (detached > state.detached ||
-          (cracked > 0 &&
-            damage > 0.2 &&
-            (state.cracked === 0 || damage - state.lastDamage >= 0.12)))
+          (contactCount > 0 && damage >= 0.06 &&
+            damage - state.lastDamage >= 0.06))
       ) {
         kind = detached > state.detached ? "butter-fracture" : "butter-microcrack";
         strength = clamp(0.2 + damage * 0.8, 0.2, 1);

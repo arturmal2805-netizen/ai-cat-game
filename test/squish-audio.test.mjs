@@ -195,6 +195,8 @@ test("slow pressure uses accumulated material creep changes; Foam and Cloud reta
 test("Butter only crinkles after actual shell crack evidence and threshold progression", () => {
   const sample = createSquishAudioEventSampler(),
     m = measure("butter");
+  m.contacts = [{ id: "paw", accumulatedCreep: 0 }];
+  m.solver.contacts = 1;
   sample.sample(0.1, [m]);
   land(m, 200);
   m.solver.damage = 1;
@@ -203,15 +205,14 @@ test("Butter only crinkles after actual shell crack evidence and threshold progr
     "butter-pressure",
     "a real landing makes a soft compression sound without inventing fracture",
   );
-  m.butter = { maxSurfaceDamage: 0.19, crackedVertices: 0, detached: 0 };
+  m.butter = { maxSurfaceDamage: 0.04, crackedVertices: 0, detached: 0 };
   assert.equal(sample.sample(0.5, [m]), null);
-  m.butter.maxSurfaceDamage = 0.21;
-  m.butter.crackedVertices = 3;
+  m.butter.maxSurfaceDamage = 0.08;
   assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
   assert.equal(sample.sample(2, [m]), null, "same fracture cannot replay");
-  m.butter.maxSurfaceDamage = 0.25;
+  m.butter.maxSurfaceDamage = 0.12;
   assert.equal(sample.sample(0.5, [m]), null, "minor damage jitter is silent");
-  m.butter.maxSurfaceDamage = 0.4;
+  m.butter.maxSurfaceDamage = 0.22;
   assert.equal(sample.sample(0.5, [m]).kind, "butter-microcrack");
   m.butter.detached = 1;
   m.butter.activeFragments = 1;

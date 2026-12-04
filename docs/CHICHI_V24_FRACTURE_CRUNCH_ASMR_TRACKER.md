@@ -1,5 +1,23 @@
 # V24 / V24.1: Squish materials and sound
 
+## 2026-12-04 Butter V24.4 eight-stage correction
+
+The user's latest eight-stage reference supersedes the prior wide-plate look.
+Butter now cuts eight small precomputed crown regions, at most six under one
+load; each patch spans 9.2% of the 5 m body diameter and lifts less than 4%
+of it in the native bench. Damage comes from actual cage strain, so 2 s of
+four-paw load shows compression and fine cracks without a plate; 4 s has three
+opened regions and 6 s has six. Each opening ramps with local damage and
+partially settles on release. Cut source triangles expose the existing soft
+core; the core continues supporting Chichi. Microcrack audio now requires a
+new measured damage increment and a contact, and main fracture audio requires
+actual detached geometry. The `ButterV24_4_EightStageTest` captured each of
+the eight physically classified states in the real browser and passed native
+paw, WebGL and release checks. Exact source, frames and hashes are in
+`docs/qa/2026-12-04/butter-v244-eight-stage/`. CI and publication are pending. The screenshot does
+not yet match the rich surface detail of the concept image; no 1:1 claim is
+made.
+
 ## 2026-12-04 Butter wide bowl increment
 
 The new user comparison called out shallow visual compression, narrow flat
