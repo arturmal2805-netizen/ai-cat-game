@@ -8,9 +8,11 @@ original rind triangles are removed for open regions; a deforming soft core
 remains visible and supports the paws. Curved radial seams follow the source
 cuts, so cracks appear before a region opens. Each region has a bounded lift
 and gradual release response. Audio fracture cues still follow measured damage
-and actual geometry opening. A native Chromium load/release review with fixed
-top and side views is the release gate; the final evidence and build hashes
-belong under `docs/qa/2026-12-04/butter-v245-twelve-stage/`.
+and actual geometry opening. Native Chromium captured all twelve classified
+states and fixed top and side views. At 10 s of four-paw load, twelve regions
+were open, 223 original rind triangles were removed, and the solver reported
+zero faults; release also passed. The exact frames, source overlay and build
+hashes are in `docs/qa/2026-12-04/butter-v245-twelve-stage/`.
 
 The source FPS report at Butter is from the preceding V24.4 bundle. It shows
 21.8 average FPS, 4.81 one-percent low, 26.31 ms median GPU frame and 819
