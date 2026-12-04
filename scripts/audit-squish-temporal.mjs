@@ -71,7 +71,7 @@ export async function auditSquishTemporal({
   const twelveStageButter = process.env.CHICHI_SQUISH_TWELVE_STAGE === "1" &&
     materials.length === 1 && materials[0] === "butter";
   const times = twelveStageButter
-    ? [0, 0.2, 0.5, 0.8, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5.5, 6, 10]
+    ? [0, 0.2, 0.5, 0.8, 1, 1.25, 1.4, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5.5, 6, 10]
     : eightStageButter
     ? [0, 0.2, 0.5, 1, 2, 2.5, 3, 3.5, 4, 6, 10]
     : [0, 0.2, 0.5, 1, 2, 4, 6, 10],
