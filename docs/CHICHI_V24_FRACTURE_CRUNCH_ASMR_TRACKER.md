@@ -1,5 +1,25 @@
 # V24 / V24.1: Squish materials and sound
 
+## 2026-12-04 Butter V24.5: twelve measured stages
+
+Butter now has fourteen irregular crown cells and can open up to twelve small
+shell regions as the physical cage accumulates damage under Chichi's paws. The
+original rind triangles are removed for open regions; a deforming soft core
+remains visible and supports the paws. Curved radial seams follow the source
+cuts, so cracks appear before a region opens. Each region has a bounded lift
+and gradual release response. Audio fracture cues still follow measured damage
+and actual geometry opening. Native Chromium captured all twelve classified
+states and fixed top and side views. At 10 s of four-paw load, twelve regions
+were open, 223 original rind triangles were removed, and the solver reported
+zero faults; release also passed. The exact frames, source overlay and build
+hashes are in `docs/qa/2026-12-04/butter-v245-twelve-stage/`.
+
+The source FPS report at Butter is from the preceding V24.4 bundle. It shows
+21.8 average FPS, 4.81 one-percent low, 26.31 ms median GPU frame and 819
+rapid geometry refaults in a 7.6 s capture on the player's Mac M2. This V24.5
+work has not established an FPS gain on that device. Visual fidelity is also
+still below the concept image; the game frames are the acceptance evidence.
+
 ## 2026-12-04 Butter V24.4 eight-stage correction
 
 The user's latest eight-stage reference supersedes the prior wide-plate look.

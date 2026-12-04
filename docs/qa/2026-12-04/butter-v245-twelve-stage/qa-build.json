@@ -1,0 +1,8 @@
+{
+  "sha256": "820d87724df0eb09ca6d83536a363b240ad56df05b50819ea17fd41e21c9316f",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "58f1aaa7c36e1488103cccd8e7e5704cfd5c89d7",
+  "dirty": "",
+  "sourceOverlay": "source-HEAD.patch"
+}

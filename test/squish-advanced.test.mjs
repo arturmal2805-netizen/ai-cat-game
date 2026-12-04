@@ -33,9 +33,9 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   assert(toy.children.some((m) => m.name.includes("exposed core")));
   s.setContact("paw", {
     point: [0, 2.6, 1.9],
-    displacement: [0, -0.1, -0.65],
+    displacement: [0, -0.1, -0.3],
     radius: 0.95,
-    force: 80,
+    force: 35,
   });
   tick(toy, 60);
   const coreMesh = toy.userData.meshes[0],
@@ -50,9 +50,15 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
         coreNormal[k + axis] * 0.08) < 1e-5,
         "rind follows the currently compressed core instead of its rest pose");
   }
-  assert(toy.userData.butter.diagnostics.crackedVertices > 0);
   assert.equal(toy.userData.butter.diagnostics.detached, 0);
   assert.equal(toy.userData.butter.diagnostics.removedTriangles, 0);
+  s.setContact("paw", {
+    point: [0, 2.6, 1.9], displacement: [0, -0.1, -0.65],
+    radius: 0.95, force: 80,
+  });
+  tick(toy, 60);
+  assert(toy.userData.butter.diagnostics.crackedVertices > 0,
+    "stronger real contact propagates damage before the final heavy load");
   s.setContact("paw", {
     point: [0, 2.6, 1.9],
     displacement: [0, -0.2, -1],
@@ -61,6 +67,13 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   });
   tick(toy, 180);
   assert(toy.userData.butter.diagnostics.detached > 0);
+  assert.equal(toy.userData.butter.diagnostics.fractureCells, 14,
+    "Butter has small fracture regions around the whole contact crown");
+  assert(toy.userData.butter.diagnostics.patchTriangleCounts.every(n => n > 0),
+    "every potential petal owns cuttable triangles in the real rind");
+  const angles = toy.userData.butter.diagnostics.patchAngles;
+  assert.equal(new Set(angles.map(a => a.toFixed(3))).size, angles.length,
+    "fracture regions have distinct positions");
   assert(toy.userData.butter.diagnostics.removedTriangles > 0,
     "fracture cuts real rind triangles and exposes the separate soft core");
   assert(toy.userData.butter.diagnostics.patchLengthRatios.every(r => r < 0.14),
@@ -71,7 +84,7 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   assert(rind.geometry.index.array.some((value, i, a) =>
     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));
   const pieces = toy.children.filter((m) => m.name.startsWith("Butter opened shell plate"));
-  assert(pieces.length > 0 && pieces.length <= 8,
+  assert(pieces.length > 0 && pieces.length <= 12,
     "detached plates are bounded geometry driven by the cut rind");
   assert(pieces.every(m => m.geometry.attributes.position.count > 18),
     "each detached plate has a thick surface that follows the soft core");

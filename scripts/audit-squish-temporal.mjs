@@ -68,7 +68,11 @@ export async function auditSquishTemporal({
   ];
   const eightStageButter = process.env.CHICHI_SQUISH_EIGHT_STAGE === "1" &&
     materials.length === 1 && materials[0] === "butter";
-  const times = eightStageButter
+  const twelveStageButter = process.env.CHICHI_SQUISH_TWELVE_STAGE === "1" &&
+    materials.length === 1 && materials[0] === "butter";
+  const times = twelveStageButter
+    ? [0, 0.2, 0.5, 0.8, 1, 1.25, 1.4, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5.5, 6, 10]
+    : eightStageButter
     ? [0, 0.2, 0.5, 1, 2, 2.5, 3, 3.5, 4, 6, 10]
     : [0, 0.2, 0.5, 1, 2, 4, 6, 10],
     all = [],
@@ -252,7 +256,7 @@ export async function auditSquishTemporal({
     return frame;
   };
   for (const material of materials) {
-    if (eightStageButter) {
+    if (eightStageButter || twelveStageButter) {
       await page.evaluate(() => {
         const b = __lagoonQA.warehouse().testScene;
         b.select("butter");
@@ -260,7 +264,7 @@ export async function auditSquishTemporal({
       });
       const intact = await capture(material, 0, "intact");
       assert.equal(intact.effects.butter.stage, 1,
-        "ButterV24_4_EightStageTest starts with an intact shell");
+        "Butter reference test starts with an intact shell");
     }
     await page.evaluate((material) => {
       const q = __lagoonQA,
@@ -361,6 +365,27 @@ export async function auditSquishTemporal({
       assert.deepEqual([...stages].sort((a,b) => a-b), [1,2,3,4,5,6,7,8],
         "ButterV24_4_EightStageTest observes all eight physical states");
     }
+    if (twelveStageButter) {
+      const frames = all.filter(frame => frame.material === "butter"),
+        loadedButter = frames.filter(frame => frame.phase === "load"),
+        counts = loadedButter.map(frame => frame.effects.butter?.detached || 0),
+        developed = loadedButter.at(-1)?.effects.butter;
+      assert(counts.every((count, i) => i === 0 || count >= counts[i - 1]),
+        "Butter petals open progressively under real native load");
+      assert(developed.fractureCells >= 12 && developed.detached >= 8,
+        "Butter reaches a developed circumferential fracture");
+      const angles = developed.brokenCellIds.map(id => developed.patchAngles[id]);
+      assert(new Set(angles.map(angle => Math.floor(angle / (Math.PI / 2)))).size === 4,
+        "opened shell regions surround all four quadrants of Chichi");
+      assert(developed.patchLengthRatios.every(ratio => ratio < 0.14) &&
+        developed.patchLiftRatios.every(ratio => ratio < 0.08),
+        "petals stay below the authored size and lift limits");
+      const observedStages = [...new Set(frames.map(frame =>
+        frame.effects.butter?.stage))].sort((a, b) => a - b);
+      assert.deepEqual(observedStages,
+        Array.from({ length: 12 }, (_, index) => index + 1),
+        "native load and release records all twelve measured Butter states");
+    }
     console.log("SQUISH_V22_TEMPORAL_MATERIAL_PASS", material);
   }
   assert.deepEqual(errors, []);
@@ -370,7 +395,8 @@ export async function auditSquishTemporal({
     JSON.stringify(
       {
         passed: true,
-        testName: eightStageButter ? "ButterV24_4_EightStageTest" : undefined,
+        testName: twelveStageButter ? "ButterV24_5_TwelveStageTest" :
+          eightStageButter ? "ButterV24_4_EightStageTest" : undefined,
         desktop,
         frames: all,
         errors,
