@@ -1,5 +1,17 @@
 # V24 / V24.1: Squish materials and sound
 
+## 2026-12-04 Butter wide bowl increment
+
+The new user comparison called out shallow visual compression, narrow flat
+cracks, missing soft core and weak shell volume. The latest branch widens the
+fracture from eight to six sectors, opens five large rounded plates, gives the
+broken edge a distinct buttercream material and exposes the same physically
+deforming core. Native load/release and source evidence are in
+`docs/qa/2026-12-04/butter-wide-bowl/`. The measured four-paw sink did not
+change; the bowl reads deeper because its physical centre is more visible.
+The 10 s front/side frames remain visibly less detailed than the concept art.
+Release and player visual acceptance are pending.
+
 ## 2026-12-03 Butter visual pass
 
 The latest Butter branch opens five broad, thick shell plates from real source

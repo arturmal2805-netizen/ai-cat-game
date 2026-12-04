@@ -92,14 +92,16 @@ function releaseCrackChart() {
     chartOwners = 0;
   }
 }
-const crackGLSL = `varying float vButterDamage; varying vec2 vButterUV;varying vec3 vButterRest;uniform sampler2D uButterCracks;uniform float uButterOpen[8];`;
+const BUTTER_SECTORS = 6;
+const SECTOR_ANGLE = Math.PI * 2 / BUTTER_SECTORS;
+const crackGLSL = `varying float vButterDamage; varying vec2 vButterUV;varying vec3 vButterRest;uniform sampler2D uButterCracks;uniform float uButterOpen[6];`;
 export function createButterShell({ root, solver, body, attach }) {
   const g = body.geometry.clone(),
     pos = g.attributes.position,
     normal = g.attributes.normal,
     rest = pos.array.slice(),
     damage = new Float32Array(pos.count),
-    opening = new Float32Array(8),
+    opening = new Float32Array(BUTTER_SECTORS),
     intactIndex = g.index.array.slice(),
     cutTriangles = new Uint8Array(intactIndex.length / 3);
   g.setAttribute("butterRest", new T.BufferAttribute(rest, 3));
@@ -131,10 +133,10 @@ export function createButterShell({ root, solver, body, attach }) {
       "#include <color_fragment>",
       `#include <color_fragment>
  float angle=atan(vButterRest.z,vButterRest.x);if(angle<0.)angle+=6.2831853;
- int sector=int(floor(angle/.78539816));float opened=0.;
- for(int n=0;n<8;n++){if(n==sector)opened=uButterOpen[n];}
+ int sector=int(floor(angle/1.04719755));float opened=0.;
+ for(int n=0;n<6;n++){if(n==sector)opened=uButterOpen[n];}
  float radius=length(vButterRest.xz);
- if(opened>.5&&vButterRest.y>2.1&&radius>.16&&radius<1.86&&abs(angle-(float(sector)+.5)*.78539816)<.385)discard;
+ if(opened>.5&&vButterRest.y>2.1&&radius>.16&&radius<1.86&&abs(angle-(float(sector)+.5)*1.04719755)<.51)discard;
  vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.10,.34,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.43,.16),crack*.12);
  `,
     );
@@ -151,25 +153,46 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v14-smooth-cut";
+    "warehouse-strain-butter-shell-v15-wide-petals";
   const shell = attach(
     g,
     material,
     "Butter rind · strain cracks and actual exposed core",
   );
-  body.material.color.setHex(0xe9aa58);
+  // The exposed centre is the *same* deforming collision body. Tint its crown
+  // like soft buttercream, fading into a warm base under the unbroken rind.
+  // Vertex colour follows the original body vertices through every solver step.
+  const coreTint = new Float32Array(rest.length),
+    cream = new T.Color(0xffda93), base = new T.Color(0xe8af65),
+    tint = new T.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const k = i * 3, radius = Math.hypot(rest[k], rest[k + 2]);
+    const edge = T.MathUtils.smoothstep(radius, 0.38, 2.12);
+    tint.copy(cream).lerp(base, edge * edge);
+    coreTint[k] = tint.r; coreTint[k + 1] = tint.g; coreTint[k + 2] = tint.b;
+  }
+  body.geometry.setAttribute("color", new T.BufferAttribute(coreTint, 3));
+  body.material.color.setHex(0xffffff);
+  body.material.vertexColors = true;
   body.material.emissive.setHex(0xb77d3b);
-  body.material.emissiveIntensity = 0.08;
-  body.material.roughness = 0.54;
+  body.material.emissiveIntensity = 0.055;
+  body.material.roughness = 0.28;
+  body.material.clearcoat = 0.68;
+  body.material.clearcoatRoughness = 0.2;
   // Stable fracture cells cut real rendered rind triangles. The displaced
   // plate is a smooth, thick surface fitted to the same deforming core.
   const pieceMaterial = new T.MeshPhysicalMaterial({
     color: 0xf4c577, roughness: 0.4, clearcoat: 0.17,
-    emissive: 0xd9944b, emissiveIntensity: 0.12,
+    emissive: 0xf7bf70, emissiveIntensity: 0.31,
     side: T.DoubleSide,
   });
-  const cells = Array.from({ length: 8 }, (_, id) => {
-    const angle = (id + 0.5) * Math.PI / 4;
+  const brokenEdgeMaterial = new T.MeshPhysicalMaterial({
+    color: 0xffdda0, roughness: 0.49, clearcoat: 0.14,
+    emissive: 0xffcf8c, emissiveIntensity: 0.55,
+    side: T.DoubleSide,
+  });
+  const cells = Array.from({ length: BUTTER_SECTORS }, (_, id) => {
+    const angle = (id + 0.5) * SECTOR_ANGLE;
     return {
       id, x: Math.cos(angle) * 0.95, z: Math.sin(angle) * 0.95,
       triangles: [], neighbors: [], broken: false, active: false,
@@ -189,15 +212,15 @@ export function createButterShell({ root, solver, body, attach }) {
     const radius = Math.hypot(x, z);
     if (radius < 0.16) continue;
     const angle = (Math.atan2(z, x) + Math.PI * 2) % (Math.PI * 2);
-    const sector = Math.floor(angle / (Math.PI / 4));
-    const center = (sector + 0.5) * Math.PI / 4;
+    const sector = Math.floor(angle / SECTOR_ANGLE);
+    const center = (sector + 0.5) * SECTOR_ANGLE;
     // Wide rounded crown plates run from the paw basin to the outer rim.
     // Actual source triangles are cut out, so the opening reveals the core.
-    if (Math.abs(angle - center) < 0.365) cells[sector].triangles.push(tri);
+    if (Math.abs(angle - center) < 0.49) cells[sector].triangles.push(tri);
   }
   for (const cell of cells)
     cell.neighbors = cells.filter(other => other !== cell &&
-      Math.hypot(cell.x - other.x, cell.z - other.z) < 0.84).map(other => other.id);
+      Math.hypot(cell.x - other.x, cell.z - other.z) < 1.12).map(other => other.id);
   let last = -1, cracked = 0, detached = 0, removedTriangles = 0,
     brokenLinks = 0;
   const livePosition = g.attributes.position.array;
@@ -205,20 +228,24 @@ export function createButterShell({ root, solver, body, attach }) {
   const bodyPosition = body.geometry.attributes.position.array;
   const bodyNormal = body.geometry.attributes.normal.array;
   function smoothPlate(cell) {
-    const rows = 12, columns = 12, width = columns + 1,
+    const rows = 16, columns = 16, width = columns + 1,
       count = (rows + 1) * width,
       restPoints = new Float32Array(count * 3),
       restNormals = new Float32Array(count * 3),
-      positions = new Float32Array(count * 6),
       indices = [],
-      angle = (cell.id + 0.5) * Math.PI / 4,
+      angle = (cell.id + 0.5) * SECTOR_ANGLE,
       [sx, sy, sz] = solver.size,
       rx = sx * 0.49, ry = sy * 0.37, rz = sz * 0.49,
       centerY = sy * 0.38;
     for (let row = 0; row <= rows; row++) {
-      const radius = 0.16 + (1.84 - 0.16) * row / rows;
+      const t = row / rows;
       for (let column = 0; column <= columns; column++) {
-        const theta = angle + (column / columns - 0.5) * 0.76,
+        const side = Math.abs(column / columns * 2 - 1),
+          // Rounded corners keep the opened pieces from reading as sharp
+          // triangles. The crown is still cut from its original indexed mesh.
+          radius = 0.48 + 1.40 * t - 0.14 * Math.pow(side, 4) * t * t,
+          theta = angle + (column / columns - 0.5) *
+            (0.88 + 0.14 * Math.sin(Math.PI * t)),
           x = radius * Math.cos(theta), z = radius * Math.sin(theta),
           y = centerY + ry * Math.sqrt(Math.max(0.04,
             1 - x * x / (rx * rx) - z * z / (rz * rz))),
@@ -234,21 +261,36 @@ export function createButterShell({ root, solver, body, attach }) {
       for (let column = 0; column < columns; column++) {
         const a = row * width + column, b = a + width;
         quad(a, a + 1, b, b + 1);
+      }
+    const upperIndexCount = indices.length;
+    for (let row = 0; row < rows; row++)
+      for (let column = 0; column < columns; column++) {
+        const a = row * width + column, b = a + width;
         quad(count + b, count + b + 1, count + a, count + a + 1);
       }
-    const side = (a, b) => quad(a, count + a, b, count + b);
-    for (let column = 0; column < columns; column++) {
-      side(column + 1, column);
-      side(rows * width + column, rows * width + column + 1);
+    // A middle edge ring gives each broken plate a rounded, visible cross
+    // section. The former two-surface strip read as a thin paper wedge.
+    const boundary = [];
+    for (let column = 0; column < columns; column++) boundary.push(column);
+    for (let row = 0; row < rows; row++) boundary.push(row * width + columns);
+    for (let column = columns; column > 0; column--)
+      boundary.push(rows * width + column);
+    for (let row = rows; row > 0; row--) boundary.push(row * width);
+    for (let i = 0; i < boundary.length; i++) {
+      const j = (i + 1) % boundary.length,
+        a = boundary[i], b = boundary[j],
+        m = count * 2 + i, n = count * 2 + j;
+      quad(a, b, m, n);
+      quad(m, n, count + a, count + b);
     }
-    for (let row = 0; row < rows; row++) {
-      side(row * width, (row + 1) * width);
-      side((row + 1) * width + columns, row * width + columns);
-    }
+    const positions = new Float32Array((count * 2 + boundary.length) * 3);
     const geometry = new T.BufferGeometry();
     geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
     geometry.setIndex(indices);
-    return { geometry, restPoints, restNormals, count };
+    geometry.addGroup(0, upperIndexCount, 0);
+    geometry.addGroup(upperIndexCount, indices.length - upperIndexCount, 1);
+    return { geometry, restPoints, restNormals, count, rows, columns, width,
+      boundary };
   }
   function detach(cell) {
     if (cell.broken || !cell.triangles.length) return;
@@ -273,7 +315,8 @@ export function createButterShell({ root, solver, body, attach }) {
     const inv = 1 / anchorIds.length;
     cx *= inv; cy *= inv; cz *= inv;
     const plate = smoothPlate(cell);
-    const piece = new T.Mesh(plate.geometry, pieceMaterial);
+    const piece = new T.Mesh(plate.geometry,
+      [pieceMaterial, brokenEdgeMaterial]);
     piece.name = `Butter opened shell plate ${cell.id}`;
     piece.receiveShadow = true;
     piece.position.set(cx, cy, cz);
@@ -364,13 +407,9 @@ export function createButterShell({ root, solver, body, attach }) {
       const inv = 1 / cell.anchorIds.length;
       cx *= inv; cy *= inv; cz *= inv;
       const settle = Math.min(cell.age * 2.5, 1);
-      const spread = 0.012 + settle * 0.43;
       const radial = Math.hypot(cell.x, cell.z) || 1;
-      cell.mesh.position.set(cx + cell.x / radial * spread,
-        cy + settle * 0.1,
-        cz + cell.z / radial * spread);
-      cell.mesh.rotation.set(settle * (cell.z / radial) * 0.6,
-        0, -settle * (cell.x / radial) * 0.6);
+      cell.mesh.position.set(cx, cy, cz);
+      cell.mesh.rotation.set(0, 0, 0);
       const platePositions = cell.mesh.geometry.attributes.position.array;
       const point = [0, 0, 0];
       const center = [cx, cy, cz];
@@ -378,11 +417,38 @@ export function createButterShell({ root, solver, body, attach }) {
         const k = i * 3;
         solver.sample(cell.plate.restPoints[k], cell.plate.restPoints[k + 1],
           cell.plate.restPoints[k + 2], point);
+        const row = Math.floor(i / cell.plate.width),
+          column = i % cell.plate.width,
+          t = row / cell.plate.rows,
+          side = Math.abs(column / cell.plate.columns * 2 - 1),
+          // Open the outer lip up and away while the inner edge follows the
+          // depressed core. This creates a bowl, not flat wedges on a sphere.
+          spread = settle * (0.24 + 0.67 * t),
+          curl = settle * (-0.17 * (1 - t) ** 2 + 0.57 * t * t +
+            0.16 * (1 - side * side) * Math.sin(Math.PI * t)),
+          // Broad convex rind with a thick broken cross-section, rather than
+          // a sheet whose fracture exists only as a dark drawn line.
+          belly = (1 - side * side) * Math.sin(Math.PI * t),
+          thickness = 0.34 + 0.18 * t + 0.22 * belly,
+          skin = 0.18 + 0.11 * t + 0.18 * belly;
         for (let axis = 0; axis < 3; axis++) {
-          const top = point[axis] + cell.plate.restNormals[k + axis] * 0.3;
+          const outward = axis === 0 ? cell.x / radial :
+            axis === 2 ? cell.z / radial : 0;
+          const top = point[axis] + cell.plate.restNormals[k + axis] * skin +
+            outward * spread + (axis === 1 ? curl : 0);
           platePositions[k + axis] = top - center[axis];
           platePositions[(i + cell.plate.count) * 3 + axis] = top -
-            cell.plate.restNormals[k + axis] * 0.16 - center[axis];
+            cell.plate.restNormals[k + axis] * thickness - center[axis];
+        }
+      }
+      for (let i = 0; i < cell.plate.boundary.length; i++) {
+        const vertex = cell.plate.boundary[i], k = vertex * 3,
+          edge = (cell.plate.count * 2 + i) * 3;
+        for (let axis = 0; axis < 3; axis++) {
+          platePositions[edge + axis] =
+            (platePositions[k + axis] +
+              platePositions[(cell.plate.count + vertex) * 3 + axis]) * 0.5 +
+            cell.plate.restNormals[k + axis] * 0.14;
         }
       }
       cell.mesh.geometry.attributes.position.needsUpdate = true;
@@ -424,6 +490,7 @@ export function createButterShell({ root, solver, body, attach }) {
         root.remove(cell.mesh);
       }
       pieceMaterial.dispose();
+      brokenEdgeMaterial.dispose();
       releaseCrackChart();
     },
   };

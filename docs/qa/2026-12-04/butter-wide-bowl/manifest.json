@@ -1,0 +1,47 @@
+{
+  "status": "native developer bench passed; artistic reference still not approved",
+  "date": "2026-12-04",
+  "baseCommit": "dda306a94664a551a75986efc05c783bf48fcd52",
+  "branch": "codex/butter-petal-bowl-v2",
+  "sourceOverlay": "source-HEAD.patch",
+  "qaBundle": "qa-app.js.gz",
+  "qaBundleSHA256": "7522527a5360d68cba73a7985e55fb2d666535399bfe3c1d6fc2588c5a538ce6",
+  "runtime": {
+    "node": "v22.23.5",
+    "browser": "Chromium SwiftShader",
+    "location": "existing Warehouse Butter developer bench",
+    "fixedStepSeconds": 0.016666666666666666,
+    "loadSeconds": 10,
+    "camera": [
+      "fixed front",
+      "fixed side"
+    ]
+  },
+  "results": {
+    "temporalPassed": true,
+    "frameCount": 13,
+    "browserErrors": 0,
+    "httpErrors": 0,
+    "nativePawsInContact": 4,
+    "meanContactDepthM": 1.673,
+    "fracturedSectors": 5,
+    "removedRindTriangles": 1085,
+    "drawCallsAtLoad10s": 157
+  },
+  "filesSHA256": {
+    "temporal-result.json": "0e474329bd7e049c939ec7a905570849dc00879abd45e4d1a886e6738ae5a8fa",
+    "temporal-butter-load-0s-front.png": "96d4397db8407c19a75b9c844111d5268b671a01ec70520143c374ab6407043b",
+    "qa-build.json": "7d4e564c233e7683ab5674b35e1111449a04c6e8376e595013979e6928e3632a",
+    "temporal-butter-load-10s-front.png": "408e2b8f9917b7106cddf3b00977c0f7d965f56649238e377049da4411100491",
+    "qa-app.js.gz": "d661f67c24e88c87c9e5b77f904d01ff8c6398215cdbf2c8c43944aa2097021b",
+    "source-HEAD.patch": "99ba8743cb8de83e11865cf92a6ac3719802159781c0f8295fad094849324509",
+    "temporal-butter-release-10s.png": "d234a9ed225461c250cdd848bb05fe80e85a70486b612bf24ec20a6d5988a530",
+    "temporal-butter-load-10s-side.png": "a39a2d06a7a5a58b4ab6a43fb23b1c3965c5f13c42273314291f5754025a901f",
+    "source-status.txt": "aea4459ba0c85bf8236fea44e02d19d627505e8ba0b1cd9db14a79ffb73c49b6"
+  },
+  "limitations": [
+    "SwiftShader developer bench does not measure player-device FPS",
+    "concept reference is illustrative; visual match not claimed",
+    "full production traversal and player art approval pending"
+  ]
+}
