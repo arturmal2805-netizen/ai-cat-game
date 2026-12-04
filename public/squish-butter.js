@@ -566,7 +566,7 @@ export function createButterShell({ root, solver, body, attach }) {
         : detached >= 10 ? 10 : detached >= 8 ? 9 :
           detached >= 6 ? 8 : detached >= 4 ? 7 :
             detached >= 2 ? 6 : detached ? 5 :
-              maxSurfaceDamage >= 0.2 ? 4 :
+              maxSurfaceDamage >= 0.15 ? 4 :
                 maxSurfaceDamage >= 0.04 ? 3 : 2;
       return { stage, crackedVertices: cracked, maxSurfaceDamage,
         detached, removedTriangles, brokenLinks,
