@@ -1,0 +1,8 @@
+{
+  "sha256": "c8c687335ddb0a9e1520dcf67e9905248933d183718d03b56acf4b793da59e34",
+  "baseline": null,
+  "node": "v22.23.5",
+  "head": "4c5b3d43fe1eaceddc3f007c36f07d7eb3f4c2c5",
+  "dirty": " M docs/CHICHI_V24_FRACTURE_CRUNCH_ASMR_TRACKER.md\n M docs/project-memory/CURRENT.md\n M public/index.html\n M public/squish-audio.js\n M public/squish-butter.js\n M public/squish-test-scene.js\n M scripts/audit-squish-temporal.mjs\n M test/squish-advanced.test.mjs\n M test/squish-audio.test.mjs\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

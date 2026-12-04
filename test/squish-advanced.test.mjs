@@ -63,6 +63,10 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   assert(toy.userData.butter.diagnostics.detached > 0);
   assert(toy.userData.butter.diagnostics.removedTriangles > 0,
     "fracture cuts real rind triangles and exposes the separate soft core");
+  assert(toy.userData.butter.diagnostics.patchLengthRatios.every(r => r < 0.14),
+    "opened Butter pieces stay small relative to the original body");
+  assert(toy.userData.butter.diagnostics.patchLiftRatios.every(r => r < 0.08),
+    "opened Butter edges stay low instead of becoming rigid spikes");
   const rind = toy.userData.meshes.find(m => m.name.includes("Butter rind"));
   assert(rind.geometry.index.array.some((value, i, a) =>
     i % 3 === 0 && value === a[i + 1] && value === a[i + 2]));

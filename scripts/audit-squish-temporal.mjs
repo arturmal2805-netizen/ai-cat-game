@@ -66,7 +66,11 @@ export async function auditSquishTemporal({
     "butter",
     "cloud",
   ];
-  const times = [0, 0.2, 0.5, 1, 2, 4, 6, 10],
+  const eightStageButter = process.env.CHICHI_SQUISH_EIGHT_STAGE === "1" &&
+    materials.length === 1 && materials[0] === "butter";
+  const times = eightStageButter
+    ? [0, 0.2, 0.5, 1, 2, 2.5, 3, 3.5, 4, 6, 10]
+    : [0, 0.2, 0.5, 1, 2, 4, 6, 10],
     all = [],
     cameraSet = process.env.CHICHI_SQUISH_CAMERA_SET?.split(",").filter(Boolean) || [];
   const advance = async (frames) => {
@@ -183,7 +187,8 @@ export async function auditSquishTemporal({
       JSON.stringify(frame, null, 2),
     );
     all.push(frame);
-    if (cameraSet.length && ((phase === "load" && [0, 2, 10].includes(time)) ||
+    if (cameraSet.length && ((phase === "intact") ||
+        (phase === "load" && [0, 2, 10].includes(time)) ||
         (phase === "release" && time === 2))) {
       const beforeSteps = frame.bench.steps;
       for (const preset of cameraSet) {
@@ -247,6 +252,16 @@ export async function auditSquishTemporal({
     return frame;
   };
   for (const material of materials) {
+    if (eightStageButter) {
+      await page.evaluate(() => {
+        const b = __lagoonQA.warehouse().testScene;
+        b.select("butter");
+        b.setCameraPreset("top");
+      });
+      const intact = await capture(material, 0, "intact");
+      assert.equal(intact.effects.butter.stage, 1,
+        "ButterV24_4_EightStageTest starts with an intact shell");
+    }
     await page.evaluate((material) => {
       const q = __lagoonQA,
         b = q.warehouse().testScene;
@@ -341,6 +356,11 @@ export async function auditSquishTemporal({
         at10.measure.maxVertexDisplacement,
       material + " actual mesh recovers after release",
     );
+    if (eightStageButter) {
+      const stages = new Set(all.map(frame => frame.effects.butter?.stage));
+      assert.deepEqual([...stages].sort((a,b) => a-b), [1,2,3,4,5,6,7,8],
+        "ButterV24_4_EightStageTest observes all eight physical states");
+    }
     console.log("SQUISH_V22_TEMPORAL_MATERIAL_PASS", material);
   }
   assert.deepEqual(errors, []);
@@ -350,6 +370,7 @@ export async function auditSquishTemporal({
     JSON.stringify(
       {
         passed: true,
+        testName: eightStageButter ? "ButterV24_4_EightStageTest" : undefined,
         desktop,
         frames: all,
         errors,
