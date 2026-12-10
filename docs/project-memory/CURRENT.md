@@ -1,4 +1,15 @@
-# Current — Warehouse reference polish ACTIVE, 29 November2026
+# Current — Butter V24.6 published, 10 December 2026
+
+## Latest release
+
+- Butter V24.6 is **published and verified**, not yet visually approved by the player. Source commit `c7e50971b6408df6d6548c5256b9e2e4bd4d0184`; [PR 36](https://github.com/arturmal2805-netizen/ai-cat-game/pull/36) merged to main `6e8edb89972e454c3ecf026309d908be4d783aca`. Remote main SHA verified.
+- [Game](https://arturmal2805-netizen.github.io/ai-cat-game/?v=6e8edb89) and [FPS diagnostics](https://arturmal2805-netizen.github.io/ai-cat-game/?v=6e8edb89&profile=1). The diagnostic query is intentionally consumed after opening the panel.
+- Main [Actions run 48504279414](https://github.com/arturmal2805-netizen/ai-cat-game/actions/runs/48504279414) completed successfully: all three test shards, independent test, Worker deploy with release/save verification, and Pages. PR run 48503597795 passed its required test jobs.
+- Live Pages HTML/JS/CSS were fetched and checked byte-for-byte against the Node 22 production build. SHA256: HTML `cda276e0ec2fbdd805d2cee08072a49e7bd29afff4f43dbae0cedd33efc8afef`; JS `a0eaa2a7811d7761decb33411766068c918dbc185c8ae50138e701a1b7afc9af`; CSS `6009872ae8865f57fb8d358ee2e71be2eac6ad5bdac240cba496a6664983b2d3`.
+- Butter now forms visible geometric furrows around contact, opens shell plates around the bowl and exposes the live deformed cream core. The native four-paw 12-stage loaded sequence and separate release pass; see [V24.6 QA](https://github.com/arturmal2805-netizen/ai-cat-game/tree/main/docs/qa/2026-12-10/butter-v246-reference-stage). No WebGL or HTTP errors in the native capture.
+- Remaining artistic gap: shell petals still look somewhat geometric and lighter/flatter than the supplied reference. The 12-stage image is a target, not an identical game render. Mac/phone hardware FPS and audio perception have not been verified for this release. Next work should compare actual in-game frames against the player's Butter reference and refine the curved wax shell/cream boundary without losing four-paw contact or the measured performance budget.
+
+## Historical status — 29 November 2026
 
 ## Published and verified
 

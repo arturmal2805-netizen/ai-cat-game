@@ -1,4 +1,8 @@
-# Current queue — 29 November2026
+# Current queue — 10 December 2026
+
+Butter V24.6 is published at main `6e8edb89972e454c3ecf026309d908be4d783aca`; exact CI/live receipts and limits are in CURRENT. The next Butter quality pass should use actual V24.6 native frames and the player's staged reference to make the shell plates more rounded, uneven and wax-like, and make the cream center read clearly under Chichi's weight. Preserve real four-paw contacts, twelve distinct loaded stages, fracture-linked ASMR cues, release behavior, and FPS. Do not mark the artwork 1:1 until the player approves an actual game screenshot.
+
+## Historical queue — 29 November 2026
 
 Published interactive Warehouse V16–V22 baseline: main2828973a15de1c17dbcfb4376a822038a51b345b, source462b33b; actualPagesbytes andnormalmainActions test/deploy/pages verified. Exactreceipts/limitations inCURRENT. Publicationstep iscomplete.
 
