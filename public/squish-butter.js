@@ -111,9 +111,9 @@ export function createButterShell({ root, solver, body, attach }) {
     patches = Array.from({ length: BUTTER_SECTORS }, (_, id) => {
       const angle = (id + 0.5) * SECTOR_ANGLE +
         0.035 * Math.sin(id * 2.73);
-      const inner = 0.87 + 0.045 * Math.sin(id * 3.11);
-      const outer = 1.39 + 0.045 * Math.sin(id * 1.87 + 0.5);
-      const width = 0.135 + 0.027 * Math.sin(id * 2.19 + 0.4);
+      const inner = 0.84 + 0.045 * Math.sin(id * 3.11);
+      const outer = 1.68 + 0.045 * Math.sin(id * 1.87 + 0.5);
+      const width = 0.182 + 0.021 * Math.sin(id * 2.19 + 0.4);
       return { angle, inner, outer, width };
     }),
     patchVectors = patches.map(p => new T.Vector4(p.angle, p.inner,
@@ -127,9 +127,9 @@ export function createButterShell({ root, solver, body, attach }) {
       pos.array[i * 3 + k] += normal.array[i * 3 + k] * 0.08;
   const chart = retainCrackChart();
   const material = new T.MeshPhysicalMaterial({
-    color: 0xf4c172,
-    roughness: 0.31,
-    clearcoat: 0.34,
+    color: 0xf3b65e,
+    roughness: 0.28,
+    clearcoat: 0.42,
     clearcoatRoughness: 0.25,
     emissive: 0xe5a84d,
     emissiveIntensity: 0.04,
@@ -164,14 +164,14 @@ export function createButterShell({ root, solver, body, attach }) {
    if(side< -3.14159265)side+=6.2831853;
    float q=2.*t-1.;q*=q;q*=q;
    float halfWidth=.025+p.w*sqrt(max(0.,1.-q));
-   float progress=clamp((uButterStress[n]-.055)*3.0,0.,1.);
-   float seam=1.-smoothstep(.007,.022,abs(abs(side)-halfWidth));
-   float grown=1.-smoothstep(progress-.05,progress+.04,t);
-   if(vButterRest.y>1.8&&t>0.&&t<1.)
-     edgeInk=max(edgeInk,seam*grown*smoothstep(.045,.13,uButterStress[n]));
+   float progress=clamp((uButterStress[n]-.035)*5.0,0.,1.15);
+   float seam=1.-smoothstep(.012,.055,abs(abs(side)-halfWidth));
+   float grown=1.-smoothstep(progress-.06,progress+.08,t);
+   if(vButterRest.y>1.72&&t>-.08&&t<1.12)
+     edgeInk=max(edgeInk,seam*grown*smoothstep(.04,.12,uButterStress[n]));
    if(uButterOpen[n]>.5&&vButterRest.y>1.8&&t>0.&&t<1.&&abs(side)<halfWidth)discard;
  }
- vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.025,.25,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.37,.16,.045),max(crack*.5,edgeInk*.84));
+ vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;float crack=cell.x*smoothstep(.025,.25,vButterDamage);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.095,.018),max(crack*.72,edgeInk*.95));
  `,
     );
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -187,7 +187,7 @@ export function createButterShell({ root, solver, body, attach }) {
     );
   };
   material.customProgramCacheKey = () =>
-    "warehouse-strain-butter-shell-v245-visible-cracks";
+    "warehouse-strain-butter-shell-v246-visible-shoulder-tears";
   const shell = attach(
     g,
     material,
@@ -197,7 +197,7 @@ export function createButterShell({ root, solver, body, attach }) {
   // like soft buttercream, fading into a warm base under the unbroken rind.
   // Vertex colour follows the original body vertices through every solver step.
   const coreTint = new Float32Array(rest.length),
-    cream = new T.Color(0xffda93), base = new T.Color(0xe8af65),
+    cream = new T.Color(0xf2ae53), base = new T.Color(0xd99445),
     tint = new T.Color();
   for (let i = 0; i < pos.count; i++) {
     const k = i * 3, radius = Math.hypot(rest[k], rest[k + 2]);
@@ -206,23 +206,24 @@ export function createButterShell({ root, solver, body, attach }) {
     coreTint[k] = tint.r; coreTint[k + 1] = tint.g; coreTint[k + 2] = tint.b;
   }
   body.geometry.setAttribute("color", new T.BufferAttribute(coreTint, 3));
-  body.material.color.setHex(0xffffff);
+  body.material.color.setHex(0xe0ac58);
   body.material.vertexColors = true;
   body.material.emissive.setHex(0xb77d3b);
-  body.material.emissiveIntensity = 0.055;
-  body.material.roughness = 0.28;
-  body.material.clearcoat = 0.68;
-  body.material.clearcoatRoughness = 0.2;
+  body.material.emissiveIntensity = 0.025;
+  body.material.roughness = 0.42;
+  body.material.clearcoat = 0.36;
+  body.material.clearcoatRoughness = 0.28;
+  body.material.envMapIntensity = 0.5;
   // Stable fracture cells cut real rendered rind triangles. The displaced
   // plate is a smooth, thick surface fitted to the same deforming core.
   const pieceMaterial = new T.MeshPhysicalMaterial({
-    color: 0xf4c577, roughness: 0.4, clearcoat: 0.17,
-    emissive: 0xf7bf70, emissiveIntensity: 0.31,
+    color: 0xf4bd65, roughness: 0.33, clearcoat: 0.3,
+    emissive: 0xf1af59, emissiveIntensity: 0.2,
     side: T.DoubleSide,
   });
   const brokenEdgeMaterial = new T.MeshPhysicalMaterial({
-    color: 0xb07639, roughness: 0.59, clearcoat: 0.1,
-    emissive: 0x5b2e10, emissiveIntensity: 0.06,
+    color: 0xf2bd68, roughness: 0.46, clearcoat: 0.2,
+    emissive: 0xd99245, emissiveIntensity: 0.19,
     side: T.DoubleSide,
   });
   const cells = Array.from({ length: BUTTER_SECTORS }, (_, id) => {
@@ -236,6 +237,7 @@ export function createButterShell({ root, solver, body, attach }) {
       maxLift: 0,
     };
   });
+  const coreCapTriangles = [];
   for (let tri = 0; tri < cutTriangles.length; tri++) {
     const offset = tri * 3;
     const a = intactIndex[offset] * 3, b = intactIndex[offset + 1] * 3,
@@ -247,6 +249,10 @@ export function createButterShell({ root, solver, body, attach }) {
     // continuous and the source triangles are removed only where a patch lifts.
     if (y < 1.8) continue;
     const radius = Math.hypot(x, z);
+    if (radius < 0.8) {
+      coreCapTriangles.push({ tri, radius });
+      continue;
+    }
     const angle = (Math.atan2(z, x) + Math.PI * 2) % (Math.PI * 2);
     const sector = Math.floor(angle / SECTOR_ANGLE);
     const cell = cells[sector];
@@ -263,13 +269,14 @@ export function createButterShell({ root, solver, body, attach }) {
     cell.neighbors = cells.filter(other => other !== cell &&
       Math.hypot(cell.x - other.x, cell.z - other.z) < 1.12).map(other => other.id);
   let last = -1, cracked = 0, detached = 0, removedTriangles = 0,
-    brokenLinks = 0, fractureCooldown = 0, releaseAge = 0;
+    brokenLinks = 0, fractureCooldown = 0, releaseAge = 0,
+    centerSink = 0, coreCapRemoved = 0;
   const livePosition = g.attributes.position.array;
   const liveNormal = g.attributes.normal.array;
   const bodyPosition = body.geometry.attributes.position.array;
   const bodyNormal = body.geometry.attributes.normal.array;
   function smoothPlate(cell) {
-    const rows = 8, columns = 8, width = columns + 1,
+    const rows = 12, columns = 10, width = columns + 1,
       count = (rows + 1) * width,
       restPoints = new Float32Array(count * 3),
       restNormals = new Float32Array(count * 3),
@@ -395,7 +402,34 @@ export function createButterShell({ root, solver, body, attach }) {
       // its clone at the rest pose hid the actual compression beneath a rigid
       // cream cap, which also made separated pieces appear to grow upward.
       for (let i = 0; i < livePosition.length; i += 3) {
-        let open = 0;
+        let open = 0, furrow = 0;
+        const rx = rest[i], rz = rest[i + 2], ry = rest[i + 1];
+        if (ry > 1.72) {
+          const radius = Math.hypot(rx, rz);
+          if (radius > 0.75 && radius < 1.82) {
+            let angle = Math.atan2(rz, rx);
+            if (angle < 0) angle += Math.PI * 2;
+            for (const cell of cells) {
+              if (cell.broken || cell.strain < 0.045) continue;
+              let side = angle - cell.angle;
+              if (side > Math.PI) side -= Math.PI * 2;
+              if (side < -Math.PI) side += Math.PI * 2;
+              if (Math.abs(side) > cell.width + 0.15) continue;
+              const t = (radius - cell.inner) / (cell.outer - cell.inner);
+              if (t < -0.08 || t > 1.1) continue;
+              const progress = T.MathUtils.clamp((cell.strain - 0.035) * 5, 0, 1.15);
+              if (t > progress + 0.05) continue;
+              const bend = edgeBend(cell.id, t);
+              side -= bend;
+              const q = (2 * t - 1) ** 4;
+              const halfWidth = 0.025 + cell.width * Math.sqrt(Math.max(0, 1 - q));
+              const gap = Math.abs(Math.abs(side) - halfWidth);
+              const line = Math.max(0, 1 - gap / 0.085);
+              furrow = Math.max(furrow,
+                0.065 * Math.min(1, (cell.strain - 0.045) * 7) * line * line);
+            }
+          }
+        }
         for (const cell of cells) {
           if (!cell.broken) continue;
           const distance = Math.hypot(bodyPosition[i] - cell.x,
@@ -403,10 +437,11 @@ export function createButterShell({ root, solver, body, attach }) {
           // A broken plate lifts the adjoining rind away from the creamy
           // core. This is actual displaced geometry; the core remains the
           // collision surface that supports all four paws.
-          open = Math.max(open, (1 - T.MathUtils.smoothstep(distance, 0.22, 0.65)) * 0.07);
+          open = Math.max(open, (1 - T.MathUtils.smoothstep(distance, 0.22, 0.69)) * 0.105);
         }
         for (let k = 0; k < 3; k++) {
-          livePosition[i + k] = bodyPosition[i + k] + bodyNormal[i + k] * (0.08 + open);
+          livePosition[i + k] = bodyPosition[i + k] +
+            bodyNormal[i + k] * (0.08 + open - furrow);
           liveNormal[i + k] = bodyNormal[i + k];
         }
       }
@@ -414,10 +449,15 @@ export function createButterShell({ root, solver, body, attach }) {
       g.attributes.normal.needsUpdate = true;
       g.computeBoundingSphere();
       let crownDamage = 0;
+      centerSink = 0;
       for (let i = 0; i < pos.count; i++) {
         const d = cageScalar(solver, solver.damage,
           rest[i * 3], rest[i * 3 + 1], rest[i * 3 + 2]);
         damage[i] = d;
+        if (rest[i * 3 + 1] > 1.8 &&
+            Math.hypot(rest[i * 3], rest[i * 3 + 2]) < 0.72)
+          centerSink = Math.max(centerSink,
+            rest[i * 3 + 1] - bodyPosition[i * 3 + 1]);
         if (rest[i * 3 + 1] > 1.8)
           crownDamage = Math.max(crownDamage, d);
         if (d > 0.2) cracked++;
@@ -450,7 +490,7 @@ export function createButterShell({ root, solver, body, attach }) {
             Math.hypot(contact.point[0] - cell.x, contact.point[2] - cell.z) < 1.45))
             continue;
           const weakened = cell.neighbors.some(id => cells[id].broken);
-          const threshold = (weakened ? 0.125 : 0.14) +
+          const threshold = (weakened ? 0.175 : 0.19) +
             (cell.id % 4) * 0.014;
           if (cell.strain - threshold > excess) {
             candidate = cell; excess = cell.strain - threshold;
@@ -462,6 +502,25 @@ export function createButterShell({ root, solver, body, attach }) {
           // measured strain *and* a short propagation interval; the entire
           // crown no longer explodes in the first eligible solver frame.
           fractureCooldown = 0.34;
+        }
+        // The shell's intact centre used to remain a bright rigid-looking
+        // disk above the creamy collision core. As measured compression
+        // deepens, remove its source triangles from the middle outward.
+        // The same deforming core stays beneath all four physical paws.
+        if (detached >= 2) {
+          const radius = T.MathUtils.clamp((centerSink - 0.72) * 1.15, 0, 0.8);
+          let cut = false;
+          for (const cap of coreCapTriangles) {
+            if (cap.radius > radius || cutTriangles[cap.tri]) continue;
+            const offset = cap.tri * 3, id = intactIndex[offset];
+            g.index.array[offset] = g.index.array[offset + 1] =
+              g.index.array[offset + 2] = id;
+            cutTriangles[cap.tri] = 1;
+            removedTriangles++;
+            coreCapRemoved++;
+            cut = true;
+          }
+          if (cut) g.index.needsUpdate = true;
         }
       }
     }
@@ -504,9 +563,9 @@ export function createButterShell({ root, solver, body, attach }) {
           side = Math.abs(column / cell.plate.columns * 2 - 1),
           // Open the outer lip up and away while the inner edge follows the
           // depressed core. This creates a bowl, not flat wedges on a sphere.
-          spread = settle * (0.015 + 0.09 * t),
-          curl = settle * (-0.012 * (1 - t) ** 2 + 0.11 * t * t +
-            0.025 * (1 - side * side) * Math.sin(Math.PI * t)),
+          spread = settle * (0.015 + 0.14 * t),
+          curl = settle * (-0.016 * (1 - t) ** 2 + 0.19 * t * t +
+            0.032 * (1 - side * side) * Math.sin(Math.PI * t)),
           belly = (1 - side * side) * Math.sin(Math.PI * t),
           thickness = 0.055 + 0.012 * t + 0.025 * belly,
           skin = 0.075 + 0.015 * t + 0.02 * belly;
@@ -555,20 +614,23 @@ export function createButterShell({ root, solver, body, attach }) {
       cutTriangles.fill(0);
       opening.fill(0);
       stress.fill(0);
-      last = -1; cracked = detached = removedTriangles = brokenLinks = 0;
-      fractureCooldown = releaseAge = 0;
+      last = -1; cracked = detached = removedTriangles = brokenLinks =
+        coreCapRemoved = 0;
+      fractureCooldown = releaseAge = centerSink = 0;
     },
     get diagnostics() {
       const maxSurfaceDamage = Math.max(...damage);
       // Reporting only: fracture remains driven by contact and cage damage.
       const stage = !solver.contacts.size
-        ? (detached ? (releaseAge < 1.1 ? 11 : 12) : 1)
-        : detached >= 10 ? 10 : detached >= 8 ? 9 :
+        ? (detached ? (releaseAge < 1.1 ? 13 : 14) : 1)
+        : detached >= 12 ? (centerSink >= 1.4 ? 12 : 11) :
+          detached >= 11 ? 11 : detached >= 10 ? 10 : detached >= 8 ? 9 :
           detached >= 6 ? 8 : detached >= 4 ? 7 :
             detached >= 2 ? 6 : detached ? 5 :
               maxSurfaceDamage >= 0.15 ? 4 :
                 maxSurfaceDamage >= 0.04 ? 3 : 2;
       return { stage, crackedVertices: cracked, maxSurfaceDamage,
+        centerSink, coreCapRemoved,
         detached, removedTriangles, brokenLinks,
         fractureCells: cells.length,
         patchTriangleCounts: cells.map(cell => cell.triangles.length),
