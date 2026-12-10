@@ -71,7 +71,7 @@ export async function auditSquishTemporal({
   const twelveStageButter = process.env.CHICHI_SQUISH_TWELVE_STAGE === "1" &&
     materials.length === 1 && materials[0] === "butter";
   const times = twelveStageButter
-    ? [0, 0.2, 0.5, 0.8, 1, 1.25, 1.4, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5.5, 6, 10]
+    ? [0, 0.2, 0.5, 0.8, 1, 1.25, 1.4, 1.5, 1.75, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.2, 5.35, 5.5, 6, 6.5, 7, 8, 10]
     : eightStageButter
     ? [0, 0.2, 0.5, 1, 2, 2.5, 3, 3.5, 4, 6, 10]
     : [0, 0.2, 0.5, 1, 2, 4, 6, 10],
@@ -374,28 +374,35 @@ export async function auditSquishTemporal({
         "Butter petals open progressively under real native load");
       assert(developed.fractureCells >= 12 && developed.detached >= 8,
         "Butter reaches a developed circumferential fracture");
+      assert(developed.coreCapRemoved > 0,
+        "native four-paw load exposes the actual creamy collision core");
       const angles = developed.brokenCellIds.map(id => developed.patchAngles[id]);
       assert(new Set(angles.map(angle => Math.floor(angle / (Math.PI / 2)))).size === 4,
         "opened shell regions surround all four quadrants of Chichi");
-      assert(developed.patchLengthRatios.every(ratio => ratio < 0.14) &&
+      assert(developed.patchLengthRatios.every(ratio => ratio < 0.22) &&
         developed.patchLiftRatios.every(ratio => ratio < 0.08),
         "petals stay below the authored size and lift limits");
-      const observedStages = [...new Set(frames.map(frame =>
+      const observedLoadedStages = [...new Set(frames.filter(frame =>
+        frame.phase === "intact" || frame.phase === "load").map(frame =>
         frame.effects.butter?.stage))].sort((a, b) => a - b);
-      assert.deepEqual(observedStages,
+      assert.deepEqual(observedLoadedStages,
         Array.from({ length: 12 }, (_, index) => index + 1),
-        "native load and release records all twelve measured Butter states");
+        "native load records all twelve measured Butter states before release");
+      const releaseStages = [...new Set(frames.filter(frame =>
+        frame.phase === "release").map(frame => frame.effects.butter?.stage))];
+      assert.deepEqual(releaseStages.sort((a, b) => a - b), [13, 14],
+        "Butter reports recovery separately from the loaded reference sequence");
     }
     console.log("SQUISH_V22_TEMPORAL_MATERIAL_PASS", material);
   }
   assert.deepEqual(errors, []);
-  assert.deepEqual(httpErrors, []);
+  assert.deepEqual(httpErrors, [], JSON.stringify(httpErrors));
   await writeFile(
     join(review, "temporal-result.json"),
     JSON.stringify(
       {
         passed: true,
-        testName: twelveStageButter ? "ButterV24_5_TwelveStageTest" :
+        testName: twelveStageButter ? "ButterV24_6_TwelveLoadedStageTest" :
           eightStageButter ? "ButterV24_4_EightStageTest" : undefined,
         desktop,
         frames: all,

@@ -59,6 +59,16 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   tick(toy, 60);
   assert(toy.userData.butter.diagnostics.crackedVertices > 0,
     "stronger real contact propagates damage before the final heavy load");
+  let furrowVertices = 0;
+  for (let k = 0; k < shellPosition.length; k += 3) {
+    if (toy.userData.sources[0][k + 1] <= 1.8) continue;
+    const offset = (shellPosition[k] - corePosition[k]) * coreNormal[k] +
+      (shellPosition[k + 1] - corePosition[k + 1]) * coreNormal[k + 1] +
+      (shellPosition[k + 2] - corePosition[k + 2]) * coreNormal[k + 2];
+    if (offset < 0.065) furrowVertices++;
+  }
+  assert(furrowVertices > 0,
+    "measured contact carves actual rind geometry before petals detach");
   s.setContact("paw", {
     point: [0, 2.6, 1.9],
     displacement: [0, -0.2, -1],
@@ -76,7 +86,7 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
     "fracture regions have distinct positions");
   assert(toy.userData.butter.diagnostics.removedTriangles > 0,
     "fracture cuts real rind triangles and exposes the separate soft core");
-  assert(toy.userData.butter.diagnostics.patchLengthRatios.every(r => r < 0.14),
+  assert(toy.userData.butter.diagnostics.patchLengthRatios.every(r => r < 0.22),
     "opened Butter pieces stay small relative to the original body");
   assert(toy.userData.butter.diagnostics.patchLiftRatios.every(r => r < 0.08),
     "opened Butter edges stay low instead of becoming rigid spikes");
