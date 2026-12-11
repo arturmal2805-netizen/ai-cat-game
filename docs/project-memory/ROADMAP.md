@@ -1,5 +1,14 @@
 # Current queue — 10 December 2026
 
+11 December WIP: paw-local shader seams are implemented and native verified
+on `codex/butter-v247-wax-shell`, with frames in
+`docs/qa/2026-12-11/butter-paw-local-seams/`. Keep that locality gate. The
+next Butter pass needs a new curved, continuous wax-shell topology and a
+softer-looking cream bowl, verified at early/middle/late native stages.
+The broad slab and source-triangle alternatives were visually rejected.
+Preserve four-paw support and fracture-linked sound. Do not publish the
+visual WIP as a reference-complete upgrade.
+
 Butter V24.7 is WIP on `codex/butter-v247-wax-shell`. The limited contact
 fractures and narrow actual shell cuts pass physics and native QA, but the
 close view still does not match the player's staged reference. Rework the

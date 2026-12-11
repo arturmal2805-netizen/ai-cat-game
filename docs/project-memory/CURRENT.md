@@ -1,5 +1,22 @@
 # Current — Butter V24.6 published, 10 December 2026
 
+## Paw-local Butter seams, 11 December 2026 — WIP
+
+The isolated `codex/butter-v247-wax-shell` work branch now gates the rind
+furrows and crack shader to regions selected by actual planted paws. The
+previous candidate detached patches locally but still painted shader seams
+across all 14 potential crown sectors from global cage strain. In the new
+native 10-second frame, exactly the 8 opened patches have visible seams;
+the other 6 remain clean. Four native paw contacts remain supported, 175 rind
+triangles are cut, Node 22 focused tests pass 19/19, production build and
+native Chromium temporal load/release pass. Evidence and actual frames are
+at `docs/qa/2026-12-11/butter-paw-local-seams/` on the work branch.
+
+The pieces still look too thin and the bowl too harsh compared with the
+player's reference. Wider slab and source-mesh-fragment trials made tiles
+or sharp shards, so they were rejected. **No production merge or release**;
+published V24.6 remains at `6e8edb89972e454c3ecf026309d908be4d783aca`.
+
 ## Active Butter V24.7 work, not published
 
 On isolated branch `codex/butter-v247-wax-shell` based on published main
