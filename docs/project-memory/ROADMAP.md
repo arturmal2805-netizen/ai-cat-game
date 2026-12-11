@@ -1,5 +1,12 @@
 # Current queue — 10 December 2026
 
+Butter V24.7 is WIP on `codex/butter-v247-wax-shell`. The limited contact
+fractures and narrow actual shell cuts pass physics and native QA, but the
+close view still does not match the player's staged reference. Rework the
+visible wax shell and central bowl geometry before any production merge.
+Keep the four real paw supports and local fracture behavior. The review
+frames and measurements are in the work branch QA folder.
+
 Butter V24.6 is published at main `6e8edb89972e454c3ecf026309d908be4d783aca`; exact CI/live receipts and limits are in CURRENT. The next Butter quality pass should use actual V24.6 native frames and the player's staged reference to make the shell plates more rounded, uneven and wax-like, and make the cream center read clearly under Chichi's weight. Preserve real four-paw contacts, twelve distinct loaded stages, fracture-linked ASMR cues, release behavior, and FPS. Do not mark the artwork 1:1 until the player approves an actual game screenshot.
 
 ## Historical queue — 29 November 2026

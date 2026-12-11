@@ -1,5 +1,21 @@
 # Current — Butter V24.6 published, 10 December 2026
 
+## Active Butter V24.7 work, not published
+
+On isolated branch `codex/butter-v247-wax-shell` based on published main
+`6e8edb89972e454c3ecf026309d908be4d783aca`, Butter shell fracture is
+limited to two nearby patches per planted paw. The released wax vertices now
+follow the rendered body mesh, and small actual shell cuts expose the core.
+Node 22 targeted tests (19/19) and native Chromium four-paw load/release pass.
+At 10 seconds the native bench records eight open patches 0.38–0.52 m from
+planted paws, 175 removed source triangles and zero paw support error.
+
+**Visual review still fails the player's reference:** the wax pieces read as
+thin scratched parts and the central bowl is too harsh. Do not publish or
+claim player approval. Evidence and reproducible build hash are on the work
+branch at `docs/qa/2026-12-10/butter-v247-wax-shell/`. The prior V24.6
+production remains unchanged.
+
 ## Latest release
 
 - Butter V24.6 is **published and verified**, not yet visually approved by the player. Source commit `c7e50971b6408df6d6548c5256b9e2e4bd4d0184`; [PR 36](https://github.com/arturmal2805-netizen/ai-cat-game/pull/36) merged to main `6e8edb89972e454c3ecf026309d908be4d783aca`. Remote main SHA verified.
