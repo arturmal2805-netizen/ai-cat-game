@@ -70,7 +70,9 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   assert(furrowVertices > 0,
     "measured contact carves actual rind geometry before petals detach");
   s.setContact("paw", {
-    point: [0, 2.6, 1.9],
+    // The outer rim is outside the cat's pawprint. Fragments should release
+    // only when the contact moves onto the loaded central crown.
+    point: [0, 2.6, 0.6],
     displacement: [0, -0.2, -1],
     radius: 0.95,
     force: 160,

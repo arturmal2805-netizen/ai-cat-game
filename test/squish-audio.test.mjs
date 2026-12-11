@@ -235,6 +235,23 @@ test("Butter core and release sounds follow measured creep without inventing a f
   assert.equal(sample.sample(0.5, [m]).kind, "butter-release");
 });
 
+test("consecutive physical Butter shell releases each keep an audible snap", () => {
+  const sample = createSquishAudioEventSampler(),
+    m = measure("butter");
+  m.contacts = [{ id: "paw", accumulatedCreep: 0 }];
+  m.solver.contacts = 1;
+  m.butter = { maxSurfaceDamage: 0.3, crackedVertices: 10,
+    detached: 0, activeFragments: 0 };
+  assert.equal(sample.sample(0.1, [m]), null);
+  m.butter.detached = 1;
+  assert.equal(sample.sample(0.1, [m])?.kind, "butter-fracture");
+  m.butter.detached = 2;
+  assert.equal(sample.sample(0.34, [m])?.kind, "butter-fracture",
+    "the next measured release must not be discarded by the generic cue cooldown");
+  assert.equal(sample.sample(0.34, [m]), null,
+    "neither release may replay without a new broken connection");
+});
+
 test("Slime release tracks actual contact IDs and Crunchy uses actual filler collisions", () => {
   const sample = createSquishAudioEventSampler(),
     m = measure("slime-gooey");

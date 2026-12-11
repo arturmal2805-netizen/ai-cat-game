@@ -1,0 +1,8 @@
+{
+  "sha256": "8575ab7e3d9ee2eee731fe93bb65612009cda85bc029c7dbf9b99deeab55684f",
+  "baseline": null,
+  "node": "v22.24.0",
+  "head": "6e8edb89972e454c3ecf026309d908be4d783aca",
+  "dirty": " M public/index.html\n M public/squish-audio.js\n M public/squish-butter.js\n M public/squish-test-scene.js\n M public/warehouse-world.js\n M scripts/audit-squish-temporal.mjs\n M test/squish-advanced.test.mjs\n M test/squish-audio.test.mjs\n?? docs/qa/2026-12-10/butter-v247-wax-shell/\n?? node_modules\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

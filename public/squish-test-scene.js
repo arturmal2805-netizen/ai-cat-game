@@ -27,6 +27,7 @@ export function createSquishTestScene({
   environment,
   onCamera,
   onAudioCue = () => false,
+  getAudioDiagnostics = () => null,
 }) {
   const root = new T.Group();
   root.name = "V19 developer test bench · temporary";
@@ -194,16 +195,23 @@ export function createSquishTestScene({
       const coreCollider = native.length > 0 && native.every(p =>
         toy.userData.surfaceInfo(p.point[0], p.point[2])?.collider ===
         toy.userData.meshes[0].uuid);
+      const fracture = toy.userData.butter?.diagnostics,
+        audio = getAudioDiagnostics();
       inspectorMetrics = { nativePaws: native.length, nativeLoad,
         solverLoad: solverState.staticLoad,
         solverDisplacement: solverState.maxDeformation,
-        renderDisplacement, pawError,
-        coreCollider, fracture: toy.userData.butter?.diagnostics };
+        renderDisplacement, pawError, coreCollider, fracture,
+        plasticStrain: solverState.plasticStrain,
+        lastPhysicsMs: solverState.lastPhysicsMs,
+        audio };
       inspectorStatus.textContent = `Butter physics · лапи ${native.length} · ${nativeLoad.toFixed(1)} Н ` +
-        `· етап ${inspectorMetrics.fracture?.stage ?? 1}/8 ` +
-        `· solver ${inspectorMetrics.solverDisplacement.toFixed(2)} м ` +
-        `· mesh ${renderDisplacement.toFixed(2)} м ` +
-        `· похибка лап ${pawError.toFixed(3)} м · оболонка ${inspectorMetrics.fracture?.detached ?? 0}`;
+        `· етап ${fracture?.stage ?? 1}/12 ` +
+        `· прогин ${fracture?.centerSink.toFixed(2) ?? "0"} м ` +
+        `· пластика ${solverState.plasticStrain.toFixed(2)} ` +
+        `· розломи ${fracture?.detached ?? 0}/${fracture?.angularCoverage ?? 0} секторів ` +
+        `· підйом ${fracture?.maxFragmentLift.toFixed(2) ?? "0"} м ` +
+        `· звук ${audio?.emitted ?? 0} · фізика ${solverState.lastPhysicsMs.toFixed(1)} мс ` +
+        `· похибка лап ${pawError.toFixed(3)} м`;
     }
   }
   const button = (text, action, key) => {

@@ -275,6 +275,7 @@ export function createWarehouseWorld({
               container,
               environment: m.userData.art.userData.environment,
               onAudioCue: (kind) => materialAudio.playCue(kind, 1),
+              getAudioDiagnostics: () => materialAudio.diagnostics,
               onCamera: (view) =>
                 onInteriorCamera({
                   ...view,

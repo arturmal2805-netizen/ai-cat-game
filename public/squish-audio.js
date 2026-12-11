@@ -365,6 +365,7 @@ export function createSquishAudioEventSampler({
       }
       if (time > state.wobbleUntil) state.wobblePending = false;
       const localCooldown =
+        kind === "butter-fracture" ? 0.12 :
         material === "foam" || material === "cloud"
           ? 1
           : material === "slime"
@@ -411,7 +412,9 @@ export function createSquishAudioEventSampler({
       best.wobbleUntil = time + 2.5;
     }
     if (bestKind === "jelly-wobble") best.wobblePending = false;
-    nextEvent = time + globalCooldown;
+    // Each actual Butter bond release is rarer than a frame and deserves its
+    // own audible snap. The fixed four-voice renderer still bounds overlap.
+    nextEvent = time + (bestKind === "butter-fracture" ? 0.12 : globalCooldown);
     return {
       serial: ++serial,
       time,
