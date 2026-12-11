@@ -1,0 +1,8 @@
+{
+  "sha256": "467ed18163f83b98d6476e0442512b2b7fae5d131c9f33b03d21f2ac8ed02103",
+  "baseline": null,
+  "node": "v22.24.0",
+  "head": "85e11b214be5a64660bd642be123e6bc4220f39e",
+  "dirty": " M public/squish-butter.js\n M test/squish-advanced.test.mjs\n?? node_modules\n",
+  "sourceOverlay": "source-HEAD.patch"
+}

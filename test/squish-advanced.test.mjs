@@ -79,6 +79,8 @@ test("actual butter rind accumulates local cracks and sheds bounded physical fra
   });
   tick(toy, 180);
   assert(toy.userData.butter.diagnostics.detached > 0);
+  assert(toy.userData.butter.diagnostics.visiblyCrackedCellIds.length <= 2,
+    "one planted paw cannot paint fracture seams around the whole crown");
   assert.equal(toy.userData.butter.diagnostics.fractureCells, 14,
     "Butter has small fracture regions around the whole contact crown");
   assert(toy.userData.butter.diagnostics.patchTriangleCounts.every(n => n > 0),

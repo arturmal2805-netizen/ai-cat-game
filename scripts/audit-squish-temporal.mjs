@@ -375,6 +375,10 @@ export async function auditSquishTemporal({
       assert(developed.fractureCells >= 12 && developed.detached >= 4 &&
         developed.detached <= 8,
         "Butter fractures only the shell patches nearest planted paws");
+      assert(developed.visiblyCrackedCellIds.length <= 8 &&
+        developed.brokenCellIds.every(id =>
+          developed.visiblyCrackedCellIds.includes(id)),
+        "four planted paws cannot paint seams across the whole Butter crown");
       assert(developed.openedPatchContactDistances.every(distance =>
         distance < 0.91),
       "every opened Butter patch remains near a real planted paw");

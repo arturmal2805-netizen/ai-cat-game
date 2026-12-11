@@ -164,7 +164,7 @@ export function createButterShell({ root, solver, body, attach }) {
       `#include <color_fragment>
  float angle=atan(vButterRest.z,vButterRest.x);if(angle<0.)angle+=6.2831853;
  float radius=length(vButterRest.xz);
- float edgeInk=0.;
+ float edgeInk=0.;float localCrackMask=0.;
  for(int n=0;n<14;n++){
    if(uButterStress[n]<.045&&uButterOpen[n]<.5)continue;
    vec4 p=uButterPatch[n];
@@ -177,6 +177,8 @@ export function createButterShell({ root, solver, body, attach }) {
    float crown=sin(3.14159265*clamp(t,0.,1.));
    float halfWidth=p.w*(.68+.28*crown)*
      (.91+.09*sin(5.4*t+float(n)*2.1));
+   if(vButterRest.y>1.72&&t>-.08&&t<1.12&&abs(side)<halfWidth*1.25)
+     localCrackMask=max(localCrackMask,smoothstep(.045,.12,uButterStress[n]));
    float progress=clamp((uButterStress[n]-.035)*5.0,0.,1.15);
    float seam=1.-smoothstep(.012,.055,abs(abs(side)-halfWidth));
    float grown=1.-smoothstep(progress-.06,progress+.08,t);
@@ -187,7 +189,7 @@ export function createButterShell({ root, solver, body, attach }) {
  if(vButterRest.y>1.8&&radius<uButterCenterCut)discard;
  vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;
  float stressedCrown=smoothstep(.28,.48,radius)*(1.-smoothstep(1.08,1.45,radius));
- float crack=cell.x*smoothstep(.025,.25,vButterDamage)*stressedCrown;
+ float crack=cell.x*smoothstep(.025,.25,vButterDamage)*stressedCrown*localCrackMask;
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.145,.045),max(crack*.16,edgeInk*.7));
  `,
     );
@@ -490,7 +492,8 @@ export function createButterShell({ root, solver, body, attach }) {
             let angle = Math.atan2(rz, rx);
             if (angle < 0) angle += Math.PI * 2;
             for (const cell of cells) {
-              if (cell.broken || cell.strain < 0.045) continue;
+              if (cell.broken || !pawPatches.has(cell.id) ||
+                  cell.strain < 0.045) continue;
               let side = angle - cell.angle;
               if (side > Math.PI) side -= Math.PI * 2;
               if (side < -Math.PI) side += Math.PI * 2;
@@ -558,7 +561,11 @@ export function createButterShell({ root, solver, body, attach }) {
         // fragment around the full circumference from one global strain.
         cell.strain = peak * 0.88 + (sum / count) * 0.12 +
           (nearLoad ? crownDamage * 0.18 * (1 - loadDistance / 0.58) : 0);
-        stress[cell.id] = Math.max(stress[cell.id], cell.strain);
+        // Global cage compression is not a crack. Only a patch chosen by a
+        // planted paw may acquire a visible seam; otherwise the old shader
+        // drew a ring of fractures far away from every footprint.
+        if (pawPatches.has(cell.id))
+          stress[cell.id] = Math.max(stress[cell.id], cell.strain);
       }
       // Damage is sampled from the physical cage. A failed or stationary
       // contact cannot create a detached patch on its own.
@@ -726,6 +733,8 @@ export function createButterShell({ root, solver, body, attach }) {
         fractureCells: cells.length,
         patchTriangleCounts: cells.map(cell => cell.triangles.length),
         patchStrain: cells.map(cell => cell.strain),
+        visiblyCrackedCellIds: cells.filter(cell => stress[cell.id] >= 0.045)
+          .map(cell => cell.id),
         patchAngles: cells.map(cell => cell.angle),
         openedPatchContactDistances: opened.map(cell => Math.min(Infinity,
           ...[...solver.contacts.values()]
