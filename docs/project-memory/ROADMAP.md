@@ -1,5 +1,15 @@
 # Current queue — 10 December 2026
 
+14 December WIP: sculpted Butter plates are native-verified on
+`codex/butter-v248-sculpted-petals` at `2830f46425566be52d935758e47ecd0f6e70a4d2`.
+The real frames and exact QA bundle are in
+`docs/qa/2026-12-14/butter-sculpted-petals/` on that branch. Continue the
+cohesive wax-to-cream transition and remove the pale uniform bowl. Recompare
+0/2/10-second load and post-release native frames against the player's
+reference in normal camera as well as close-up. Preserve local cracks,
+four-paw support, fracture-linked audio, twelve stages and frame budget;
+complete release gates only after the visual review passes.
+
 11 December WIP: paw-local shader seams are implemented and native verified
 on `codex/butter-v247-wax-shell`, with frames in
 `docs/qa/2026-12-11/butter-paw-local-seams/`. Keep that locality gate. The

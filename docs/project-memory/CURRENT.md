@@ -1,5 +1,24 @@
 # Current — Butter V24.6 published, 10 December 2026
 
+## Butter V24.8 sculpted paw-local plates, 14 December 2026 — checked WIP
+
+The isolated code branch `codex/butter-v248-sculpted-petals` is pushed at
+`2830f46425566be52d935758e47ecd0f6e70a4d2`. Curved wax plates are
+longer and smoother, use a coherent outer hinge, and open around the actual
+planted paws. The original solver still supports all four paws. Node 22
+focused tests passed 19/19; production build and native Chromium temporal
+load/release passed. At 10 seconds the native bench showed 8 of 14 local
+cells opened, 180 indexed rind triangles removed, 0.347 m peak plate lift,
+no WebGL errors and negligible support error on all four paws. Exact source
+overlay, compressed QA bundle, screenshots and measurements are in
+`docs/qa/2026-12-14/butter-sculpted-petals/` on the code branch.
+
+Visual progress is visible in the normal and close bench cameras, but the
+cream bowl remains too pale/uniform and the fracture still does not match
+the player's reference. **Do not merge, deploy, claim 1:1 or player approval.**
+Production `main` remains V24.6 at
+`6e8edb89972e454c3ecf026309d908be4d783aca`.
+
 ## Paw-local Butter seams, 11 December 2026 — WIP
 
 The isolated `codex/butter-v247-wax-shell` work branch now gates the rind
