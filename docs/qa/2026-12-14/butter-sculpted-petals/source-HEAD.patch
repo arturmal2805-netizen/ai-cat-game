@@ -1,0 +1,256 @@
+diff --git a/public/squish-butter.js b/public/squish-butter.js
+index a4af470c..5dfbd30e 100644
+--- a/public/squish-butter.js
++++ b/public/squish-butter.js
+@@ -121,8 +121,8 @@ export function createButterShell({ root, solver, body, attach }) {
+     patches = Array.from({ length: BUTTER_SECTORS }, (_, id) => {
+       const angle = (id + 0.5) * SECTOR_ANGLE +
+         0.075 * Math.sin(id * 2.73);
+-      const inner = 0.62 + 0.17 * (0.5 + 0.5 * Math.sin(id * 3.11));
+-      const outer = inner + 0.39 + 0.09 * Math.sin(id * 1.87 + 0.5);
++      const inner = 0.55 + 0.13 * (0.5 + 0.5 * Math.sin(id * 3.11));
++      const outer = inner + 0.59 + 0.08 * Math.sin(id * 1.87 + 0.5);
+       const width = 0.17 + 0.035 * Math.sin(id * 2.19 + 0.4);
+       return { id, angle, inner, outer, width };
+     }),
+@@ -184,7 +184,12 @@ export function createButterShell({ root, solver, body, attach }) {
+    float grown=1.-smoothstep(progress-.06,progress+.08,t);
+    if(vButterRest.y>1.72&&t>-.08&&t<1.12)
+      edgeInk=max(edgeInk,seam*grown*smoothstep(.04,.12,uButterStress[n]));
+-   if(uButterOpen[n]>.5&&vButterRest.y>1.8&&t>.22&&t<.78&&abs(side)<halfWidth*.32)discard;
++   // The fractured rind has a real open footprint.  The old hairline cut
++   // left almost the entire original surface in front of the wax plate.
++   // Keep a narrow outer hinge so the curved lip still reads as attached.
++   float petalWidth=halfWidth*(.30+.86*sin(3.14159265*pow(clamp(t,0.,1.),.83)));
++   if(uButterOpen[n]>.5&&vButterRest.y>1.8&&t>.09&&t<.87&&
++      abs(side)<min(halfWidth*.82,petalWidth*.78))discard;
+  }
+  if(vButterRest.y>1.8&&radius<uButterCenterCut)discard;
+  vec2 cell=texture2D(uButterCracks,vButterUV*vec2(2.1,1.5)).rg;
+@@ -216,7 +221,7 @@ export function createButterShell({ root, solver, body, attach }) {
+   // like soft buttercream, fading into a warm base under the unbroken rind.
+   // Vertex colour follows the original body vertices through every solver step.
+   const coreTint = new Float32Array(rest.length),
+-    cream = new T.Color(0xfcd29c), base = new T.Color(0xf4be78),
++    cream = new T.Color(0xf6bd70), base = new T.Color(0xedaa55),
+     tint = new T.Color();
+   for (let i = 0; i < pos.count; i++) {
+     const k = i * 3, radius = Math.hypot(rest[k], rest[k + 2]);
+@@ -225,24 +230,24 @@ export function createButterShell({ root, solver, body, attach }) {
+     coreTint[k] = tint.r; coreTint[k + 1] = tint.g; coreTint[k + 2] = tint.b;
+   }
+   body.geometry.setAttribute("color", new T.BufferAttribute(coreTint, 3));
+-  body.material.color.setHex(0xf9d4a2);
++  body.material.color.setHex(0xf5c77f);
+   body.material.vertexColors = true;
+-  body.material.emissive.setHex(0xf6c986);
+-  body.material.emissiveIntensity = 0.015;
+-  body.material.roughness = 0.34;
+-  body.material.clearcoat = 0.42;
++  body.material.emissive.setHex(0xe9aa57);
++  body.material.emissiveIntensity = 0.01;
++  body.material.roughness = 0.28;
++  body.material.clearcoat = 0.52;
+   body.material.clearcoatRoughness = 0.2;
+-  body.material.envMapIntensity = 0.5;
++  body.material.envMapIntensity = 0.38;
+   // Stable fracture cells cut real rendered rind triangles. The displaced
+   // plate is a smooth, thick surface fitted to the same deforming core.
+   const pieceMaterial = new T.MeshPhysicalMaterial({
+-    color: 0xffd187, roughness: 0.32, clearcoat: 0.4,
+-    emissive: 0xf5c27d, emissiveIntensity: 0.07,
++    color: 0xf6c16f, roughness: 0.28, clearcoat: 0.54,
++    emissive: 0xe9aa57, emissiveIntensity: 0.035,
+     side: T.DoubleSide,
+   });
+   const brokenEdgeMaterial = new T.MeshPhysicalMaterial({
+-    color: 0xf1c483, roughness: 0.43, clearcoat: 0.2,
+-    emissive: 0xe2a965, emissiveIntensity: 0.04,
++    color: 0xe9b367, roughness: 0.39, clearcoat: 0.25,
++    emissive: 0xdba052, emissiveIntensity: 0.025,
+     side: T.DoubleSide,
+   });
+   const cells = Array.from({ length: BUTTER_SECTORS }, (_, id) => {
+@@ -257,21 +262,10 @@ export function createButterShell({ root, solver, body, attach }) {
+     };
+   });
+   const coreCapTriangles = [];
+-  const upperFaces = [];
+   for (let tri = 0; tri < cutTriangles.length; tri++) {
+     const offset = tri * 3;
+     const a = intactIndex[offset] * 3, b = intactIndex[offset + 1] * 3,
+       c = intactIndex[offset + 2] * 3;
+-    if (Math.min(rest[a + 1], rest[b + 1], rest[c + 1]) > 1.65) {
+-      const ax = rest[a], az = rest[a + 2], bx = rest[b],
+-        bz = rest[b + 2], cx = rest[c], cz = rest[c + 2],
+-        denominator = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+-      if (Math.abs(denominator) > 1e-8)
+-        upperFaces.push({ a, b, c, ax, az, bx, bz, cx, cz,
+-          denominator,
+-          minX: Math.min(ax, bx, cx), maxX: Math.max(ax, bx, cx),
+-          minZ: Math.min(az, bz, cz), maxZ: Math.max(az, bz, cz) });
+-    }
+     const y = (rest[a + 1] + rest[b + 1] + rest[c + 1]) / 3;
+     const x = (rest[a] + rest[b] + rest[c]) / 3;
+     const z = (rest[a + 2] + rest[b + 2] + rest[c + 2]) / 3;
+@@ -300,7 +294,7 @@ export function createButterShell({ root, solver, body, attach }) {
+       // coarse indexed source triangle cannot leave a serrated moat.
+       if (Math.abs(delta) < halfWidth * 0.64 && t > 0.16 && t < 0.84)
+         cell.triangles.push(tri);
+-      if (Math.abs(delta) < halfWidth * 0.26 && t > 0.27 && t < 0.73)
++      if (Math.abs(delta) < halfWidth * 0.24 && t > 0.28 && t < 0.72)
+         cell.cutTriangles.push(tri);
+     }
+   }
+@@ -314,27 +308,32 @@ export function createButterShell({ root, solver, body, attach }) {
+   const liveNormal = g.attributes.normal.array;
+   const bodyPosition = body.geometry.attributes.position.array;
+   const bodyNormal = body.geometry.attributes.normal.array;
+-  function sourceSurfaceAnchor(x, z) {
+-    for (const face of upperFaces) {
+-      if (x < face.minX - 0.001 || x > face.maxX + 0.001 ||
+-          z < face.minZ - 0.001 || z > face.maxZ + 0.001) continue;
+-      const wa = ((face.bz - face.cz) * (x - face.cx) +
+-        (face.cx - face.bx) * (z - face.cz)) / face.denominator;
+-      const wb = ((face.cz - face.az) * (x - face.cx) +
+-        (face.ax - face.cx) * (z - face.cz)) / face.denominator;
+-      const wc = 1 - wa - wb;
+-      if (Math.min(wa, wb, wc) >= -0.002)
+-        return { a: face.a, b: face.b, c: face.c, wa, wb, wc };
+-    }
+-    // A patch corner can straddle the UV seam. The closest upper vertex is
+-    // still a stable rendered-surface anchor until the cat leaves the patch.
+-    let best = Infinity, vertex = 0;
+-    for (let i = 0; i < rest.length; i += 3) {
+-      if (rest[i + 1] < 1.65) continue;
+-      const d = (rest[i] - x) ** 2 + (rest[i + 2] - z) ** 2;
+-      if (d < best) { best = d; vertex = i; }
++  const upperVertexOffsets = [];
++  for (let i = 0; i < rest.length; i += 3)
++    if (rest[i + 1] > 1.65) upperVertexOffsets.push(i);
++  function smoothSurfaceAnchor(x, z) {
++    // The core's coarse contact triangles form kinks if a wax plate copies
++    // each triangle independently.  Fixed rest-space neighbours give a
++    // smooth, bounded sample of the same physical surface at every vertex.
++    const nearest = [];
++    for (const offset of upperVertexOffsets) {
++      const d2 = (rest[offset] - x) ** 2 + (rest[offset + 2] - z) ** 2;
++      if (nearest.length === 8 && d2 >= nearest[7].d2) continue;
++      let j = nearest.length;
++      if (j === 8) j--;
++      else nearest.push(null);
++      while (j > 0 && nearest[j - 1].d2 > d2) {
++        nearest[j] = nearest[j - 1]; j--;
++      }
++      nearest[j] = { offset, d2 };
+     }
+-    return { a: vertex, b: vertex, c: vertex, wa: 1, wb: 0, wc: 0 };
++    let sum = 0;
++    const weights = nearest.map(({ d2 }) => {
++      const weight = Math.exp(-d2 / 0.035); sum += weight;
++      return weight;
++    });
++    return { offsets: nearest.map(item => item.offset),
++      weights: weights.map(weight => weight / sum) };
+   }
+   function smoothPlate(cell) {
+     const rows = 12, columns = 10, width = columns + 1,
+@@ -350,11 +349,15 @@ export function createButterShell({ root, solver, body, attach }) {
+       const t = row / rows;
+       for (let column = 0; column <= columns; column++) {
+         const side = Math.abs(column / columns * 2 - 1),
+-          // Soft corners give the plate an irregular chipped-wax outline.
+-          radius = cell.inner - 0.025 +
+-            (cell.outer - cell.inner + 0.05) * t -
+-            0.035 * Math.pow(side, 6) * (0.55 + 0.45 * t),
+-          halfWidth = patchHalfWidth(cell, t) * 1.12,
++          // A bowed wax petal narrows at the root and the hinge, while its
++          // shoulders spread around the depression.  This is a curved piece
++          // of rind, not a rectangular tile placed over a painted crack.
++          radius = cell.inner - 0.06 +
++            (cell.outer - cell.inner + 0.12) * t -
++            0.042 * Math.pow(side, 4) * Math.sin(Math.PI * t),
++          halfWidth = patchHalfWidth(cell, t) *
++            (0.30 + 0.86 * Math.sin(Math.PI * Math.pow(t, 0.83))) *
++            (1 - 0.11 * side * Math.sin(cell.id * 1.93)),
+           theta = angle + edgeBend(cell.id, t) +
+             (column / columns - 0.5) * 2 * halfWidth,
+           x = radius * Math.cos(theta), z = radius * Math.sin(theta),
+@@ -396,7 +399,7 @@ export function createButterShell({ root, solver, body, attach }) {
+     }
+     const positions = new Float32Array((count * 2 + boundary.length) * 3);
+     const sourceAnchors = Array.from({ length: count }, (_, i) =>
+-      sourceSurfaceAnchor(restPoints[i * 3], restPoints[i * 3 + 2]));
++      smoothSurfaceAnchor(restPoints[i * 3], restPoints[i * 3 + 2]));
+     const geometry = new T.BufferGeometry();
+     geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
+     geometry.setIndex(indices);
+@@ -488,7 +491,7 @@ export function createButterShell({ root, solver, body, attach }) {
+         const rx = rest[i], rz = rest[i + 2], ry = rest[i + 1];
+         if (ry > 1.72) {
+           const radius = Math.hypot(rx, rz);
+-          if (radius > 0.35 && radius < 1.3) {
++          if (radius > 0.35 && radius < 1.45) {
+             let angle = Math.atan2(rz, rx);
+             if (angle < 0) angle += Math.PI * 2;
+             for (const cell of cells) {
+@@ -639,26 +642,48 @@ export function createButterShell({ root, solver, body, attach }) {
+       const platePositions = cell.mesh.geometry.attributes.position.array;
+       const point = [0, 0, 0];
+       const center = [cx, cy, cz];
++      let hingeDrop = 0;
++      for (let column = 0; column < cell.plate.width; column++) {
++        const outer = cell.plate.rows * cell.plate.width + column,
++          anchor = cell.plate.sourceAnchors[outer];
++        for (let j = 0; j < anchor.offsets.length; j++)
++          hingeDrop += (bodyPosition[anchor.offsets[j] + 1] -
++            rest[anchor.offsets[j] + 1]) * anchor.weights[j];
++      }
++      hingeDrop /= cell.plate.width;
+       cell.maxLift = 0;
+       for (let i = 0; i < cell.plate.count; i++) {
+         const k = i * 3;
+         const anchor = cell.plate.sourceAnchors[i];
+-        for (let axis = 0; axis < 3; axis++)
+-          point[axis] = bodyPosition[anchor.a + axis] * anchor.wa +
+-            bodyPosition[anchor.b + axis] * anchor.wb +
+-            bodyPosition[anchor.c + axis] * anchor.wc;
++        for (let axis = 0; axis < 3; axis++) {
++          point[axis] = 0;
++          for (let j = 0; j < anchor.offsets.length; j++)
++            point[axis] += bodyPosition[anchor.offsets[j] + axis] *
++              anchor.weights[j];
++        }
++        // A fractured wax plate is cohesive: it bends from its attached
++        // outer hinge instead of reproducing every sharp fold in the soft
++        // core beneath it.  Keep a small local response for contact motion.
++        const localDrop = point[1] - cell.plate.restPoints[k + 1];
+         const row = Math.floor(i / cell.plate.width),
+           column = i % cell.plate.width,
+           t = row / cell.plate.rows,
+           side = Math.abs(column / cell.plate.columns * 2 - 1),
+-          // Open the outer lip up and away while the inner edge follows the
+-          // depressed core. This creates a bowl, not flat wedges on a sphere.
+-          spread = settle * (0.01 + (0.09 + 0.025 * Math.sin(cell.id * 2.4)) * t),
+-          curl = settle * (-0.012 * (1 - t) ** 2 +
+-            (0.11 + 0.025 * Math.sin(cell.id * 1.77)) * t * t +
+-            0.033 * (1 - side * side) * Math.sin(Math.PI * t)),
++          attached = t * t;
++        point[0] = cell.plate.restPoints[k] +
++          (point[0] - cell.plate.restPoints[k]) * (0.25 + 0.75 * attached);
++        point[1] = cell.plate.restPoints[k + 1] +
++          (hingeDrop * 0.72 + localDrop * 0.28) * (1 - attached) +
++          localDrop * attached;
++        point[2] = cell.plate.restPoints[k + 2] +
++          (point[2] - cell.plate.restPoints[k + 2]) * (0.25 + 0.75 * attached);
++        // Open the wax above its soft core; the outer row meets the rind.
++        const spread = settle * (0.035 * (1 - t) +
++            0.15 * Math.sin(Math.PI * t)),
++          curl = settle * (0.035 * (1 - t) +
++            (0.2 + 0.05 * side * side) * Math.sin(Math.PI * t)),
+           belly = (1 - side * side) * Math.sin(Math.PI * t),
+-          thickness = 0.03 + 0.006 * t + 0.008 * belly,
++          thickness = 0.042 + 0.014 * t + 0.012 * belly,
+           skin = 0.076 + 0.011 * t + 0.015 * belly;
+         for (let axis = 0; axis < 3; axis++) {
+           const outward = axis === 0 ? cell.x / radial :

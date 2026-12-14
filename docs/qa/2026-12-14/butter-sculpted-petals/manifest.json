@@ -1,0 +1,42 @@
+{
+  "baseHead": "b21fe471b58da2c3dadbe830a569ff5f980846ef",
+  "branch": "codex/butter-v248-sculpted-petals",
+  "status": "WIP; native physics passed, visual reference not yet met",
+  "qa": {
+    "node": "v22.24.0",
+    "browser": "Chromium SwiftShader",
+    "scene": "private squishTest bench",
+    "loadSeconds": [
+      0,
+      0.2,
+      0.5,
+      1,
+      2,
+      4,
+      6,
+      10
+    ],
+    "cameras": [
+      "default",
+      "close at 0s, 2s and 10s"
+    ],
+    "command": "CHICHI_SQUISH_AUDIT=1 CHICHI_SQUISH_STAGE=bench CHICHI_SQUISH_TEMPORAL=1 CHICHI_SQUISH_MATERIALS=butter CHICHI_SQUISH_CAMERA_SET=close CHICHI_PROFILE_QUERY=squishTest=1 CHICHI_DESKTOP=1 node scripts/check-aquarium.cjs",
+    "result": "SQUISH_V22_TEMPORAL_MATERIAL_PASS butter; SQUISH_V22_TEMPORAL_NATIVE_PASS"
+  },
+  "files": {
+    "temporal-butter-load-2s.json": "edce240969c0022f2a69960327fc64a6a26ad5ed5a97787736f1ac4d3705d91b",
+    "temporal-butter-load-10s.png": "f4a6ce9af65d59d33bfc347292c155bd62894f7b74a7f75038f617196f7905d7",
+    "temporal-butter-release-2s-close.png": "dafb0e4ed8022bd8133fce1ee07242c9fead4d94212b75e7c609f3ed3de5b8a2",
+    "temporal-curves.json": "7121152ea76ed5145fad858ab83b5ac4036e301541b2ce1dd1dffa6e74ed7746",
+    "qa-build.json": "e7bbe188485028b8470cb52a563b0580c60a210c4a400b6bc6b7f4e330088038",
+    "temporal-butter-load-2s-close.png": "626dc5bda9866e1c695415c4a4539f31d8e30bd707cdd8b29caa8c9fbe1b51b4",
+    "temporal-butter-load-10s-close.png": "1627dec23d604bfe997494095963e148fc4f2cc1380a70e65d417632f630e639",
+    "source-HEAD.patch": "95f70310921ee4a9f9bd48cb0a3583d791dce87f505ea3fdee8b57bdecd3a107",
+    "temporal-butter-load-10s.json": "99357d57f27aab49d637c8f20f595ab06f8102f5e073eb6bf61913868139687d",
+    "qa-app.js.gz": "42261a2eedf3dd9a61d85f75eb8004d48ae5329ed79130722647c38d69c7d757",
+    "temporal-butter-load-0s-close.png": "e424d044ec57c2093f078e455c607f284c3c0f4796e9aa0b60f45d07c2954ed3",
+    "source-files.json": "9462c4dfbbd6a294e78320a08db0540f1cdfa1e931d21fa82fea0bd07ae21f63",
+    "temporal-result.json": "ae082bf57e563240ee7b3fb5381b9e1bf7d3853906025270de6efa3c811ab787",
+    "README.md": "de82dee7b02b20c8113506f7b0aaf7a3aa5ffddb4b39ee14ced9e232062ccac0"
+  }
+}
